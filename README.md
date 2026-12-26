@@ -1,12 +1,15 @@
 # elastic-timetable
 
 [![npm](https://img.shields.io/npm/v/@blueheart0/elastic-timetable-react?label=npm)](https://www.npmjs.com/package/@blueheart0/elastic-timetable-react)
+[![npm downloads](https://img.shields.io/npm/dm/@blueheart0/elastic-timetable?label=downloads)](https://www.npmjs.com/package/@blueheart0/elastic-timetable)
 [![CI](https://github.com/blueheart0/elastic-timetable/actions/workflows/ci.yml/badge.svg)](https://github.com/blueheart0/elastic-timetable/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 
-A **React 19 · Vue 3.5+ · Svelte 5** timetable for booking screens where many short appointments land on the same rooms at the same time. Rows use a fixed time step; when several bookings fall into one row, that row grows in every column and cards stack in order instead of squeezing side by side or overlapping.
+A **React 19 · Vue 3.5+ · Svelte 5 · Web Components** timetable for booking screens where many short appointments land on the same rooms at the same time. Rows use a fixed time step; when several bookings fall into one row, that row grows in every column and cards stack in order instead of squeezing side by side or overlapping.
 
-**v0.8.1** — Fixes for collapsed groups, availability search, export safety, and accessibility; Svelte now requires `^5.20.0` ([changelog](./CHANGELOG.md)).
+**v0.9.0** — Zero-dependency `createIntervalIndex` (fast per-column overlap queries), `createTemporalTimeAdapter` / `temporalToMinutes` (Temporal wall-clock formatting with an `Intl` fallback), and `computeAgenda` (agenda list view model), plus faster `findAvailableSlots`, drag reordering, and drop guards ([changelog](./CHANGELOG.md)).
+
+**v0.8.1** — Fixes for collapsed groups, availability search, export safety, and accessibility; Svelte now requires `^5.20.0`.
 
 **v0.8.0** — Buffer before/after padding, groupId-linked highlighting, collapsible column groups, responsive snap/compact presets, `findAvailableSlots`, ICS/CSV export.
 
@@ -25,6 +28,16 @@ A **React 19 · Vue 3.5+ · Svelte 5** timetable for booking screens where many 
 Studio A has three bookings at 09:00, so the 09:00 row expands to three lines across every room and keeps timestamps aligned. A traditional calendar would split those three bookings into narrow columns.
 
 > **Status:** early development (v0.x). The API may change. Changes are recorded in [CHANGELOG.md](./CHANGELOG.md).
+
+## Why elastic-timetable?
+
+| Feature                         | elastic-timetable                                                        | Traditional fixed-row calendars (FullCalendar / react-big-calendar) |
+| ------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------- |
+| Concurrent bookings in one slot | Row expands vertically across all columns; cards stay readable           | Squeezes items into narrow side-by-side columns or overlaps         |
+| Frameworks                      | React 19, Vue 3.5+, Svelte 5 & Web Components from 1 core                | Usually single-framework or heavy wrapper                           |
+| Runtime dependencies            | Zero (framework-agnostic core)                                           | Varies                                                              |
+| Booking utilities               | `findAvailableSlots`, buffer padding, group highlighting, ICS/CSV export | Often plugins or paid tiers                                         |
+| License                         | MIT                                                                      | MIT / Commercial (for resource scheduler)                           |
 
 ## Quick start
 
@@ -98,6 +111,7 @@ Built for front-desk scheduling screens at clinics, studios, and salons. Every r
 Times accept minutes, `"HH:mm"`, ISO strings, `Date`, `Temporal`, and dayjs/Moment objects.
 
 - **Booking display and availability** — All four adapters support collapsible column groups, linked booking highlights, buffer indicators, mobile snap and compact presets, and `findAvailableSlots`.
+- **Core helpers without a UI** — `createIntervalIndex` answers overlap queries per column from a static zero-dependency index ([API](docs/api.md#createintervalindex-api)), `createTemporalTimeAdapter` / `temporalToMinutes` format and convert `Temporal.PlainTime` values with an `Intl` fallback ([API](docs/api.md#temporal-createtemporaltimeadapter-temporaltominutes)), and `computeAgenda` builds a column-grouped agenda list from the same items and columns ([API](docs/api.md#computeagenda-api)).
 
 ## Themes
 

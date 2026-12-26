@@ -4,7 +4,9 @@
 [![CI](https://github.com/blueheart0/elastic-timetable/actions/workflows/ci.yml/badge.svg)](https://github.com/blueheart0/elastic-timetable/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 
-**v0.8.1** — 접힌 그룹, 빈 시간 검색, 내보내기 안전성, 접근성 수정. Svelte는 `^5.20.0`이 필요합니다([변경 기록](./CHANGELOG.ko.md)).
+**v0.9.0** — 무의존성 `createIntervalIndex`(열별 겹침 고속 조회), `createTemporalTimeAdapter` / `temporalToMinutes`(Temporal 벽시계 포맷, `Intl` 대체), `computeAgenda`(아젠다 목록 뷰 모델) 추가, `findAvailableSlots`·드래그 순서 변경·드롭 가드 성능 개선([변경 기록](./CHANGELOG.ko.md)).
+
+**v0.8.1** — 접힌 그룹, 빈 시간 검색, 내보내기 안전성, 접근성 수정. Svelte는 `^5.20.0`이 필요합니다.
 
 **v0.8.0** — 버퍼 전/후 여 padding, groupId 연결 하이라이트, 접을 수 있는 열 그룹, 반응형 스냅/컴팩트 프리셋, `findAvailableSlots`, ICS/CSV 내보내기.
 
@@ -98,6 +100,7 @@ table.items = [
 시간 입력은 분, `"HH:mm"`, ISO 문자열, `Date`, `Temporal`, dayjs/Moment 객체를 모두 허용합니다.
 
 - **예약 표시와 빈 시간 검색** — 열 그룹 접기, 연결 예약 강조, 준비·정리 시간 표시, 모바일 스냅·압축 프리셋 및 `findAvailableSlots`를 네 어댑터에서 지원합니다.
+- **UI 없는 코어 헬퍼** — `createIntervalIndex`는 정적 무의존성 인덱스로 열별 겹침을 조회하고([API](docs/api.ko.md#createintervalindex-api)), `createTemporalTimeAdapter` / `temporalToMinutes`는 `Temporal.PlainTime` 값을 포맷·변환하며 `Intl`로 대체할 수 있고([API](docs/api.ko.md#temporal-createtemporaltimeadapter-temporaltominutes)), `computeAgenda`는 같은 항목·열로 열별 아젠다 목록을 만듭니다([API](docs/api.ko.md#computeagenda-api)).
 
 ## 테마
 

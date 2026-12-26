@@ -152,6 +152,17 @@ export function createItemEditController<T extends TimetableItem>(
   let lastContextKey = 0;
   let cleanup: (() => void) | null = null;
   let keyboardReorderIndex = -1;
+  /** Measurements of the origin cell, reused while a pointer drag reorders inside it. */
+  let originCache: {
+    readonly layout: TimetableLayout;
+    readonly cell: HTMLElement;
+    readonly cards: readonly HTMLElement[];
+    readonly width: number;
+    readonly height: number;
+    /** Card midpoints relative to the cell's top, so scrolling doesn't stale them. */
+    readonly midpoints: readonly number[];
+    readonly lineTops: Map<number, number | undefined>;
+  } | null = null;
 
   const pendingFocus: { current: { readonly id: string; readonly carriedOver: boolean } | null } = { current: null };
   const touchPress: { current: boolean } = { current: false };
@@ -215,11 +226,11 @@ export function createItemEditController<T extends TimetableItem>(
   const findCellElement = (row: number, columnId: string): HTMLElement | null => {
     const root = opts.getRoot();
     if (!root) return null;
-    const rowStr = String(row);
-    for (const el of root.querySelectorAll<HTMLElement>(".et-cell")) {
-      if (el.dataset.row === rowStr && el.dataset.column === columnId) return el;
-    }
-    return null;
+    const escaped =
+      typeof CSS !== "undefined" && typeof CSS.escape === "function"
+        ? CSS.escape(columnId)
+        : columnId.replace(/["\\]/g, "\\$&");
+    return root.querySelector<HTMLElement>(`.et-cell[data-row="${row}"][data-column="${escaped}"]`);
   };
 
   const computeDropLineTop = (cellEl: HTMLElement | null, gap: number, count: number): number | undefined => {
@@ -236,6 +247,55 @@ export function createItemEditController<T extends TimetableItem>(
     return prev && next ? (prev.offsetTop + prev.offsetHeight + next.offsetTop) / 2 : undefined;
   };
 
+  /** The origin cell, its card midpoints in viewport coordinates, and a memoized drop line lookup. */
+  const measureOriginCell = (row: number, columnId: string) => {
+    const cached = originCache?.layout === opts.layout && originCache.cell.isConnected ? originCache : null;
+    const cellEl = cached?.cell ?? findCellElement(row, columnId);
+    const cards = cellEl ? [...cellEl.querySelectorAll<HTMLElement>(".et-card")] : [];
+    const midpoint = (el: HTMLElement) => {
+      const box = el.getBoundingClientRect();
+      return box.top + box.height / 2;
+    };
+    // Unrendered cards (jsdom, hidden tables) and cards mid-animation have no stable size to remember.
+    if (
+      !cellEl ||
+      !cards.some((el) => el.offsetHeight > 0) ||
+      cards.some((el) => (el.getAnimations?.().length ?? 0) > 0)
+    ) {
+      originCache = null;
+      return { cellEl, midpoints: cards.map(midpoint), lineTop: undefined };
+    }
+    const box = cellEl.getBoundingClientRect();
+    let cache = cached;
+    if (
+      !cache ||
+      cache.width !== box.width ||
+      cache.height !== box.height ||
+      cache.cards.length !== cards.length ||
+      cards.some((el, i) => el !== cache?.cards[i])
+    ) {
+      cache = {
+        layout: opts.layout,
+        cell: cellEl,
+        cards,
+        width: box.width,
+        height: box.height,
+        midpoints: cards.map((el) => midpoint(el) - box.top),
+        lineTops: new Map(),
+      };
+      originCache = cache;
+    }
+    const { lineTops, midpoints } = cache;
+    return {
+      cellEl,
+      midpoints: midpoints.map((y) => y + box.top),
+      lineTop: (gap: number, count: number) => {
+        if (!lineTops.has(gap)) lineTops.set(gap, computeDropLineTop(cellEl, gap, count));
+        return lineTops.get(gap);
+      },
+    };
+  };
+
   const buildReorderState = (
     base: Pick<EditSession<T>, "kind" | "edge" | "via" | "item" | "placement" | "reorderOnly" | "batchMembers">,
     target: DragTarget,
@@ -243,11 +303,12 @@ export function createItemEditController<T extends TimetableItem>(
     gap: number,
     toIndex: number | null,
     cellEl: HTMLElement | null,
+    lineTop: (gap: number, count: number) => number | undefined = (g, count) => computeDropLineTop(cellEl, g, count),
   ): EditSession<T> => {
     const reorder =
       toIndex === null ? null : buildReorder(opts.layout, base.item, base.placement, cellCards, toIndex, base.via);
     const res = reorder === null ? { allowed: true } : normalizeDropResult(opts.canReorderItem?.(reorder));
-    const top = reorder === null ? undefined : computeDropLineTop(cellEl, gap, cellCards.length);
+    const top = reorder === null ? undefined : lineTop(gap, cellCards.length);
     const reorderPreview: ReorderPreview | null =
       reorder === null
         ? null
@@ -416,6 +477,7 @@ export function createItemEditController<T extends TimetableItem>(
     }
     const current = session;
     session = null;
+    originCache = null;
     keyboardReorderIndex = -1;
     cleanup?.();
     cleanup = null;
@@ -563,17 +625,11 @@ export function createItemEditController<T extends TimetableItem>(
       const reorderEnabled =
         !isBatchMulti && opts.onItemReorder !== undefined && !current.placement.carriedOver && cellCards.length > 1;
       if (inOriginCell && reorderEnabled) {
-        const cellEl = findCellElement(current.placement.row, current.placement.column);
-        const midpoints = cellEl
-          ? [...cellEl.querySelectorAll<HTMLElement>(".et-card")].map((el) => {
-              const box = el.getBoundingClientRect();
-              return box.top + box.height / 2;
-            })
-          : [];
+        const { cellEl, midpoints, lineTop } = measureOriginCell(current.placement.row, current.placement.column);
         const gap = resolveReorderGap(y, midpoints);
         const fromIndex = cellCards.findIndex((c) => c.itemId === current.placement.itemId);
         const toIndex = reorderGapToIndex(fromIndex, gap, cellCards.length);
-        const next = buildReorderState(current, target, cellCards, gap, toIndex, cellEl);
+        const next = buildReorderState(current, target, cellCards, gap, toIndex, cellEl, lineTop);
         const same =
           !current.outside &&
           current.pinnedTopColumn == null &&

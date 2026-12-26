@@ -47,31 +47,55 @@ interface ColumnAvailability {
   readonly blocked: Interval[];
 }
 
+interface BusyColumn {
+  readonly column: LeafColumn;
+  /** Sorted, disjoint intervals in which no request may fall. */
+  readonly busy: readonly Interval[];
+  /** First interval in `busy` that may still overlap; only moves forward as request starts ascend. */
+  cursor: number;
+}
+
 function positiveBuffer(value: number | undefined): number {
   return typeof value === "number" && Number.isFinite(value) && value > 0 ? value : 0;
 }
 
-function overlaps(interval: Interval, start: number, end: number): boolean {
-  return interval.start < end && interval.end > start;
-}
+/** Blocked ranges plus the stretches where more than `limit` items run at once, merged into disjoint intervals. */
+function busyIntervals(items: readonly Interval[], blocked: readonly Interval[], limit: number): Interval[] {
+  // `start < end` also drops intervals with NaN bounds, which can never overlap a request.
+  const forbidden = blocked.filter((range) => range.start < range.end);
 
-function exceedsOverlapLimit(items: readonly Interval[], start: number, end: number, limit: number): boolean {
-  if (limit === Infinity) return false;
-  if (limit === 0) return items.some((item) => overlaps(item, start, end));
+  if (limit !== Number.POSITIVE_INFINITY) {
+    const points: { time: number; delta: number }[] = [];
+    for (const item of items) {
+      if (!(item.start < item.end)) continue;
+      points.push({ time: item.start, delta: 1 }, { time: item.end, delta: -1 });
+    }
+    // End points sort before starts at the same time so touching intervals never overlap.
+    points.sort((a, b) => a.time - b.time || a.delta - b.delta);
+    let count = 0;
+    let busyStart: number | undefined;
+    for (const point of points) {
+      count += point.delta;
+      if (count > limit) {
+        busyStart ??= point.time;
+      } else if (busyStart !== undefined) {
+        forbidden.push({ start: busyStart, end: point.time });
+        busyStart = undefined;
+      }
+    }
+  }
 
-  const points: { time: number; delta: number }[] = [];
-  for (const item of items) {
-    if (!overlaps(item, start, end)) continue;
-    points.push({ time: Math.max(start, item.start), delta: 1 }, { time: Math.min(end, item.end), delta: -1 });
+  forbidden.sort((a, b) => a.start - b.start);
+  const merged: Interval[] = [];
+  for (const range of forbidden) {
+    const last = merged[merged.length - 1];
+    if (last && range.start <= last.end) {
+      if (range.end > last.end) merged[merged.length - 1] = { start: last.start, end: range.end };
+    } else {
+      merged.push(range);
+    }
   }
-  // End points sort before starts at the same time so touching intervals never overlap.
-  points.sort((a, b) => a.time - b.time || a.delta - b.delta);
-  let count = 0;
-  for (const point of points) {
-    count += point.delta;
-    if (count > limit) return true;
-  }
-  return false;
+  return merged;
 }
 
 /** Finds contiguous, conflict-free slots of `duration` minutes on the timetable axis. */
@@ -169,6 +193,11 @@ export function findAvailableSlots<T extends TimetableItem>(options: FindAvailab
   const rowCount = Math.ceil((axisEnd - axisStart) / step);
   const maxStart = axisEnd - duration;
   const slots: AvailableSlot[] = [];
+  const busyColumns: BusyColumn[] = states.map(({ column, items, blocked }) => ({
+    column,
+    busy: busyIntervals(items, blocked, maxOverlap),
+    cursor: 0,
+  }));
 
   for (let i = 0; slots.length < limit; i++) {
     const start = axisStart + i * step;
@@ -178,11 +207,11 @@ export function findAvailableSlots<T extends TimetableItem>(options: FindAvailab
     const requestStart = start - requestBefore;
     const requestEnd = end + requestAfter;
 
-    for (const state of states) {
-      const { column } = state;
-      if (state.blocked.some((range) => overlaps(range, requestStart, requestEnd))) continue;
-
-      if (exceedsOverlapLimit(state.items, requestStart, requestEnd, maxOverlap)) continue;
+    for (const state of busyColumns) {
+      const { column, busy } = state;
+      while ((busy[state.cursor]?.end ?? Number.POSITIVE_INFINITY) <= requestStart) state.cursor++;
+      const next = busy[state.cursor];
+      if (next && next.start < requestEnd) continue;
 
       if (options.isCellDisabled) {
         const firstRow = Math.max(0, Math.floor((requestStart - axisStart) / step));

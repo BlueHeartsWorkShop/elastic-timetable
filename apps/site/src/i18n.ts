@@ -118,7 +118,7 @@ const en = {
     use: "Render",
     frameworkLabel: "Framework",
     needs:
-      "React 19, Vue 3.5+, Svelte 5, and Web Component (`@blueheart0/elastic-timetable-wc`) packages share the same spec, CSS, and TypeScript types (ESM only). The layout engine and DOM controllers are also on npm as `@blueheart0/elastic-timetable`. Features in v0.8.0: `bufferBefore`/`bufferAfter` padding, `groupId` for linked bookings, `collapsible` column groups, `responsive='snap'`/`'compact'` presets, `findAvailableSlots`, and ICS/CSV export (`@blueheart0/elastic-timetable/export`).",
+      "React 19, Vue 3.5+, Svelte 5, and Web Component (`@blueheart0/elastic-timetable-wc`) packages share the same spec, CSS, and TypeScript types (ESM only). The layout engine and DOM controllers are also on npm as `@blueheart0/elastic-timetable`. Features in v0.9.0: zero-dependency `createIntervalIndex`, `createTemporalTimeAdapter` / `temporalToMinutes`, and `computeAgenda` in the core, plus `bufferBefore`/`bufferAfter` padding, `groupId` for linked bookings, `collapsible` column groups, `responsive='snap'`/`'compact'` presets, `findAvailableSlots`, and ICS/CSV export (`@blueheart0/elastic-timetable/export`).",
     guideLink: "Compare React, Vue & Svelte →",
     vueDemo: "Open Vue 3 live demo →",
     svelteDemo: "Open Svelte 5 live demo →",
@@ -255,7 +255,7 @@ const ko: Strings = {
     use: "그리기",
     frameworkLabel: "프레임워크",
     needs:
-      "React 19, Vue 3.5+, Svelte 5, Web Component(`@blueheart0/elastic-timetable-wc`) 패키지가 동일한 기능·CSS·TypeScript 타입(ESM 전용)을 공유합니다. 레이아웃 엔진과 DOM 컨트롤러는 `@blueheart0/elastic-timetable` 패키지로 따로 쓸 수 있습니다.",
+      "React 19, Vue 3.5+, Svelte 5, Web Component(`@blueheart0/elastic-timetable-wc`) 패키지가 동일한 기능·CSS·TypeScript 타입(ESM 전용)을 공유합니다. 레이아웃 엔진과 DOM 컨트롤러는 `@blueheart0/elastic-timetable` 패키지로 따로 쓸 수 있습니다. v0.9.0부터 코어에 무의존성 `createIntervalIndex`, `createTemporalTimeAdapter` / `temporalToMinutes`, `computeAgenda`가 추가되었습니다.",
     guideLink: "React · Vue · Svelte 비교 →",
     vueDemo: "Vue 3 라이브 데모 열기 →",
     svelteDemo: "Svelte 5 라이브 데모 열기 →",

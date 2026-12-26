@@ -321,6 +321,21 @@ Pass `timeAdapter` to change how times are written and read. The library adds no
 
 `createIntlTimeAdapter(locale?, options?)` is backed by `Intl.DateTimeFormat` and shows wall-clock time in any host time zone. `IntlTimeAdapterOptions`: `hour12`, `hourCycle`, `numberingSystem`, `hour` and `minute` (`"numeric" | "2-digit"`, default `"2-digit"`), and `rangeSeparator`. Ranges over midnight or a full day (including `24:00` ends) are formatted as two times joined by a dash.
 
+### Temporal (`createTemporalTimeAdapter`, `temporalToMinutes`)
+
+`createTemporalTimeAdapter(locale?, options?)` takes the same `options` as `createIntlTimeAdapter` (`TemporalTimeAdapterOptions` is an alias of `IntlTimeAdapterOptions`). Where the runtime has a native `Temporal.PlainTime`, it formats `Temporal.PlainTime` wall-clock values directly, without going through `Date`. Otherwise — no `Temporal`, or a polyfill the native `Intl.DateTimeFormat` does not accept — it returns the `createIntlTimeAdapter` result, so it is safe to call everywhere. It only changes formatting; `parseTime` is not set, so times still go through `toMinutes`.
+
+`temporalToMinutes(value)` converts any `TemporalTimeLike` (`{ hour, minute, second?, millisecond? }`, such as a `Temporal.PlainTime` or `PlainDateTime`) to minutes since 00:00. Seconds become a fraction of a minute and `millisecond` is ignored. It throws a `RangeError` when the result is not finite.
+
+```tsx
+import { createTemporalTimeAdapter, temporalToMinutes } from "@blueheart0/elastic-timetable-react";
+
+const timeAdapter = createTemporalTimeAdapter("en-US", { hour12: true });
+
+// Use `temporalToMinutes` to feed Temporal values in as plain minutes.
+const start = temporalToMinutes(Temporal.PlainTime.from("09:30")); // 570
+```
+
 ### Recipes
 
 The date libraries below are your app's dependencies, not the package's. Each recipe formats on a fixed date, so daylight saving time never shifts a label.
@@ -556,8 +571,9 @@ for (const p of layout.placements) {
 
 - **Core (`@blueheart0/elastic-timetable`)**: `ColumnDef` (`width`, `minWidth`, `pinned`), `LeafColumn`, `ColumnPin`, `ColumnResizeEvent`, `ColumnReorderEvent`, `ColumnReorderPreview`, `ColumnSiblingInfo`, `ColumnReorderTarget`, `ResizeEdge` (`"start" | "end"`), `TimetableItem`, `LayoutOptions`, `TimetableLayout`, `Placement`, `CardPlacement`, `BarPlacement`, `Row`, `HeaderCell`, `PinnedTopItem`, `RenderPinnedTopItemContext`, `MoveToPinnedTopEvent`, `ScheduleFromPinnedTopEvent`, `PinnedTopMoveEvent`, `PinnedTopGroup`, `BackgroundRangeKind`, `BackgroundRange`, `BackgroundBandPlacement`, `ResolvedBackgroundRanges`, `CollapsedRangeSummary`, `CollapsedRangesOptions`, `CollapsedRangesResult`, `NowIndicatorMode`, `NowIndicatorPosition`, `OverlapCandidate`, `FindOverlappingOptions`, `SelectionAction`, `SelectionChangeEvent`, `ComputeNextSelectionOptions`, `ComputeNextSelectionResult`, `BatchMoveMember`, `BatchItemMoveEvent`, `BatchMoveBuildResult`, `TimeAdapter`, `ResolvedTimeAdapter`, `IntlTimeAdapterOptions`, `ScheduleHistory`, `ScheduleHistoryOptions`, `ScheduleHistorySnapshot`, `HistoryKeyAction`.
 - **History helpers (`@blueheart0/elastic-timetable`)**: `createScheduleHistory`, `historyKeyAction`, `applyItemChange`.
-- **Time and message helpers (`@blueheart0/elastic-timetable`)**: `createIntlTimeAdapter`, `resolveTimeAdapter`, `defaultTimeAdapter`, `enMessages`, `koMessages`, `jaMessages`, `arMessages`.
+- **Time and message helpers (`@blueheart0/elastic-timetable`)**: `createIntlTimeAdapter`, `createTemporalTimeAdapter`, `temporalToMinutes`, `TemporalTimeLike`, `TemporalTimeAdapterOptions`, `resolveTimeAdapter`, `defaultTimeAdapter`, `enMessages`, `koMessages`, `jaMessages`, `arMessages`.
 - **Column resize & reorder helpers (`@blueheart0/elastic-timetable`)**: `DEFAULT_COLUMN_RESIZE_MIN`, `DEFAULT_COLUMN_RESIZE_STEP`, `DEFAULT_COLUMN_RESIZE_LARGE_STEP`, `clampColumnWidth`, `computeResizedWidth`, `applyColumnResize`, `findReorderableSiblings`, `computeColumnReorderTarget`, `buildColumnReorder`, `applyColumnReorder`, `resolveColumnDropResult`.
+- **Index & agenda helpers (`@blueheart0/elastic-timetable`)**: `createIntervalIndex`, `IntervalIndex`, `IntervalIndexEntry`, `IntervalIndexOptions`, `computeAgenda`, `AgendaEntry`, `AgendaGroup`, `AgendaResult`, `ComputeAgendaOptions`.
 - **Selection, batch & overlap helpers (`@blueheart0/elastic-timetable`)**: `findOverlappingItems`, `normalizeSelectedIds`, `orderedItemIds`, `computeNextSelection`, `collectBatchMembers`, `clampBatchTarget`, `buildBatchMove`, `applyItemsMove`, `computeGuardedCanDropBatch`.
 - **Range helpers (`@blueheart0/elastic-timetable`)**: `collapsedRangeKey`, `resolveBackgroundRanges`, `composeCellDisabled`, `computeCollapsedRanges`, `defaultCollapsedRangeLabel`, `computeNowIndicator`.
 - **React (`@blueheart0/elastic-timetable-react`)**: `ElasticTimetableProps`, `ElasticTimetableHandle`, `ScrollToOptions`, `ItemChangeEvent`, `ResizeEdges` (`"end" | "start" | "both"`), `DropResult` (`boolean | string`), `DragMessage`, `RangeSelectEvent`, `ExternalDropEvent`, `CellInfo`, `RenderItemContext`, `ItemActionInfo`.
@@ -710,6 +726,133 @@ By default, `findAvailableSlots` accounts for overnight carry-over into the leaf
 ## `findOverlappingItems` API
 
 `findOverlappingItems(items, candidate, options?)` returns items that overlap the candidate interval. Supply the same mapping function as `FindOverlappingOptions.nextDayColumn` to check items carried into the candidate’s column. Omitting the option or setting it to `false` checks only the candidate’s own column. Pass both `axisStart` and `axisEnd` to normalize times against the timetable axis.
+
+## `createIntervalIndex` API
+
+`createIntervalIndex(items, options)` builds a static, zero-dependency interval index (sorted `Float64Array`s with a prefix maximum of ends) so that overlap checks per leaf column avoid scanning every item. It does not follow later changes to `items`; rebuild it when they change. Items in unknown columns are left out, and `end` before `start` on a non-numeric `end` is treated as past midnight, as on the timetable axis.
+
+```ts
+export function createIntervalIndex<T extends TimetableItem = TimetableItem>(
+  items: readonly T[],
+  options: IntervalIndexOptions,
+): IntervalIndex<T>;
+
+export interface IntervalIndexOptions {
+  readonly columns: readonly ColumnDef[];
+  readonly start: TimeInput; // first time on the axis (inclusive)
+  readonly end: TimeInput; // last time on the axis (exclusive)
+  readonly nextDayColumn?: NextDayColumnOption;
+  readonly includeBuffers?: boolean; // widen items by bufferBefore / bufferAfter; default false
+  readonly parseTime?: (input: TimeInput) => number; // default toMinutes
+}
+
+export interface IntervalIndex<T extends TimetableItem = TimetableItem> {
+  readonly query: (
+    columnId: string,
+    start: TimeInput,
+    end: TimeInput,
+    options?: { excludeId?: string },
+  ) => IntervalIndexEntry<T>[];
+  readonly hasOverlap: (
+    columnId: string,
+    start: TimeInput,
+    end: TimeInput,
+    options?: { excludeId?: string },
+  ) => boolean;
+  readonly countMaxOverlap: (
+    columnId: string,
+    start: TimeInput,
+    end: TimeInput,
+    options?: { excludeId?: string },
+  ) => number;
+  readonly size: number; // a carried-over overnight part counts separately
+}
+
+export interface IntervalIndexEntry<T extends TimetableItem = TimetableItem> {
+  readonly item: T;
+  readonly columnId: string;
+  readonly start: number; // axis minutes
+  readonly end: number;
+  readonly carriedOver: boolean; // the part of an overnight item carried into the next day's column
+}
+```
+
+- `query` returns the entries overlapping `[start, end)`, sorted by start and then end. Touching endpoints do not overlap, and an empty query range returns `[]`.
+- `hasOverlap` is `query(...).length > 0`; `countMaxOverlap` returns the most entries running at the same moment within the range.
+- `excludeId` skips the item with that id, which is useful when checking where a dragged item may go.
+- `nextDayColumn` follows the same rules as in `findAvailableSlots` (default: the leaf at the same position in the next outermost group; `false` disables carry-over).
+- It throws a `RangeError` when `start` or `end` is not finite, or when `end` is not after `start`.
+
+```ts
+import { createIntervalIndex } from "@blueheart0/elastic-timetable";
+
+const index = createIntervalIndex(items, { columns, start: "09:00", end: "18:00", includeBuffers: true });
+
+index.hasOverlap("room-a", "10:00", "10:30", { excludeId: dragged.id }); // boolean
+index.query("room-a", "10:00", "11:00"); // IntervalIndexEntry[]
+index.countMaxOverlap("room-a", "09:00", "18:00"); // peak concurrent bookings
+```
+
+## `computeAgenda` API
+
+`computeAgenda(items, columns, options)` is a zero-dependency view model for a list (agenda) view of the same items and columns a timetable shows. It groups entries by leaf column and sorts each column by start, end, `order`, and input order. It validates items like `computeLayout`: a duplicate item id throws an `Error`, and a non-finite `order` throws a `RangeError`.
+
+```ts
+export function computeAgenda<T extends TimetableItem = TimetableItem>(
+  items: readonly T[],
+  columnDefs: readonly ColumnDef[],
+  options: ComputeAgendaOptions,
+): AgendaResult<T>;
+
+export interface ComputeAgendaOptions {
+  readonly start: TimeInput; // first time on the axis (inclusive)
+  readonly end: TimeInput; // last time on the axis (exclusive)
+  readonly nextDayColumn?: NextDayColumnOption;
+  readonly collapsedGroupIds?: readonly string[]; // flatten these groups into one summary leaf column
+  readonly timeAdapter?: TimeAdapter; // parses times and formats `timeLabel`
+  readonly includeEmptyColumns?: boolean; // default false
+}
+
+export interface AgendaResult<T extends TimetableItem = TimetableItem> {
+  readonly groups: readonly AgendaGroup<T>[]; // in column order
+  readonly skipped: readonly SkippedItem[];
+}
+
+export interface AgendaGroup<T extends TimetableItem = TimetableItem> {
+  readonly column: LeafColumn;
+  readonly entries: readonly AgendaEntry<T>[];
+}
+
+export interface AgendaEntry<T extends TimetableItem = TimetableItem> {
+  readonly item: T;
+  readonly columnId: string; // may be a collapsed group's summary column or a next-day column
+  readonly start: number; // minutes on that column's axis
+  readonly end: number;
+  readonly timeLabel: string; // start–end formatted by the time adapter
+  readonly carriedOver: boolean;
+}
+```
+
+- Items whose column is a child of a collapsed group are listed in that group's summary column.
+- An overnight item gets an extra `carriedOver: true` entry in the next-day column (see `nextDayColumn`).
+- `skipped` reports items with an unknown column (`"unknown-column"`) or entirely outside the axis (`"out-of-range"`).
+- Columns without entries are left out unless `includeEmptyColumns` is `true`.
+- It throws a `RangeError` when `start` or `end` is not finite, or when `end` is not after `start`.
+
+```ts
+import { computeAgenda, createIntlTimeAdapter } from "@blueheart0/elastic-timetable";
+
+const { groups, skipped } = computeAgenda(items, columns, {
+  start: "09:00",
+  end: "18:00",
+  timeAdapter: createIntlTimeAdapter("en-US", { hour12: true }),
+});
+
+for (const { column, entries } of groups) {
+  console.log(column.label);
+  for (const entry of entries) console.log(`${entry.timeLabel} ${entry.item.id}`);
+}
+```
 
 ## Export to iCalendar (`exportToIcs`)
 

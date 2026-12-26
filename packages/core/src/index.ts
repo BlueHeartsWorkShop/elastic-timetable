@@ -1,4 +1,11 @@
 export {
+  type AgendaEntry,
+  type AgendaGroup,
+  type AgendaResult,
+  type ComputeAgendaOptions,
+  computeAgenda,
+} from "./agenda.js";
+export {
   applyColumnReorder,
   applyColumnResize,
   buildColumnReorder,
@@ -45,6 +52,12 @@ export {
   type ScheduleHistoryOptions,
   type ScheduleHistorySnapshot,
 } from "./history.js";
+export {
+  createIntervalIndex,
+  type IntervalIndex,
+  type IntervalIndexEntry,
+  type IntervalIndexOptions,
+} from "./intervalIndex.js";
 export { computeLayout, getGroupId, rowRange } from "./layout.js";
 export {
   arMessages,
@@ -113,11 +126,15 @@ export {
 export { formatMinutes, minutesToDate, splitMinutes, toMinutes } from "./time.js";
 export {
   createIntlTimeAdapter,
+  createTemporalTimeAdapter,
   defaultTimeAdapter,
   type IntlTimeAdapterOptions,
   type ResolvedTimeAdapter,
   resolveTimeAdapter,
+  type TemporalTimeAdapterOptions,
+  type TemporalTimeLike,
   type TimeAdapter,
+  temporalToMinutes,
 } from "./timeAdapter.js";
 export type {
   BarPlacement,

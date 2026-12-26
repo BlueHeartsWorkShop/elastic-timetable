@@ -1,6 +1,6 @@
 {
   "name": "@blueheart0/elastic-timetable",
-  "version": "0.8.1",
+  "version": "0.9.0",
   "description": "Framework-agnostic layout engine, DOM controllers, and stylesheets for elastic timetables.",
   "license": "MIT",
   "author": "blueheart0 (https://github.com/blueheart0)",
@@ -68,7 +68,15 @@
     "calendar",
     "layout",
     "resource",
-    "booking"
+    "booking",
+    "scheduler",
+    "reservation",
+    "resource-scheduler",
+    "timeline",
+    "gantt",
+    "typescript",
+    "zero-dependency",
+    "drag-and-drop"
   ],
   "repository": {
     "type": "git",

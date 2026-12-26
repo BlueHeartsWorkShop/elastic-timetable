@@ -15,7 +15,7 @@ import {
   type ResizeEdges,
 } from "./drag.js";
 import type { ResizeEdge } from "./edit.js";
-import { computeLayout } from "./layout.js";
+import { carryOverInterval, computeLayout, normalizeItemMinutes, resolveNextDayColumn } from "./layout.js";
 import type { MoveToPinnedTopEvent } from "./pinned.js";
 import type { BatchItemMoveEvent, BatchMoveMember } from "./selection.js";
 import { formatMinutes, toMinutes } from "./time.js";
@@ -26,7 +26,6 @@ import type {
   ColumnPin,
   LayoutOptions,
   LeafColumn,
-  Placement,
   Row,
   SpanMode,
   TimeInput,
@@ -472,6 +471,66 @@ function layoutOfCandidate<T extends TimetableItem>(
   });
 }
 
+type CandidateCard = Pick<CardPlacement, "column" | "columnIndex" | "row" | "rowSpan" | "carriedOver" | "clippedEnd">;
+
+/**
+ * The cards `computeLayout` would place for the changed item alone, in its placement order, without laying out
+ * the whole table again on every drag move.
+ */
+function computeCandidateCards<T extends TimetableItem>(
+  layout: TimetableLayout,
+  item: T,
+  change: ItemChangeEvent<T>,
+  options: GuardedDropOptions<T>,
+): CandidateCard[] {
+  const parseTime = options.parseTime ?? toMinutes;
+  const axisStart = parseTime(options.start);
+  let axisEnd = parseTime(options.end);
+  if (axisEnd < axisStart && typeof options.end !== "number") axisEnd += 24 * 60;
+
+  const column =
+    layout.columns.find((c) => c.id === change.column) ??
+    layout.columns.find((c) => c.isCollapsedGroup && c.collapsedChildIds?.includes(change.column));
+  if (!column) return [];
+
+  const rowCount = layout.rows.length;
+  const cards: CandidateCard[] = [];
+  const addSpan = (target: LeafColumn, start: number, end: number, carriedOver: boolean) => {
+    const firstRow = Math.floor((start - axisStart) / options.step);
+    const lastRow = end > start ? Math.ceil((end - axisStart) / options.step) - 1 : firstRow;
+    if (lastRow < 0 || firstRow >= rowCount) return;
+    const rowStart = Math.max(0, firstRow);
+    const rowEnd = Math.min(rowCount - 1, lastRow);
+    const lastShownRow = options.mode === "repeat" ? rowEnd : rowStart;
+    for (let row = rowStart; row <= lastShownRow; row++) {
+      cards.push({
+        column: target.id,
+        columnIndex: target.index,
+        row,
+        rowSpan: rowEnd - rowStart + 1,
+        carriedOver,
+        clippedEnd: lastRow >= rowCount,
+      });
+    }
+  };
+
+  const [start, end] = normalizeItemMinutes(
+    { ...item, column: change.column, start: change.start, end: change.end },
+    axisStart,
+    axisEnd,
+    parseTime,
+  );
+  addSpan(column, start, end, false);
+  const carried = carryOverInterval(start, end, axisStart);
+  if (carried) {
+    const nextId = resolveNextDayColumn(layout.columns, options.nextDayColumn)(column.id);
+    const next = layout.columns.find((c) => c.id === nextId);
+    if (next) addSpan(next, ...carried, true);
+  }
+  // Row by row, then column by column; the sort is stable, so the carried part stays second in a shared cell.
+  return cards.sort((a, b) => a.row - b.row || a.columnIndex - b.columnIndex);
+}
+
 /**
  * A move that would cut the end off (past the axis end with no next-day column to show the rest) is refused,
  * so the end the table reports is always one it can draw. Also blocks drops onto or crossing disabled cells.
@@ -484,20 +543,20 @@ export function computeGuardedCanDrop<T extends TimetableItem>(
   const mode: SpanMode = options.mode ?? "start";
   const candidate =
     event.kind === "move" || options.isCellDisabled !== undefined
-      ? layoutOfCandidate(event.item, event, options)
+      ? computeCandidateCards(layout, event.item, event, options)
       : null;
   if (event.kind === "move" && candidate) {
-    const cut = (placements: readonly Placement[]) => {
-      const cards = placements.filter((p): p is CardPlacement => p.kind === "card");
+    const cut = (cards: readonly CandidateCard[]) => {
       const carried = cards.filter((p) => p.carriedOver);
       return carried.length > 0 ? carried.some((p) => p.clippedEnd) : cards.some((p) => p.clippedEnd);
     };
-    const wasCut = cut(layout.placements.filter((p) => p.itemId === event.item.id));
-    if (!wasCut && cut(candidate.placements)) return false;
+    const current = layout.placements.filter(
+      (p): p is CardPlacement => p.kind === "card" && p.itemId === event.item.id,
+    );
+    if (!cut(current) && cut(candidate)) return false;
   }
   if (options.isCellDisabled && candidate) {
-    for (const p of candidate.placements) {
-      if (p.kind !== "card") continue;
+    for (const p of candidate) {
       const col = layout.columns.find((c) => c.id === p.column || c.collapsedChildIds?.includes(p.column));
       if (!col) continue;
       const lastRow = p.row + (mode === "repeat" ? 0 : p.rowSpan - 1);

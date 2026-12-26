@@ -12,6 +12,20 @@ changes; they are listed under **Breaking**.
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-27
+
+### Added
+
+- `createIntervalIndex(items, options)`: a zero-dependency, static interval index (sorted `Float64Array`s) for fast per-column overlap queries. It returns `query`, `hasOverlap`, `countMaxOverlap` (each accepts `excludeId`), and `size`. Options: `columns`, `start`, `end`, `nextDayColumn`, `includeBuffers`, and `parseTime`. Types: `IntervalIndex`, `IntervalIndexEntry`, `IntervalIndexOptions`.
+- `createTemporalTimeAdapter(locale?, options?)` and `temporalToMinutes(value)`: a `TimeAdapter` that formats `Temporal.PlainTime` wall-clock values natively where the runtime has Temporal, and falls back to `createIntlTimeAdapter` otherwise (or when a polyfilled Temporal is not accepted by the native formatter). Types: `TemporalTimeLike`, `TemporalTimeAdapterOptions`.
+- `computeAgenda(items, columns, options)`: a zero-dependency agenda (list) view model that groups entries by leaf column and sorts them by start, end, `order`, and input order. It follows the column rules of `computeLayout` — `collapsedGroupIds` routing, `nextDayColumn` carry-over, a custom `timeAdapter`, `includeEmptyColumns` — and reports `skipped` items. Types: `AgendaEntry`, `AgendaGroup`, `AgendaResult`, `ComputeAgendaOptions`.
+
+### Performance
+
+- `findAvailableSlots`: busy intervals are precomputed once per column with a single-pass sweep line, and candidate slots are checked with a two-pointer scan instead of re-testing every item for every row.
+- DOM `itemEdit`: the cell lookup uses a direct `CSS.escape` attribute selector, and card midpoints and drop-line positions are cached per drag session while reordering inside the same cell.
+- `computeGuardedCanDrop`: computes the span of the single moved item instead of running a full `computeLayout` for every candidate move.
+
 ## [0.8.1] - 2026-12-26
 
 ### Changed
@@ -231,7 +245,8 @@ First public release.
   by CSS Grid, with the scrollbar corrected from measured row heights.
 - Find in page (Ctrl+F) keeps finding items that are not rendered (`findInPage`, `getItemText`).
 
-[Unreleased]: https://github.com/blueheart0/elastic-timetable/compare/v0.8.1...HEAD
+[Unreleased]: https://github.com/blueheart0/elastic-timetable/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/blueheart0/elastic-timetable/compare/v0.8.1...v0.9.0
 [0.8.1]: https://github.com/blueheart0/elastic-timetable/compare/v0.8.0...v0.8.1
 [0.8.0]: https://github.com/blueheart0/elastic-timetable/releases/tag/v0.8.0
 [0.7.2]: https://github.com/blueheart0/elastic-timetable/releases/tag/v0.7.2
