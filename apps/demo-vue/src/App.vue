@@ -29,7 +29,7 @@ import {
   type SpanMode,
   type TimetableItem,
   toMinutes,
-} from "@blueheart0/elastic-timetable-vue";
+} from "@blueheartsworkshop/elastic-timetable-vue";
 import { computed, ref, useTemplateRef, watch } from "vue";
 import {
   type Booking,

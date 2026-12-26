@@ -2,10 +2,10 @@
 
 [한국어](./theming.ko.md)
 
-The default stylesheet (`styles.css`) is plain CSS with no runtime, shared identically across `@blueheart0/elastic-timetable`, `@blueheart0/elastic-timetable-react`, `@blueheart0/elastic-timetable-vue`, `@blueheart0/elastic-timetable-svelte`, and `@blueheart0/elastic-timetable-wc`. Its public interface consists of `--et-*` custom properties and one color-scheme switch (`--et-color-scheme`), so changing values immediately restyles the table—including row heights.
+The default stylesheet (`styles.css`) is plain CSS with no runtime, shared identically across `@blueheartsworkshop/elastic-timetable`, `@blueheartsworkshop/elastic-timetable-react`, `@blueheartsworkshop/elastic-timetable-vue`, `@blueheartsworkshop/elastic-timetable-svelte`, and `@blueheartsworkshop/elastic-timetable-wc`. Its public interface consists of `--et-*` custom properties and one color-scheme switch (`--et-color-scheme`), so changing values immediately restyles the table—including row heights.
 
 ```css
-@import "@blueheart0/elastic-timetable-react/styles.css";
+@import "@blueheartsworkshop/elastic-timetable-react/styles.css";
 
 .my-schedule {
   --et-line-height: 1.5rem;
@@ -18,7 +18,7 @@ For element selectors, render functions, `@layer`, Tailwind, and CSS Modules, se
 
 ## Interactive theme builder
 
-The documentation site has an [interactive `--et-*` theme builder](https://blueheart0.github.io/elastic-timetable/theme-builder). Start from the Default, Astryx Neutral, Astryx Matcha, or Astryx Y2K preset, adjust colors, corners, font size, spacing, and motion durations in light and dark, check the result on a live timetable, and copy either the changed variables or all of the builder's tokens as a CSS block.
+The documentation site has an [interactive `--et-*` theme builder](https://blueheartsworkshop.github.io/elastic-timetable/theme-builder). Start from the Default, Astryx Neutral, Astryx Matcha, or Astryx Y2K preset, adjust colors, corners, font size, spacing, and motion durations in light and dark, check the result on a live timetable, and copy either the changed variables or all of the builder's tokens as a CSS block.
 
 ## Where to set variables
 
@@ -197,8 +197,8 @@ The package ships themes derived from Meta's open-source [Astryx](https://github
 ### Standalone presets (without Astryx)
 
 ```css
-@import "@blueheart0/elastic-timetable-react/styles.css";
-@import "@blueheart0/elastic-timetable-react/themes/astryx-neutral.css"; /* or astryx-matcha.css, astryx-y2k.css */
+@import "@blueheartsworkshop/elastic-timetable-react/styles.css";
+@import "@blueheartsworkshop/elastic-timetable-react/themes/astryx-neutral.css"; /* or astryx-matcha.css, astryx-y2k.css */
 ```
 
 Apply the class below on the table or an ancestor to get light/dark colors and card styling without installing Astryx.
@@ -216,8 +216,8 @@ Apply the class below on the table or an ancestor to get light/dark colors and c
 ### Astryx app bridge (`et-theme-astryx`)
 
 ```css
-@import "@blueheart0/elastic-timetable-react/styles.css";
-@import "@blueheart0/elastic-timetable-react/themes/astryx.css";
+@import "@blueheartsworkshop/elastic-timetable-react/styles.css";
+@import "@blueheartsworkshop/elastic-timetable-react/themes/astryx.css";
 ```
 
 Inside a `data-astryx-theme` container, adding `et-theme-astryx` reads live Astryx tokens so the table follows the active theme and light/dark toggle. Explicit `.et--light` / `.et--dark` classes still take precedence; outside Astryx, default values apply.

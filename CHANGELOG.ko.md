@@ -2,14 +2,21 @@
 
 [English](./CHANGELOG.md)
 
-`@blueheart0/elastic-timetable`, `@blueheart0/elastic-timetable-react`, `@blueheart0/elastic-timetable-vue`,
-`@blueheart0/elastic-timetable-svelte`, `@blueheart0/elastic-timetable-wc`의 주요 변경 사항을 기록합니다. 다섯 패키지는 항상 함께, 같은 버전으로 배포합니다.
+`@blueheartsworkshop/elastic-timetable`, `@blueheartsworkshop/elastic-timetable-react`, `@blueheartsworkshop/elastic-timetable-vue`,
+`@blueheartsworkshop/elastic-timetable-svelte`, `@blueheartsworkshop/elastic-timetable-wc`의 주요 변경 사항을 기록합니다. 다섯 패키지는 항상 함께, 같은 버전으로 배포합니다.
 
 형식은 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/)를, 버전은 [유의적 버전](https://semver.org/lang/ko/)을
 따릅니다. 0.x 동안에는 마이너 버전(0.**x**.0)에 호환되지 않는 변경이 들어갈 수 있고, 그런 변경은 **Breaking**
 항목에 적습니다.
 
 ## [Unreleased]
+
+## [0.9.1] - 2026-12-27
+
+### Changed
+
+- 저장소를 `blueheart0/elastic-timetable`에서 `BlueHeartsWorkShop` 조직(`https://github.com/BlueHeartsWorkShop/elastic-timetable`) 및 GitHub Pages(`https://blueheartsworkshop.github.io/elastic-timetable/`)로 이전했습니다.
+- 다섯 패키지를 새 `@blueheartsworkshop` npm 스코프(`@blueheartsworkshop/elastic-timetable`, `-react`, `-vue`, `-svelte`, `-wc`)로 배포합니다.
 
 ## [0.9.0] - 2026-12-27
 
@@ -29,7 +36,7 @@
 
 ### Changed
 
-- `@blueheart0/elastic-timetable-svelte`는 이제 Svelte `^5.20.0`이 필요합니다(`$props.id()` 사용).
+- `@blueheartsworkshop/elastic-timetable-svelte`는 이제 Svelte `^5.20.0`이 필요합니다(`$props.id()` 사용).
 - `exportToCsv`는 기본적으로 문자열의 스프레드시트 수식을 무력화합니다(`sanitizeFormulas`, 기본값 `true`). 음수 숫자는 그대로 유지합니다.
 
 ### Added
@@ -59,7 +66,7 @@
 - 열 그룹 접기/펼치기(`ColumnDef.collapsible`, `collapsedGroupIds`, `defaultCollapsedGroupIds`, `onCollapsedGroupIdsChange`, WC `collapsed-group-ids` / `default-collapsed-group-ids` 속성 및 `et-collapsed-group-ids-change` 이벤트)와 `aria-expanded` 기반 `.et-header-collapse-btn` 버튼·다국어 라벨을 추가했습니다.
 - 모바일 반응형 프리셋(`responsive?: "none" | "snap" | "compact"`, `.et--snap-columns`, `.et--compact-mobile`)을 추가해 수평 열 스크롤 스냅과 좁은 화면의 컴팩트 간격·터치 타겟을 지원합니다.
 - 빈 시간 검색 유틸리티 `findAvailableSlots`(`FindAvailableSlotsOptions`, `AvailableSlot`)를 코어와 네 어댑터 모두에서 제공합니다.
-- 외부 의존성 없는 내보내기 서브패스 `@blueheart0/elastic-timetable/export`(`exportToIcs` RFC 5545, `exportToCsv` RFC 4180)를 추가했습니다.
+- 외부 의존성 없는 내보내기 서브패스 `@blueheartsworkshop/elastic-timetable/export`(`exportToIcs` RFC 5545, `exportToCsv` RFC 4180)를 추가했습니다.
 - Next.js App Router, Nuxt 3, SvelteKit, Astro, Web Component SSR 통합 가이드(`docs/frameworks.{md,ko.md}`), Storybook `Docs/Accessibility`(`Accessibility.mdx`) 및 `BookingFeatures` 스토리를 추가했습니다.
 
 ## [0.7.2] - 2026-12-26
@@ -84,7 +91,7 @@
 - Vue 3·Svelte 5 데모 앱에 한국어·영어 전환을 추가했습니다.
 - 문서 사이트에 인터랙티브 `--et-*` 테마 빌더(`/theme-builder`, `/ko/theme-builder`)를 추가했습니다. 프리셋, 라이트·다크 편집, 실시간 시간표 미리보기, CSS 복사를 제공합니다.
 - 제어형 시간표를 위한 실행 취소·다시 실행: `createScheduleHistory`(`push`, `replace`, `undo`, `redo`, `batch`, `clear`, `reset`, `getSnapshot`, `subscribe`, 옵션 `limit`·`isEqual`·`clone`), `historyKeyAction`, `applyItemChange`를 코어와 React·Vue·Svelte 패키지에서 export하고, Storybook `E12ScheduleHistory`와 동작 명세 `V18`을 반영했습니다.
-- 외부 런타임 의존성이 없는 Web Component 패키지 `@blueheart0/elastic-timetable-wc`를 추가했습니다. `defineElasticTimetableElement`, `ELASTIC_TIMETABLE_TAG`, `ElasticTimetableElement`(Light DOM 렌더링, HTML 속성, JS 프로퍼티, 콜백 프로퍼티와 버블링·composed `et-*` `CustomEvent`, `string | Node | null` 렌더러, `ElasticTimetableHandle` 메서드)를 제공하며, 코어 타입·유틸을 재수출하고 `styles.css`와 `themes/astryx*.css`를 포함합니다.
+- 외부 런타임 의존성이 없는 Web Component 패키지 `@blueheartsworkshop/elastic-timetable-wc`를 추가했습니다. `defineElasticTimetableElement`, `ELASTIC_TIMETABLE_TAG`, `ElasticTimetableElement`(Light DOM 렌더링, HTML 속성, JS 프로퍼티, 콜백 프로퍼티와 버블링·composed `et-*` `CustomEvent`, `string | Node | null` 렌더러, `ElasticTimetableHandle` 메서드)를 제공하며, 코어 타입·유틸을 재수출하고 `styles.css`와 `themes/astryx*.css`를 포함합니다.
 
 ## [0.6.0] - 2026-12-24
 
@@ -118,15 +125,15 @@
 
 ### Added
 
-- `@blueheart0/elastic-timetable-vue`(Vue `^3.5.0`): scoped slots(`#item`, `#time`, `#column-header`), 이벤트 콜백 props(`@item-move`, `@item-resize`, `@range-select`, `@external-drop`), `useTemplateRef` 핸들(`focusItem`, `scrollToTime`, `scrollToNow`, `scrollToColumn`), 2D 가상화·Ctrl+F, RTL, 다크 모드, Astryx 테마, SSR 및 Chromium `axe-core` 테스트를 갖춘 풀 스펙 어댑터를 추가했습니다.
-- `@blueheart0/elastic-timetable-svelte`(Svelte `^5.0.0`, Runes & Snippets): `{#snippet item}`, `{#snippet time}`, `{#snippet columnHeader}`, 콜백 props, `bind:this` 핸들, 클라이언트·서버 양쪽 컴파일 검증을 거친 순수 JS `.svelte` 배포본, SSR 및 Chromium `axe-core` 테스트를 갖춘 풀 스펙 어댑터를 추가했습니다.
-- `@blueheart0/elastic-timetable/dom` 서브패스 export를 추가해 프레임워크 무관 상호작용 컨트롤러(`createItemEditController`, `createRangeSelectController`, `createVirtualWindowController`), 스크롤·스티키 헤더 유틸, 외부 드래그 해석, 순수 뷰 모델 헬퍼(`view.ts`)를 공개합니다.
-- `styles.css`와 `themes/astryx*.css`를 `@blueheart0/elastic-timetable` 단일 원본으로 통합해 React·Vue·Svelte 패키지에서 공유 배포합니다.
+- `@blueheartsworkshop/elastic-timetable-vue`(Vue `^3.5.0`): scoped slots(`#item`, `#time`, `#column-header`), 이벤트 콜백 props(`@item-move`, `@item-resize`, `@range-select`, `@external-drop`), `useTemplateRef` 핸들(`focusItem`, `scrollToTime`, `scrollToNow`, `scrollToColumn`), 2D 가상화·Ctrl+F, RTL, 다크 모드, Astryx 테마, SSR 및 Chromium `axe-core` 테스트를 갖춘 풀 스펙 어댑터를 추가했습니다.
+- `@blueheartsworkshop/elastic-timetable-svelte`(Svelte `^5.0.0`, Runes & Snippets): `{#snippet item}`, `{#snippet time}`, `{#snippet columnHeader}`, 콜백 props, `bind:this` 핸들, 클라이언트·서버 양쪽 컴파일 검증을 거친 순수 JS `.svelte` 배포본, SSR 및 Chromium `axe-core` 테스트를 갖춘 풀 스펙 어댑터를 추가했습니다.
+- `@blueheartsworkshop/elastic-timetable/dom` 서브패스 export를 추가해 프레임워크 무관 상호작용 컨트롤러(`createItemEditController`, `createRangeSelectController`, `createVirtualWindowController`), 스크롤·스티키 헤더 유틸, 외부 드래그 해석, 순수 뷰 모델 헬퍼(`view.ts`)를 공개합니다.
+- `styles.css`와 `themes/astryx*.css`를 `@blueheartsworkshop/elastic-timetable` 단일 원본으로 통합해 React·Vue·Svelte 패키지에서 공유 배포합니다.
 - 인터랙티브 데모 앱(`apps/demo-vue`, `apps/demo-svelte`)을 신설해 GitHub Pages(`/demos/vue/`, `/demos/svelte/`)에 함께 배포하고, `docs/frameworks.ko.md` / `docs/frameworks.md` 가이드와 랜딩 페이지 프레임워크 전환 탭을 추가했습니다.
 
 ### Changed
 
-- `drag.ts`, `keyboard.ts`, `virtual.ts`, `interaction-logic.feature`, `styles.css`, `themes/astryx*.css`를 `packages/react`에서 `packages/core`로 승격했습니다(`@blueheart0/elastic-timetable-react`의 기존 export 및 CSS 경로 하위 호환 유지).
+- `drag.ts`, `keyboard.ts`, `virtual.ts`, `interaction-logic.feature`, `styles.css`, `themes/astryx*.css`를 `packages/react`에서 `packages/core`로 승격했습니다(`@blueheartsworkshop/elastic-timetable-react`의 기존 export 및 CSS 경로 하위 호환 유지).
 - `scripts/check-release.mjs`, `scripts/check-packages.mjs`, `ci.yml`, `release.yml`, `pages.yml`, `stryker.config.mjs`를 4개 패키지 동시 검증·빌드·배포 기준으로 확장했습니다.
 
 ### Fixed
@@ -182,10 +189,10 @@
 
 ### 추가
 
-- `@blueheart0/elastic-timetable`: `itemSpan`, `moveSpan`, `resizeSpan`, `toItemTimes`. 놓을 칸(행과 열)을 항목의
+- `@blueheartsworkshop/elastic-timetable`: `itemSpan`, `moveSpan`, `resizeSpan`, `toItemTimes`. 놓을 칸(행과 열)을 항목의
   새 `column`, `start`, `end`로 바꿔 주는 순수 함수입니다. 자정을 넘기는 일정, 다음 날 열로 이어진 조각, 자정을
   넘는 축 같은 특수 케이스를 그대로 지킵니다.
-- `@blueheart0/elastic-timetable-react`: 카드를 끌어서 옮기기(`onItemMove`)와 마지막 카드 아래의 핸들로 길이 바꾸기
+- `@blueheartsworkshop/elastic-timetable-react`: 카드를 끌어서 옮기기(`onItemMove`)와 마지막 카드 아래의 핸들로 길이 바꾸기
   (`onItemResize`). 표는 `items`를 바꾸지 않고 새 값만 알려 주며, 값을 반영하는 일은 사용자가 합니다.
   `canDropItem`으로 놓을 수 없는 칸을 거절하고 `canDragItem`으로 항목을 잠급니다. 미리보기는 막대와 같이 CSS
   Grid로 배치하고, 가상화된 표에서도 동작합니다(끌고 있는 카드는 계속 그려지고 가장자리에서 자동 스크롤됩니다).
@@ -208,7 +215,7 @@
 
 ### Added
 
-#### `@blueheart0/elastic-timetable`
+#### `@blueheartsworkshop/elastic-timetable`
 
 - `computeLayout(items, columns, options)`: 고정 간격의 행이 가장 바쁜 칸에 맞춰 늘어나고, 같은 행의 모든 열이 함께
   늘어납니다. `rows`, `placements`(카드와 진행 막대), 이유가 붙은 `skipped` 항목을 돌려줍니다.
@@ -221,7 +228,7 @@
 - 입력 검증: 잘못된 시간, 중복된 항목 id, 유한하지 않은 `order`는 설명이 붙은 오류를 던집니다.
 - 의존성 없음, ESM 전용, TypeScript 타입과 source map 포함.
 
-#### `@blueheart0/elastic-timetable-react`
+#### `@blueheartsworkshop/elastic-timetable-react`
 
 - CSS Grid로 카드를 배치하는 `<ElasticTimetable>` 컴포넌트(React 19)와 `--et-*` CSS 변수, 라이트/다크 테마를 담은
   `styles.css`.
@@ -243,17 +250,17 @@
   스크롤바를 보정합니다.
 - 페이지 내 찾기(Ctrl+F)가 그려지지 않은 항목도 찾습니다(`findInPage`, `getItemText`).
 
-[Unreleased]: https://github.com/blueheart0/elastic-timetable/compare/v0.9.0...HEAD
-[0.9.0]: https://github.com/blueheart0/elastic-timetable/compare/v0.8.1...v0.9.0
-[0.8.1]: https://github.com/blueheart0/elastic-timetable/compare/v0.8.0...v0.8.1
-[0.8.0]: https://github.com/blueheart0/elastic-timetable/releases/tag/v0.8.0
-[0.7.2]: https://github.com/blueheart0/elastic-timetable/releases/tag/v0.7.2
-[0.7.1]: https://github.com/blueheart0/elastic-timetable/releases/tag/v0.7.1
-[0.7.0]: https://github.com/blueheart0/elastic-timetable/releases/tag/v0.7.0
-[0.6.0]: https://github.com/blueheart0/elastic-timetable/releases/tag/v0.6.0
-[0.5.0]: https://github.com/blueheart0/elastic-timetable/releases/tag/v0.5.0
-[0.4.0]: https://github.com/blueheart0/elastic-timetable/releases/tag/v0.4.0
-[0.3.0]: https://github.com/blueheart0/elastic-timetable/releases/tag/v0.3.0
-[0.2.1]: https://github.com/blueheart0/elastic-timetable/releases/tag/v0.2.1
-[0.2.0]: https://github.com/blueheart0/elastic-timetable/releases/tag/v0.2.0
-[0.1.0]: https://github.com/blueheart0/elastic-timetable/releases/tag/v0.1.0
+[Unreleased]: https://github.com/BlueHeartsWorkShop/elastic-timetable/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/BlueHeartsWorkShop/elastic-timetable/compare/v0.8.1...v0.9.0
+[0.8.1]: https://github.com/BlueHeartsWorkShop/elastic-timetable/compare/v0.8.0...v0.8.1
+[0.8.0]: https://github.com/BlueHeartsWorkShop/elastic-timetable/releases/tag/v0.8.0
+[0.7.2]: https://github.com/BlueHeartsWorkShop/elastic-timetable/releases/tag/v0.7.2
+[0.7.1]: https://github.com/BlueHeartsWorkShop/elastic-timetable/releases/tag/v0.7.1
+[0.7.0]: https://github.com/BlueHeartsWorkShop/elastic-timetable/releases/tag/v0.7.0
+[0.6.0]: https://github.com/BlueHeartsWorkShop/elastic-timetable/releases/tag/v0.6.0
+[0.5.0]: https://github.com/BlueHeartsWorkShop/elastic-timetable/releases/tag/v0.5.0
+[0.4.0]: https://github.com/BlueHeartsWorkShop/elastic-timetable/releases/tag/v0.4.0
+[0.3.0]: https://github.com/BlueHeartsWorkShop/elastic-timetable/releases/tag/v0.3.0
+[0.2.1]: https://github.com/BlueHeartsWorkShop/elastic-timetable/releases/tag/v0.2.1
+[0.2.0]: https://github.com/BlueHeartsWorkShop/elastic-timetable/releases/tag/v0.2.0
+[0.1.0]: https://github.com/BlueHeartsWorkShop/elastic-timetable/releases/tag/v0.1.0

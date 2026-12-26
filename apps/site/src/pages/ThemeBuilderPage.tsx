@@ -13,7 +13,7 @@ import {
   koMessages,
   type NowIndicatorMode,
   type TimetableItem,
-} from "@blueheart0/elastic-timetable-react";
+} from "@blueheartsworkshop/elastic-timetable-react";
 import { type CSSProperties, useMemo, useState } from "react";
 import { href, type Lang } from "../router";
 import {

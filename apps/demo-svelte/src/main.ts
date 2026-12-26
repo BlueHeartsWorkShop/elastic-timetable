@@ -1,7 +1,7 @@
-import "@blueheart0/elastic-timetable-svelte/styles.css";
-import "@blueheart0/elastic-timetable-svelte/themes/astryx-neutral.css";
-import "@blueheart0/elastic-timetable-svelte/themes/astryx-matcha.css";
-import "@blueheart0/elastic-timetable-svelte/themes/astryx-y2k.css";
+import "@blueheartsworkshop/elastic-timetable-svelte/styles.css";
+import "@blueheartsworkshop/elastic-timetable-svelte/themes/astryx-neutral.css";
+import "@blueheartsworkshop/elastic-timetable-svelte/themes/astryx-matcha.css";
+import "@blueheartsworkshop/elastic-timetable-svelte/themes/astryx-y2k.css";
 import { mount } from "svelte";
 import "./demo.css";
 import App from "./App.svelte";

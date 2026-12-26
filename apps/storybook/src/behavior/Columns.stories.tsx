@@ -3,7 +3,7 @@ import {
   applyColumnResize,
   type ColumnDef,
   computeLayout,
-} from "@blueheart0/elastic-timetable-react";
+} from "@blueheartsworkshop/elastic-timetable-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { Example, item, Throws } from "../helpers";
@@ -17,8 +17,8 @@ const meta: Meta = {
     docs: {
       description: {
         component: bi(
-          'Columns can be nested (e.g. dates × rooms) and can optionally set per-column `width` / `minWidth` and `pinned: "start" | "end"`; the header gets one row per level. Ids must be unique. Rules C1–C6 in [docs/behavior.md](https://blueheart0.github.io/elastic-timetable/docs/behavior#columns-c1-c6).',
-          '열은 중첩할 수 있고(예: 날짜 × 방) 리프 열마다 `width` / `minWidth`와 `pinned: "start" | "end"`를 지정할 수 있으며 헤더는 단계마다 한 줄씩 생깁니다. ID는 중복될 수 없습니다. 규칙 C1–C6는 [docs/behavior.ko.md](https://blueheart0.github.io/elastic-timetable/ko/docs/behavior#열-구조-c1-c6)에 있습니다.',
+          'Columns can be nested (e.g. dates × rooms) and can optionally set per-column `width` / `minWidth` and `pinned: "start" | "end"`; the header gets one row per level. Ids must be unique. Rules C1–C6 in [docs/behavior.md](https://blueheartsworkshop.github.io/elastic-timetable/docs/behavior#columns-c1-c6).',
+          '열은 중첩할 수 있고(예: 날짜 × 방) 리프 열마다 `width` / `minWidth`와 `pinned: "start" | "end"`를 지정할 수 있으며 헤더는 단계마다 한 줄씩 생깁니다. ID는 중복될 수 없습니다. 규칙 C1–C6는 [docs/behavior.ko.md](https://blueheartsworkshop.github.io/elastic-timetable/ko/docs/behavior#열-구조-c1-c6)에 있습니다.',
         ),
       },
     },

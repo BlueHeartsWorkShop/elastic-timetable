@@ -3,7 +3,7 @@
 //   - groupId linked highlighting
 //   - collapsible column groups
 //   - mobile responsive presets ("snap", "compact")
-import { type ColumnDef, type TimeInput, type TimetableItem, toMinutes } from "@blueheart0/elastic-timetable";
+import { type ColumnDef, type TimeInput, type TimetableItem, toMinutes } from "@blueheartsworkshop/elastic-timetable";
 import axe from "axe-core";
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";

@@ -9,7 +9,7 @@ import {
   type SpanMode,
   type TimetableItem,
   toMinutes,
-} from "@blueheart0/elastic-timetable-react";
+} from "@blueheartsworkshop/elastic-timetable-react";
 import { useMemo, useState } from "react";
 import { strings } from "../i18n";
 import type { Lang } from "../router";

@@ -1,4 +1,8 @@
-import { ElasticTimetable, type ElasticTimetableProps, formatMinutes } from "@blueheart0/elastic-timetable-react";
+import {
+  ElasticTimetable,
+  type ElasticTimetableProps,
+  formatMinutes,
+} from "@blueheartsworkshop/elastic-timetable-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 import { timetableArgTypes } from "./argTypes";

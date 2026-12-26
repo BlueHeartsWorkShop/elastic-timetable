@@ -2,7 +2,7 @@
 
 [한국어](./behavior.ko.md)
 
-This page defines the layout contract of `@blueheart0/elastic-timetable`. Each rule has an ID (`R1`–`V18`) shared with tests and Storybook stories; breaking any rule is treated as a breaking change.
+This page defines the layout contract of `@blueheartsworkshop/elastic-timetable`. Each rule has an ID (`R1`–`V18`) shared with tests and Storybook stories; breaking any rule is treated as a breaking change.
 
 > **Core principles**
 > - **Elastic row height:** Every column in a row shares the line count of its busiest cell so timestamps stay aligned.

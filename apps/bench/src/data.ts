@@ -1,4 +1,4 @@
-import type { ColumnDef, TimetableItem } from "@blueheart0/elastic-timetable";
+import type { ColumnDef, TimetableItem } from "@blueheartsworkshop/elastic-timetable";
 
 export interface BenchItem extends TimetableItem {
   readonly title: string;

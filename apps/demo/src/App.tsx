@@ -18,7 +18,7 @@ import {
   type ScheduleFromPinnedTopEvent,
   type SpanMode,
   toMinutes,
-} from "@blueheart0/elastic-timetable-react";
+} from "@blueheartsworkshop/elastic-timetable-react";
 import { useMemo, useState } from "react";
 import { type Booking, dayRoomColumns, makeBookings, roomColumns } from "./data";
 

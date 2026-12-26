@@ -1,4 +1,4 @@
-export type { AvailableSlot, FindAvailableSlotsOptions } from "@blueheart0/elastic-timetable";
-export * from "@blueheart0/elastic-timetable";
-export { findAvailableSlots } from "@blueheart0/elastic-timetable";
+export type { AvailableSlot, FindAvailableSlotsOptions } from "@blueheartsworkshop/elastic-timetable";
+export * from "@blueheartsworkshop/elastic-timetable";
+export { findAvailableSlots } from "@blueheartsworkshop/elastic-timetable";
 export { ElasticTimetable, type ElasticTimetableProps } from "./ElasticTimetable.js";

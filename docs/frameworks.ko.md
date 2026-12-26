@@ -2,20 +2,20 @@
 
 [English](./frameworks.md)
 
-`@blueheart0/elastic-timetable-vue`(Vue `^3.5.0`)와 `@blueheart0/elastic-timetable-svelte`(Svelte `^5.20.0`, Runes & Snippets)는 `@blueheart0/elastic-timetable-react`와 **100% 동일한 기능 스펙**을 제공합니다. 세 패키지는 모두 `@blueheart0/elastic-timetable/dom` 컨트롤러와 `@blueheart0/elastic-timetable/styles.css` 단일 원본을 공유합니다.
+`@blueheartsworkshop/elastic-timetable-vue`(Vue `^3.5.0`)와 `@blueheartsworkshop/elastic-timetable-svelte`(Svelte `^5.20.0`, Runes & Snippets)는 `@blueheartsworkshop/elastic-timetable-react`와 **100% 동일한 기능 스펙**을 제공합니다. 세 패키지는 모두 `@blueheartsworkshop/elastic-timetable/dom` 컨트롤러와 `@blueheartsworkshop/elastic-timetable/styles.css` 단일 원본을 공유합니다.
 
-- Vue 3 라이브 데모: [elastic-timetable Vue 3 데모](https://blueheart0.github.io/elastic-timetable/demos/vue/)
-- Svelte 5 라이브 데모: [elastic-timetable Svelte 5 데모](https://blueheart0.github.io/elastic-timetable/demos/svelte/)
+- Vue 3 라이브 데모: [elastic-timetable Vue 3 데모](https://blueheartsworkshop.github.io/elastic-timetable/demos/vue/)
+- Svelte 5 라이브 데모: [elastic-timetable Svelte 5 데모](https://blueheartsworkshop.github.io/elastic-timetable/demos/svelte/)
 
 ## 프레임워크별 API 대조표
 
-| 프레임워크    | 패키지                                 | 지원 버전            | 커스텀 렌더링                                                                                                                                                              | 이벤트 처리                                                                                                                                                                                                                                                                                                                         | 명령형 핸들      |
-| ------------- | -------------------------------------- | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
-| React         | `@blueheart0/elastic-timetable-react`  | React `^19.0.0`      | `renderItem`, `renderPinnedTopItem`, `renderCollapsedRange`, `renderTime`, `renderColumnHeader(cell, meta)`, `renderColumnFooter(col, meta)`                               | `onItemMove`, `onItemResize`, `onItemReorder`, `onItemMoveToPinnedTop`, `onPinnedTopItemSchedule`, `onPinnedTopItemMove`, `onCollapsedRangeToggle`, `onItemDoubleClick`, `onCellDoubleClick`, `onHeaderClick`, `onItemHover`, `onRangeSelect`, `onExternalDrop`, `onColumnResize`, `onColumnReorder`                                | `ref`            |
-| Vue           | `@blueheart0/elastic-timetable-vue`    | Vue `^3.5.0`         | `#item`, `#pinned-top-item`, `#collapsed-range`, `#time`, `#column-header="{ cell, meta }"`, `#column-footer="{ column, meta }"` (`render*` props 폴백)                    | `@item-move`, `@item-resize`, `@item-reorder`, `@item-move-to-pinned-top`, `@pinned-top-item-schedule`, `@pinned-top-item-move`, `@collapsed-range-toggle`, `@item-double-click`, `@cell-double-click`, `@header-click`, `@item-hover`, `@range-select`, `@external-drop`, `@column-resize`, `@column-reorder` (또는 `:on-*` props) | `useTemplateRef` |
-| Svelte        | `@blueheart0/elastic-timetable-svelte` | Svelte `^5.20.0`     | `{#snippet item}`, `{#snippet pinnedTopItem}`, `{#snippet collapsedRange}`, `{#snippet time}`, `{#snippet columnHeader(cell, meta)}`, `{#snippet columnFooter(col, meta)}` | `onItemMove`, `onItemResize`, `onItemReorder`, `onItemMoveToPinnedTop`, `onPinnedTopItemSchedule`, `onPinnedTopItemMove`, `onCollapsedRangeToggle`, `onItemDoubleClick`, `onCellDoubleClick`, `onHeaderClick`, `onItemHover`, `onRangeSelect`, `onExternalDrop`, `onColumnResize`, `onColumnReorder`                                | `bind:this`      |
-| Web Component | `@blueheart0/elastic-timetable-wc`     | ESM, Custom Elements | `render*` 프로퍼티 (`string \| Node \| null`)                                                                                                                              | `on*` 프로퍼티 또는 `et-*` `CustomEvent`                                                                                                                                                                                                                                                                                            | 엘리먼트 메서드  |
-| 기타 / DOM    | `@blueheart0/elastic-timetable`        | ESM / Node 22+       | 직접 렌더링 + `/dom` 컨트롤러                                                                                                                                              | 직접 콜백 연결                                                                                                                                                                                                                                                                                                                      | 직접 DOM         |
+| 프레임워크    | 패키지                                         | 지원 버전            | 커스텀 렌더링                                                                                                                                                              | 이벤트 처리                                                                                                                                                                                                                                                                                                                         | 명령형 핸들      |
+| ------------- | ---------------------------------------------- | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| React         | `@blueheartsworkshop/elastic-timetable-react`  | React `^19.0.0`      | `renderItem`, `renderPinnedTopItem`, `renderCollapsedRange`, `renderTime`, `renderColumnHeader(cell, meta)`, `renderColumnFooter(col, meta)`                               | `onItemMove`, `onItemResize`, `onItemReorder`, `onItemMoveToPinnedTop`, `onPinnedTopItemSchedule`, `onPinnedTopItemMove`, `onCollapsedRangeToggle`, `onItemDoubleClick`, `onCellDoubleClick`, `onHeaderClick`, `onItemHover`, `onRangeSelect`, `onExternalDrop`, `onColumnResize`, `onColumnReorder`                                | `ref`            |
+| Vue           | `@blueheartsworkshop/elastic-timetable-vue`    | Vue `^3.5.0`         | `#item`, `#pinned-top-item`, `#collapsed-range`, `#time`, `#column-header="{ cell, meta }"`, `#column-footer="{ column, meta }"` (`render*` props 폴백)                    | `@item-move`, `@item-resize`, `@item-reorder`, `@item-move-to-pinned-top`, `@pinned-top-item-schedule`, `@pinned-top-item-move`, `@collapsed-range-toggle`, `@item-double-click`, `@cell-double-click`, `@header-click`, `@item-hover`, `@range-select`, `@external-drop`, `@column-resize`, `@column-reorder` (또는 `:on-*` props) | `useTemplateRef` |
+| Svelte        | `@blueheartsworkshop/elastic-timetable-svelte` | Svelte `^5.20.0`     | `{#snippet item}`, `{#snippet pinnedTopItem}`, `{#snippet collapsedRange}`, `{#snippet time}`, `{#snippet columnHeader(cell, meta)}`, `{#snippet columnFooter(col, meta)}` | `onItemMove`, `onItemResize`, `onItemReorder`, `onItemMoveToPinnedTop`, `onPinnedTopItemSchedule`, `onPinnedTopItemMove`, `onCollapsedRangeToggle`, `onItemDoubleClick`, `onCellDoubleClick`, `onHeaderClick`, `onItemHover`, `onRangeSelect`, `onExternalDrop`, `onColumnResize`, `onColumnReorder`                                | `bind:this`      |
+| Web Component | `@blueheartsworkshop/elastic-timetable-wc`     | ESM, Custom Elements | `render*` 프로퍼티 (`string \| Node \| null`)                                                                                                                              | `on*` 프로퍼티 또는 `et-*` `CustomEvent`                                                                                                                                                                                                                                                                                            | 엘리먼트 메서드  |
+| 기타 / DOM    | `@blueheartsworkshop/elastic-timetable`        | ESM / Node 22+       | 직접 렌더링 + `/dom` 컨트롤러                                                                                                                                              | 직접 콜백 연결                                                                                                                                                                                                                                                                                                                      | 직접 DOM         |
 
 모든 패키지는 코어 유틸(`computeLayout`, `flattenColumns`, `toMinutes`, `formatMinutes`, `moveSpan`, `resizeSpan`, `applyItemReorder`, `applyPinnedTopMove`, `applyColumnResize`, `applyColumnReorder`, `groupPinnedTopItems`, `resolveBackgroundRanges`, `computeCollapsedRanges`, `computeNowIndicator`, `defaultCollapsedRangeLabel`, `defaultDragMessage`, `enMessages`, `koMessages`, `jaMessages`, `arMessages`, `resolveMessages`, `createIntlTimeAdapter`, `resolveTimeAdapter`, `defaultTimeAdapter`)을 함께 export하며, 독립된 `./styles.css`와 `./themes/astryx*.css` 파일을 포함합니다. 세 프레임워크 어댑터 모두 `activeItemId`, 카드·기간 막대·야간 연장 연동 하이라이트, 기본 `+N` `hiddenBars` 헤더 배지, 상단 고정 `pinnedTopItems` 밴드와 양방향 드래그, `backgroundRanges`, `collapseEmptyRanges`, `nowIndicator`(`"row" | "line"`), 열 고정·요약 푸터, 대화형 열 너비 리사이즈(`resizableColumns`) 및 형제 열 순서 변경(`canReorderColumn`), `role="list"` / `role="listitem"`(`aria-posinset` / `aria-setsize`), 그리고 `messages` 다국어 프리셋 prop(`arMessages` 포함)을 동일하게 지원합니다.
 
@@ -53,17 +53,17 @@ API와 코드 예시는 [실행 취소·다시 실행](./api.ko.md#실행-취소
 ### 설치
 
 ```bash
-npm install @blueheart0/elastic-timetable-vue
+npm install @blueheartsworkshop/elastic-timetable-vue
 ```
 
 ### 스타일 및 테마 불러오기
 
 ```ts
-import "@blueheart0/elastic-timetable-vue/styles.css";
+import "@blueheartsworkshop/elastic-timetable-vue/styles.css";
 // 선택 사항: Astryx 없이 쓰는 단독 프리셋
-import "@blueheart0/elastic-timetable-vue/themes/astryx-neutral.css";
-import "@blueheart0/elastic-timetable-vue/themes/astryx-matcha.css";
-import "@blueheart0/elastic-timetable-vue/themes/astryx-y2k.css";
+import "@blueheartsworkshop/elastic-timetable-vue/themes/astryx-neutral.css";
+import "@blueheartsworkshop/elastic-timetable-vue/themes/astryx-matcha.css";
+import "@blueheartsworkshop/elastic-timetable-vue/themes/astryx-y2k.css";
 ```
 
 ### 인터랙티브 예제
@@ -80,7 +80,7 @@ import {
   type RangeSelectEvent,
   type TimetableItem,
   toMinutes,
-} from "@blueheart0/elastic-timetable-vue";
+} from "@blueheartsworkshop/elastic-timetable-vue";
 import { ref, useTemplateRef } from "vue";
 
 interface Booking extends TimetableItem {
@@ -170,7 +170,7 @@ function onExternalDrop(event: ExternalDropEvent) {
 ### 설치
 
 ```bash
-npm install @blueheart0/elastic-timetable-svelte
+npm install @blueheartsworkshop/elastic-timetable-svelte
 ```
 
 배포본 `dist/ElasticTimetable.svelte`는 순수 JS `<script>`로 변환되어 있어 소비자 앱에 TypeScript 전처리기가 없어도 그대로 사용할 수 있습니다.
@@ -178,11 +178,11 @@ npm install @blueheart0/elastic-timetable-svelte
 ### 스타일 및 테마 불러오기
 
 ```ts
-import "@blueheart0/elastic-timetable-svelte/styles.css";
+import "@blueheartsworkshop/elastic-timetable-svelte/styles.css";
 // 선택 사항: Astryx 없이 쓰는 단독 프리셋
-import "@blueheart0/elastic-timetable-svelte/themes/astryx-neutral.css";
-import "@blueheart0/elastic-timetable-svelte/themes/astryx-matcha.css";
-import "@blueheart0/elastic-timetable-svelte/themes/astryx-y2k.css";
+import "@blueheartsworkshop/elastic-timetable-svelte/themes/astryx-neutral.css";
+import "@blueheartsworkshop/elastic-timetable-svelte/themes/astryx-matcha.css";
+import "@blueheartsworkshop/elastic-timetable-svelte/themes/astryx-y2k.css";
 ```
 
 ### 인터랙티브 예제
@@ -199,7 +199,7 @@ import "@blueheart0/elastic-timetable-svelte/themes/astryx-y2k.css";
     type RangeSelectEvent,
     type TimetableItem,
     toMinutes,
-  } from "@blueheart0/elastic-timetable-svelte";
+  } from "@blueheartsworkshop/elastic-timetable-svelte";
 
   interface Booking extends TimetableItem {
     readonly title: string;
@@ -283,22 +283,22 @@ import "@blueheart0/elastic-timetable-svelte/themes/astryx-y2k.css";
 
 ## Web Component
 
-`@blueheart0/elastic-timetable-wc`는 `<elastic-timetable>` 커스텀 엘리먼트를 제공합니다. 외부 런타임 의존성이 없고 코어 타입·유틸을 재수출합니다. Light DOM에 렌더링하므로 `--et-*` CSS 변수, Astryx 테마, `hidden="until-found"` 찾기가 그대로 적용되며 `axe-core`와 호환됩니다.
+`@blueheartsworkshop/elastic-timetable-wc`는 `<elastic-timetable>` 커스텀 엘리먼트를 제공합니다. 외부 런타임 의존성이 없고 코어 타입·유틸을 재수출합니다. Light DOM에 렌더링하므로 `--et-*` CSS 변수, Astryx 테마, `hidden="until-found"` 찾기가 그대로 적용되며 `axe-core`와 호환됩니다.
 
 ### 설치
 
 ```bash
-npm install @blueheart0/elastic-timetable-wc
+npm install @blueheartsworkshop/elastic-timetable-wc
 ```
 
 ### 스타일 및 테마 불러오기
 
 ```ts
-import "@blueheart0/elastic-timetable-wc/styles.css";
+import "@blueheartsworkshop/elastic-timetable-wc/styles.css";
 // 선택 사항: Astryx 없이 쓰는 단독 프리셋
-import "@blueheart0/elastic-timetable-wc/themes/astryx-neutral.css";
-import "@blueheart0/elastic-timetable-wc/themes/astryx-matcha.css";
-import "@blueheart0/elastic-timetable-wc/themes/astryx-y2k.css";
+import "@blueheartsworkshop/elastic-timetable-wc/themes/astryx-neutral.css";
+import "@blueheartsworkshop/elastic-timetable-wc/themes/astryx-matcha.css";
+import "@blueheartsworkshop/elastic-timetable-wc/themes/astryx-y2k.css";
 ```
 
 ### 엘리먼트 등록
@@ -319,8 +319,8 @@ import {
   type ElasticTimetableElement,
   type ItemChangeEvent,
   type TimetableItem,
-} from "@blueheart0/elastic-timetable-wc";
-import "@blueheart0/elastic-timetable-wc/styles.css";
+} from "@blueheartsworkshop/elastic-timetable-wc";
+import "@blueheartsworkshop/elastic-timetable-wc/styles.css";
 
 defineElasticTimetableElement();
 
@@ -367,7 +367,7 @@ document.querySelector("#scroll-now")!.addEventListener("click", () => {
 
 ## SSR 가이드
 
-`@blueheart0/elastic-timetable` 어댑터를 서버 렌더링할 때 스타일시트는 런타임이 없는 순수 CSS이므로 첫 페인트 전에 안전하게 import할 수 있습니다. 다만 스타일이 적용되지 않은 콘텐츠의 깜박임(FOUC)을 막고 클라이언트 상호작용이 즉시 동작하도록 하이드레이션 지시문이 필요합니다.
+`@blueheartsworkshop/elastic-timetable` 어댑터를 서버 렌더링할 때 스타일시트는 런타임이 없는 순수 CSS이므로 첫 페인트 전에 안전하게 import할 수 있습니다. 다만 스타일이 적용되지 않은 콘텐츠의 깜박임(FOUC)을 막고 클라이언트 상호작용이 즉시 동작하도록 하이드레이션 지시문이 필요합니다.
 
 ### Next.js App Router (`app/` 디렉터리)
 
@@ -377,8 +377,8 @@ document.querySelector("#scroll-now")!.addEventListener("click", () => {
 "use client";
 
 import { useState } from "react";
-import "@blueheart0/elastic-timetable-react/styles.css";
-import { ElasticTimetable } from "@blueheart0/elastic-timetable-react";
+import "@blueheartsworkshop/elastic-timetable-react/styles.css";
+import { ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-react";
 
 export default function Schedule() {
   const [collapsedGroupIds, setCollapsedGroupIds] = useState<string[]>([]);
@@ -404,8 +404,8 @@ export default function Schedule() {
 ```vue
 <script setup lang="ts">
 import { ref } from "vue";
-import "@blueheart0/elastic-timetable-vue/styles.css";
-import { ElasticTimetable } from "@blueheart0/elastic-timetable-vue";
+import "@blueheartsworkshop/elastic-timetable-vue/styles.css";
+import { ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-vue";
 
 const collapsedGroupIds = ref<string[]>([]);
 </script>
@@ -430,8 +430,8 @@ Nuxt는 서버에서 초기 그리드 HTML을 렌더링하고 import한 스타�
 
 ```svelte
 <script lang="ts">
-import "@blueheart0/elastic-timetable-svelte/styles.css";
-import { ElasticTimetable } from "@blueheart0/elastic-timetable-svelte";
+import "@blueheartsworkshop/elastic-timetable-svelte/styles.css";
+import { ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-svelte";
 
 let collapsedGroupIds = $state<string[]>([]);
 </script>
@@ -458,8 +458,8 @@ SvelteKit은 Svelte 5 컴포넌트를 서버에서 사전 렌더링하고 스타
 
 ```astro
 ---
-import "@blueheart0/elastic-timetable-react/styles.css";
-import { ElasticTimetable } from "@blueheart0/elastic-timetable-react";
+import "@blueheartsworkshop/elastic-timetable-react/styles.css";
+import { ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-react";
 import { items, columns } from "../data/schedule";
 ---
 
@@ -477,12 +477,12 @@ import { items, columns } from "../data/schedule";
 
 ```astro
 ---
-import "@blueheart0/elastic-timetable-wc/styles.css";
+import "@blueheartsworkshop/elastic-timetable-wc/styles.css";
 ---
 
 <elastic-timetable start="09:00" end="18:00" step="10"></elastic-timetable>
 <script>
-  import { defineElasticTimetableElement } from "@blueheart0/elastic-timetable-wc";
+  import { defineElasticTimetableElement } from "@blueheartsworkshop/elastic-timetable-wc";
   defineElasticTimetableElement();
 </script>
 ```
@@ -491,7 +491,7 @@ import "@blueheart0/elastic-timetable-wc/styles.css";
 
 `defineElasticTimetableElement()`는 SSR 안전(`customElements`가 없으면 no-op)하며 브라우저에서 업그레이드되면 Light DOM에 렌더링합니다. 따라서 `--et-*` CSS 변수, `hidden="until-found"` 페이지 내 찾기, `axe-core` 접근성 검사가 Shadow DOM 제약 없이 그대로 동작합니다.
 
-## 공용 아키텍처 (`@blueheart0/elastic-timetable/dom`)
+## 공용 아키텍처 (`@blueheartsworkshop/elastic-timetable/dom`)
 
 [Web Component](#web-component) 대신 Solid, Preact, Angular 또는 순수 TypeScript 어댑터를 직접 만들고 싶다면 프레임워크 무관 DOM 컨트롤러를 그대로 가져다 쓸 수 있습니다.
 
@@ -504,7 +504,7 @@ import {
   resolveExternalDrag,
   scrollToColumn,
   scrollToRow,
-} from "@blueheart0/elastic-timetable/dom";
+} from "@blueheartsworkshop/elastic-timetable/dom";
 ```
 
 ## 다중 선택·일괄 드래그 동등성

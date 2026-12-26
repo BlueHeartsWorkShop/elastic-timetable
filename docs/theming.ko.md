@@ -2,10 +2,10 @@
 
 [English](./theming.md)
 
-기본 스타일시트(`styles.css`)는 런타임이 없는 순수 CSS이며 `@blueheart0/elastic-timetable`, `@blueheart0/elastic-timetable-react`, `@blueheart0/elastic-timetable-vue`, `@blueheart0/elastic-timetable-svelte`, `@blueheart0/elastic-timetable-wc` 다섯 패키지 모두 동일한 `styles.css`와 `themes/*.css`를 제공합니다. 공개 인터페이스는 `--et-*` 커스텀 속성과 색상 모드 스위치(`--et-color-scheme`)로 구성되며, 값만 바꾸면 행 높이까지 포함해 표 전체 스타일이 즉시 바뀝니다.
+기본 스타일시트(`styles.css`)는 런타임이 없는 순수 CSS이며 `@blueheartsworkshop/elastic-timetable`, `@blueheartsworkshop/elastic-timetable-react`, `@blueheartsworkshop/elastic-timetable-vue`, `@blueheartsworkshop/elastic-timetable-svelte`, `@blueheartsworkshop/elastic-timetable-wc` 다섯 패키지 모두 동일한 `styles.css`와 `themes/*.css`를 제공합니다. 공개 인터페이스는 `--et-*` 커스텀 속성과 색상 모드 스위치(`--et-color-scheme`)로 구성되며, 값만 바꾸면 행 높이까지 포함해 표 전체 스타일이 즉시 바뀝니다.
 
 ```css
-@import "@blueheart0/elastic-timetable-react/styles.css";
+@import "@blueheartsworkshop/elastic-timetable-react/styles.css";
 
 .my-schedule {
   --et-line-height: 1.5rem;
@@ -18,7 +18,7 @@
 
 ## 인터랙티브 테마 빌더
 
-문서 사이트의 [인터랙티브 `--et-*` 테마 빌더](https://blueheart0.github.io/elastic-timetable/ko/theme-builder)에서는 Default, Astryx Neutral, Astryx Matcha, Astryx Y2K 프리셋을 바탕으로 라이트·다크 색상, 모서리, 글자 크기, 간격, 모션 길이를 조정합니다. 실시간 시간표로 결과를 확인한 뒤 변경한 변수만 또는 빌더의 전체 토큰을 CSS 블록으로 복사할 수 있습니다.
+문서 사이트의 [인터랙티브 `--et-*` 테마 빌더](https://blueheartsworkshop.github.io/elastic-timetable/ko/theme-builder)에서는 Default, Astryx Neutral, Astryx Matcha, Astryx Y2K 프리셋을 바탕으로 라이트·다크 색상, 모서리, 글자 크기, 간격, 모션 길이를 조정합니다. 실시간 시간표로 결과를 확인한 뒤 변경한 변수만 또는 빌더의 전체 토큰을 CSS 블록으로 복사할 수 있습니다.
 
 ## 변수 지정 위치와 우선순위
 
@@ -197,8 +197,8 @@ Meta의 오픈소스 디자인 시스템 [Astryx](https://github.com/facebook/as
 ### 독립 프리셋 (Astryx 미사용 앱)
 
 ```css
-@import "@blueheart0/elastic-timetable-react/styles.css";
-@import "@blueheart0/elastic-timetable-react/themes/astryx-neutral.css"; /* 또는 astryx-matcha.css, astryx-y2k.css */
+@import "@blueheartsworkshop/elastic-timetable-react/styles.css";
+@import "@blueheartsworkshop/elastic-timetable-react/themes/astryx-neutral.css"; /* 또는 astryx-matcha.css, astryx-y2k.css */
 ```
 
 표 또는 상위 요소에 아래 클래스를 붙이면 Astryx 패키지 없이도 라이트·다크 색과 카드 형태가 함께 적용됩니다.
@@ -216,8 +216,8 @@ Meta의 오픈소스 디자인 시스템 [Astryx](https://github.com/facebook/as
 ### Astryx 앱 브리지 (`et-theme-astryx`)
 
 ```css
-@import "@blueheart0/elastic-timetable-react/styles.css";
-@import "@blueheart0/elastic-timetable-react/themes/astryx.css";
+@import "@blueheartsworkshop/elastic-timetable-react/styles.css";
+@import "@blueheartsworkshop/elastic-timetable-react/themes/astryx.css";
 ```
 
 `data-astryx-theme` 내부에 `et-theme-astryx` 클래스를 붙이면 앱의 실시간 토큰을 읽어 테마와 라이트/다크 전환을 그대로 따라갑니다. `.et--light`/`.et--dark`는 여전히 우선하며, Astryx 테마 밖에서는 기본값이 적용됩니다.

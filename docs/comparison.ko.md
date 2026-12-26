@@ -30,16 +30,16 @@
 | `@event-calendar/core`               | MIT (`Resource`)      | 고정축 + 가로 분할      | MIT (`Interaction`)              | 경량 CSS Grid DOM         | MIT (~39KB Brotli)                                                         |
 | Bryntum 8 / DayPilot / Syncfusion 35 | 유료 Pro (Lite: ASL2) | 고정축 위주             | 매우 풍부 (대기열·양끝·검증)     | 유료 티어 제공            | 상용 (Bryntum 8.0, Syncfusion 35 순수 React 지원)                          |
 
-> v0.8.0 비압축 `tsc` 산출물 기준 실측 크기: `@blueheart0/elastic-timetable` `130.6 KB` raw / `31.4 KB` gzip (`./dom`·`./export` 포함 `260.3 KB` raw / `54.7 KB` gzip, `./export` 단독 `6.2 KB` raw / `1.9 KB` gzip), `styles.css` `42.7 KB` raw / `8.2 KB` gzip, `@blueheart0/elastic-timetable-react` `86.7 KB` raw / `16.6 KB` gzip, `@blueheart0/elastic-timetable-vue` `99.2 KB` raw / `16.4 KB` gzip, `@blueheart0/elastic-timetable-svelte` `74.7 KB` raw / `14.9 KB` gzip, `@blueheart0/elastic-timetable-wc` `76.5 KB` raw / `17.3 KB` gzip. 앱 번들러에서 추가 트리셰이킹·축소되며, 다섯 패키지 모두 외부 런타임 의존성이 0이고 동일한 기능(`maxBarLanes`, 거부 사유, `isCellDisabled`, 같은 셀 재정렬, 연동 강조 및 `groupId` 연결 예약, 준비·정리 버퍼, 열 그룹 접기, 모바일 `responsive` 프리셋, `findAvailableSlots`, `./export` ICS/CSV, 상단 고정 `pinnedTopItems` 밴드, `backgroundRanges`, `collapseEmptyRanges`, `nowIndicator="line"`, 다중 선택·일괄 이동, 열 고정·푸터·리사이즈·순서 변경, i18n 프리셋·`timeAdapter` DI, `createScheduleHistory`, CSS 모션 토큰, 명령형 스크롤, RTL, 인쇄 스타일)을 공유합니다.
+> v0.8.0 비압축 `tsc` 산출물 기준 실측 크기: `@blueheartsworkshop/elastic-timetable` `130.6 KB` raw / `31.4 KB` gzip (`./dom`·`./export` 포함 `260.3 KB` raw / `54.7 KB` gzip, `./export` 단독 `6.2 KB` raw / `1.9 KB` gzip), `styles.css` `42.7 KB` raw / `8.2 KB` gzip, `@blueheartsworkshop/elastic-timetable-react` `86.7 KB` raw / `16.6 KB` gzip, `@blueheartsworkshop/elastic-timetable-vue` `99.2 KB` raw / `16.4 KB` gzip, `@blueheartsworkshop/elastic-timetable-svelte` `74.7 KB` raw / `14.9 KB` gzip, `@blueheartsworkshop/elastic-timetable-wc` `76.5 KB` raw / `17.3 KB` gzip. 앱 번들러에서 추가 트리셰이킹·축소되며, 다섯 패키지 모두 외부 런타임 의존성이 0이고 동일한 기능(`maxBarLanes`, 거부 사유, `isCellDisabled`, 같은 셀 재정렬, 연동 강조 및 `groupId` 연결 예약, 준비·정리 버퍼, 열 그룹 접기, 모바일 `responsive` 프리셋, `findAvailableSlots`, `./export` ICS/CSV, 상단 고정 `pinnedTopItems` 밴드, `backgroundRanges`, `collapseEmptyRanges`, `nowIndicator="line"`, 다중 선택·일괄 이동, 열 고정·푸터·리사이즈·순서 변경, i18n 프리셋·`timeAdapter` DI, `createScheduleHistory`, CSS 모션 토큰, 명령형 스크롤, RTL, 인쇄 스타일)을 공유합니다.
 
 ## 지원 프레임워크 및 직접 연동
 
-- **React 19 (`^19.0.0`):** `@blueheart0/elastic-timetable-react` — 제네릭 일반 `ref` prop과 2인자 `useDeferredValue` 사용.
-- **Vue 3.5+ (`^3.5.0`):** `@blueheart0/elastic-timetable-vue` — Composition API 및 scoped slots 지원.
-- **Svelte 5 (`^5.20.0`):** `@blueheart0/elastic-timetable-svelte` — Runes(`$props`, `$state.raw`) 및 Snippets 지원.
-- **Web Components:** `@blueheart0/elastic-timetable-wc` — 프레임워크 무관 Light DOM `<elastic-timetable>` 커스텀 엘리먼트.
+- **React 19 (`^19.0.0`):** `@blueheartsworkshop/elastic-timetable-react` — 제네릭 일반 `ref` prop과 2인자 `useDeferredValue` 사용.
+- **Vue 3.5+ (`^3.5.0`):** `@blueheartsworkshop/elastic-timetable-vue` — Composition API 및 scoped slots 지원.
+- **Svelte 5 (`^5.20.0`):** `@blueheartsworkshop/elastic-timetable-svelte` — Runes(`$props`, `$state.raw`) 및 Snippets 지원.
+- **Web Components:** `@blueheartsworkshop/elastic-timetable-wc` — 프레임워크 무관 Light DOM `<elastic-timetable>` 커스텀 엘리먼트.
 
-설치 방법과 프레임워크별 예제는 [프레임워크 가이드](./frameworks.ko.md)를 참고하세요. React 18, Angular, Solid 또는 순수 DOM/Canvas 환경에서는 프레임워크 의존성이 없는 [`@blueheart0/elastic-timetable`](https://www.npmjs.com/package/@blueheart0/elastic-timetable) (`computeLayout`, `./dom`, `./styles.css`)을 직접 사용할 수 있습니다([코어 직접 쓰기](./api.ko.md#코어-직접-쓰기)).
+설치 방법과 프레임워크별 예제는 [프레임워크 가이드](./frameworks.ko.md)를 참고하세요. React 18, Angular, Solid 또는 순수 DOM/Canvas 환경에서는 프레임워크 의존성이 없는 [`@blueheartsworkshop/elastic-timetable`](https://www.npmjs.com/package/@blueheartsworkshop/elastic-timetable) (`computeLayout`, `./dom`, `./styles.css`)을 직접 사용할 수 있습니다([코어 직접 쓰기](./api.ko.md#코어-직접-쓰기)).
 
 ## 브라우저 지원
 

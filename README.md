@@ -1,8 +1,8 @@
 # elastic-timetable
 
-[![npm](https://img.shields.io/npm/v/@blueheart0/elastic-timetable-react?label=npm)](https://www.npmjs.com/package/@blueheart0/elastic-timetable-react)
-[![npm downloads](https://img.shields.io/npm/dm/@blueheart0/elastic-timetable?label=downloads)](https://www.npmjs.com/package/@blueheart0/elastic-timetable)
-[![CI](https://github.com/blueheart0/elastic-timetable/actions/workflows/ci.yml/badge.svg)](https://github.com/blueheart0/elastic-timetable/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/@blueheartsworkshop/elastic-timetable-react?label=npm)](https://www.npmjs.com/package/@blueheartsworkshop/elastic-timetable-react)
+[![npm downloads](https://img.shields.io/npm/dm/@blueheartsworkshop/elastic-timetable?label=downloads)](https://www.npmjs.com/package/@blueheartsworkshop/elastic-timetable)
+[![CI](https://github.com/BlueHeartsWorkShop/elastic-timetable/actions/workflows/ci.yml/badge.svg)](https://github.com/BlueHeartsWorkShop/elastic-timetable/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 
 A **React 19 · Vue 3.5+ · Svelte 5 · Web Components** timetable for booking screens where many short appointments land on the same rooms at the same time. Rows use a fixed time step; when several bookings fall into one row, that row grows in every column and cards stack in order instead of squeezing side by side or overlapping.
@@ -13,11 +13,11 @@ A **React 19 · Vue 3.5+ · Svelte 5 · Web Components** timetable for booking s
 
 **v0.8.0** — Buffer before/after padding, groupId-linked highlighting, collapsible column groups, responsive snap/compact presets, `findAvailableSlots`, ICS/CSV export.
 
-**[Website and React demo](https://blueheart0.github.io/elastic-timetable/)** ·
-[Vue 3 demo](https://blueheart0.github.io/elastic-timetable/demos/vue/) ·
-[Svelte 5 demo](https://blueheart0.github.io/elastic-timetable/demos/svelte/) ·
-[Docs](https://blueheart0.github.io/elastic-timetable/docs/api) ·
-[Storybook](https://blueheart0.github.io/elastic-timetable/storybook/) ·
+**[Website and React demo](https://blueheartsworkshop.github.io/elastic-timetable/)** ·
+[Vue 3 demo](https://blueheartsworkshop.github.io/elastic-timetable/demos/vue/) ·
+[Svelte 5 demo](https://blueheartsworkshop.github.io/elastic-timetable/demos/svelte/) ·
+[Docs](https://blueheartsworkshop.github.io/elastic-timetable/docs/api) ·
+[Storybook](https://blueheartsworkshop.github.io/elastic-timetable/storybook/) ·
 [한국어](./README.ko.md)
 
 <picture>
@@ -42,15 +42,15 @@ Studio A has three bookings at 09:00, so the 09:00 row expands to three lines ac
 ## Quick start
 
 ```bash
-npm install @blueheart0/elastic-timetable-react   # React 19
-npm install @blueheart0/elastic-timetable-vue     # Vue 3.5+
-npm install @blueheart0/elastic-timetable-svelte  # Svelte 5
-npm install @blueheart0/elastic-timetable-wc      # Web Component
+npm install @blueheartsworkshop/elastic-timetable-react   # React 19
+npm install @blueheartsworkshop/elastic-timetable-vue     # Vue 3.5+
+npm install @blueheartsworkshop/elastic-timetable-svelte  # Svelte 5
+npm install @blueheartsworkshop/elastic-timetable-wc      # Web Component
 ```
 
 ```tsx
-import { ElasticTimetable } from "@blueheart0/elastic-timetable-react";
-import "@blueheart0/elastic-timetable-react/styles.css";
+import { ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-react";
+import "@blueheartsworkshop/elastic-timetable-react/styles.css";
 
 const columns = [
   { id: "a", label: "Room A" },
@@ -72,15 +72,15 @@ ESM only, with bundled TypeScript types. See the [Framework guide](./docs/framew
 
 ### Web Component
 
-For plain HTML/TypeScript, or other frameworks such as Angular and Solid, use the `<elastic-timetable>` custom element from `@blueheart0/elastic-timetable-wc`. Pass the time axis as HTML attributes and data as JS properties. See the [Framework guide](./docs/frameworks.md#web-component) for details.
+For plain HTML/TypeScript, or other frameworks such as Angular and Solid, use the `<elastic-timetable>` custom element from `@blueheartsworkshop/elastic-timetable-wc`. Pass the time axis as HTML attributes and data as JS properties. See the [Framework guide](./docs/frameworks.md#web-component) for details.
 
 ```html
 <elastic-timetable start="09:00" end="18:00" step="10"></elastic-timetable>
 ```
 
 ```ts
-import { defineElasticTimetableElement, type ElasticTimetableElement } from "@blueheart0/elastic-timetable-wc";
-import "@blueheart0/elastic-timetable-wc/styles.css";
+import { defineElasticTimetableElement, type ElasticTimetableElement } from "@blueheartsworkshop/elastic-timetable-wc";
+import "@blueheartsworkshop/elastic-timetable-wc/styles.css";
 
 defineElasticTimetableElement();
 
@@ -131,15 +131,15 @@ See [Theming and dark mode](./docs/theming.md) for all variables and [Customizin
 
 ## Packages
 
-| Package                                                     | What it is                                                          |
-| ----------------------------------------------------------- | ------------------------------------------------------------------- |
-| [`@blueheart0/elastic-timetable-react`](./packages/react)   | React 19 component and default styles (re-exports the core)         |
-| [`@blueheart0/elastic-timetable-vue`](./packages/vue)       | Vue 3.5+ Composition API component & scoped slots (re-exports core) |
-| [`@blueheart0/elastic-timetable-svelte`](./packages/svelte) | Svelte 5 Runes & Snippets component and styles (re-exports core)    |
-| [`@blueheart0/elastic-timetable-wc`](./packages/wc)         | `<elastic-timetable>` custom element and styles (re-exports core)   |
-| [`@blueheart0/elastic-timetable`](./packages/core)          | Framework-free layout engine, DOM controllers, and shared CSS       |
+| Package                                                             | What it is                                                          |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| [`@blueheartsworkshop/elastic-timetable-react`](./packages/react)   | React 19 component and default styles (re-exports the core)         |
+| [`@blueheartsworkshop/elastic-timetable-vue`](./packages/vue)       | Vue 3.5+ Composition API component & scoped slots (re-exports core) |
+| [`@blueheartsworkshop/elastic-timetable-svelte`](./packages/svelte) | Svelte 5 Runes & Snippets component and styles (re-exports core)    |
+| [`@blueheartsworkshop/elastic-timetable-wc`](./packages/wc)         | `<elastic-timetable>` custom element and styles (re-exports core)   |
+| [`@blueheartsworkshop/elastic-timetable`](./packages/core)          | Framework-free layout engine, DOM controllers, and shared CSS       |
 
-All five packages are versioned and released together on npm: [react](https://www.npmjs.com/package/@blueheart0/elastic-timetable-react), [vue](https://www.npmjs.com/package/@blueheart0/elastic-timetable-vue), [svelte](https://www.npmjs.com/package/@blueheart0/elastic-timetable-svelte), [wc](https://www.npmjs.com/package/@blueheart0/elastic-timetable-wc), [core](https://www.npmjs.com/package/@blueheart0/elastic-timetable). Try the live demos for [React / landing](https://blueheart0.github.io/elastic-timetable/), [Vue 3](https://blueheart0.github.io/elastic-timetable/demos/vue/), and [Svelte 5](https://blueheart0.github.io/elastic-timetable/demos/svelte/). React 18 or plain DOM/Canvas apps can use the core and `./dom` controllers directly ([Framework guide](./docs/frameworks.md)).
+All five packages are versioned and released together on npm: [react](https://www.npmjs.com/package/@blueheartsworkshop/elastic-timetable-react), [vue](https://www.npmjs.com/package/@blueheartsworkshop/elastic-timetable-vue), [svelte](https://www.npmjs.com/package/@blueheartsworkshop/elastic-timetable-svelte), [wc](https://www.npmjs.com/package/@blueheartsworkshop/elastic-timetable-wc), [core](https://www.npmjs.com/package/@blueheartsworkshop/elastic-timetable). Try the live demos for [React / landing](https://blueheartsworkshop.github.io/elastic-timetable/), [Vue 3](https://blueheartsworkshop.github.io/elastic-timetable/demos/vue/), and [Svelte 5](https://blueheartsworkshop.github.io/elastic-timetable/demos/svelte/). React 18 or plain DOM/Canvas apps can use the core and `./dom` controllers directly ([Framework guide](./docs/frameworks.md)).
 
 ## Documentation
 
@@ -155,7 +155,7 @@ All five packages are versioned and released together on npm: [react](https://ww
 | [Storybook](./docs/storybook.md)                     | Rule & showcase stories plus CI browser verification             |
 | [Releasing](./docs/releasing.md)                     | 5-package npm release flow and GitHub Pages deploy               |
 
-Website: [blueheart0.github.io/elastic-timetable](https://blueheart0.github.io/elastic-timetable/)
+Website: [blueheartsworkshop.github.io/elastic-timetable](https://blueheartsworkshop.github.io/elastic-timetable/)
 
 ## Development
 
@@ -190,7 +190,7 @@ CI also runs real-browser Storybook checks (every story renders, virtualization,
 - [x] npm releases (`0.1.0`, `0.2.0`, `0.2.1`, `0.3.0`, `0.4.0`; `0.5.0` ready for release)
 - [x] Pointer, touch, and keyboard move, 2-edge resize, refusal reasons, range selection, external drop
 - [x] Duration-bar lane cap (`maxBarLanes`), RTL, and print styles
-- [x] Official Vue 3.5+ (`@blueheart0/elastic-timetable-vue`) and Svelte 5 (`@blueheart0/elastic-timetable-svelte`) packages and demos
+- [x] Official Vue 3.5+ (`@blueheartsworkshop/elastic-timetable-vue`) and Svelte 5 (`@blueheartsworkshop/elastic-timetable-svelte`) packages and demos
 - [x] Same-cell `order` reordering, linked highlight & header badges, sticky `pinnedTopItems` band, `backgroundRanges`, `collapseEmptyRanges`, and `nowIndicator="line"`
 
 ## License

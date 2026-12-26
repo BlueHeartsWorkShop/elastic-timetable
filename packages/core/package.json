@@ -1,12 +1,12 @@
 {
-  "name": "@blueheart0/elastic-timetable",
-  "version": "0.9.0",
+  "name": "@blueheartsworkshop/elastic-timetable",
+  "version": "0.9.1",
   "description": "Framework-agnostic layout engine, DOM controllers, and stylesheets for elastic timetables.",
   "license": "MIT",
   "author": "blueheart0 (https://github.com/blueheart0)",
-  "homepage": "https://blueheart0.github.io/elastic-timetable/",
+  "homepage": "https://blueheartsworkshop.github.io/elastic-timetable/",
   "bugs": {
-    "url": "https://github.com/blueheart0/elastic-timetable/issues"
+    "url": "https://github.com/BlueHeartsWorkShop/elastic-timetable/issues"
   },
   "type": "module",
   "sideEffects": [
@@ -80,7 +80,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/blueheart0/elastic-timetable.git",
+    "url": "git+https://github.com/BlueHeartsWorkShop/elastic-timetable.git",
     "directory": "packages/core"
   },
   "publishConfig": {

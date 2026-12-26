@@ -1,5 +1,5 @@
 # Publishes the site (landing page and docs/*.md, English and Korean) and the Storybook to GitHub Pages:
-# https://blueheart0.github.io/elastic-timetable/ and .../storybook/.
+# https://blueheartsworkshop.github.io/elastic-timetable/ and .../storybook/.
 #
 # Runs on every push to main that changes the site, the docs, the library or the Storybook, and by hand
 # (Actions → Pages → Run workflow). Needs Settings → Pages → Source: "GitHub Actions".

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-`blueheart0/elastic-timetable` 모노레포에서 작업하는 AI 에이전트를 위한 프로젝트 안내서입니다.
+`BlueHeartsWorkShop/elastic-timetable` 모노레포에서 작업하는 AI 에이전트를 위한 프로젝트 안내서입니다.
 
 ## 프로젝트 개요
 
@@ -10,11 +10,11 @@
 
 ## 저장소 구조
 
-- `packages/core` (`@blueheart0/elastic-timetable`): 의존성 없는 프레임워크 무관 레이아웃 엔진(`computeLayout`, `flattenColumns`, `toMinutes`, `formatMinutes`), 무의존성 보조 모듈(`intervalIndex.ts`의 `createIntervalIndex`, `agenda.ts`의 `computeAgenda`, `timeAdapter.ts`의 `createTemporalTimeAdapter`/`temporalToMinutes`), `./dom` 공용 상호작용·가상화 컨트롤러, `./styles.css` 및 `./themes/astryx*.css` 단일 원본.
-- `packages/react` (`@blueheart0/elastic-timetable-react`): React 19 `<ElasticTimetable>` 어댑터.
-- `packages/vue` (`@blueheart0/elastic-timetable-vue`): Vue 3.5+ `<ElasticTimetable>` 어댑터 (`#item`/`#time`/`#column-header` scoped slots, `useTemplateRef` 핸들).
-- `packages/svelte` (`@blueheart0/elastic-timetable-svelte`): Svelte 5(Runes & Snippets) `<ElasticTimetable>` 어댑터 (`dist/ElasticTimetable.svelte` 순수 JS 변환 배포).
-- `packages/wc` (`@blueheart0/elastic-timetable-wc`): 무의존성 Web Component `<elastic-timetable>` 어댑터 (Light DOM, SSR 안전).
+- `packages/core` (`@blueheartsworkshop/elastic-timetable`): 의존성 없는 프레임워크 무관 레이아웃 엔진(`computeLayout`, `flattenColumns`, `toMinutes`, `formatMinutes`), 무의존성 보조 모듈(`intervalIndex.ts`의 `createIntervalIndex`, `agenda.ts`의 `computeAgenda`, `timeAdapter.ts`의 `createTemporalTimeAdapter`/`temporalToMinutes`), `./dom` 공용 상호작용·가상화 컨트롤러, `./styles.css` 및 `./themes/astryx*.css` 단일 원본.
+- `packages/react` (`@blueheartsworkshop/elastic-timetable-react`): React 19 `<ElasticTimetable>` 어댑터.
+- `packages/vue` (`@blueheartsworkshop/elastic-timetable-vue`): Vue 3.5+ `<ElasticTimetable>` 어댑터 (`#item`/`#time`/`#column-header` scoped slots, `useTemplateRef` 핸들).
+- `packages/svelte` (`@blueheartsworkshop/elastic-timetable-svelte`): Svelte 5(Runes & Snippets) `<ElasticTimetable>` 어댑터 (`dist/ElasticTimetable.svelte` 순수 JS 변환 배포).
+- `packages/wc` (`@blueheartsworkshop/elastic-timetable-wc`): 무의존성 Web Component `<elastic-timetable>` 어댑터 (Light DOM, SSR 안전).
 - `apps/demo`, `apps/demo-vue`, `apps/demo-svelte`: React / Vue / Svelte 인터랙티브 데모 앱 (`pnpm dev`, `pnpm dev:vue`, `pnpm dev:svelte`).
 - `apps/storybook`: 레이아웃 규칙별 스토리, 한국어/영어 전환, 큰 표/가상화/Ctrl+F 검증 (`pnpm storybook`).
 - `apps/site`: GitHub Pages용 랜딩(프레임워크 전환 탭) 및 문서 사이트 (`pnpm --filter site dev`).
@@ -69,10 +69,10 @@ pnpm --filter storybook build-storybook
 5. **ESM 및 패키지 배포 제약**:
    - `packages/core`와 `packages/react`의 버전은 항상 동일하게 유지합니다.
    - 빌드된 `dist/index.js`가 번들러 없이 순수 Node ESM에서 바로 `import`되어야 하므로 상대 경로 import 규칙(`.js` 확장자 등)과 `package.json` `exports`를 유지합니다.
-   - 배포되는 `packages/*`에는 `workspace:` 의존성 범위가 남지 않도록 `pnpm check:packages`로 확인합니다(`@blueheart0/elastic-timetable-react`는 pack 시 변환 검증).
+   - 배포되는 `packages/*`에는 `workspace:` 의존성 범위가 남지 않도록 `pnpm check:packages`로 확인합니다(`@blueheartsworkshop/elastic-timetable-react`는 pack 시 변환 검증).
 6. **커버리지 임계값**: `vitest.config.ts`에 `statements: 95`, `branches: 87`, `functions: 95`, `lines: 97` 기준이 설정되어 있습니다.
 7. **Git / PR 워크플로**:
-   - `blueheart0/elastic-timetable` 저장소는 squash-only 병합과 병합 후 브랜치 자동 삭제를 사용합니다.
+   - `BlueHeartsWorkShop/elastic-timetable` 저장소는 squash-only 병합과 병합 후 브랜치 자동 삭제를 사용합니다.
    - 커밋 제목과 PR 제목은 간결한 한국어로 작성하고, 변경 이유와 검증 결과를 요약합니다.
 8. **새 버전·기능 릴리스 전 필수 동기화 체크리스트**:
    - `docs/*.{md,ko.md}` (`api`, `behavior`, `theming`, `customizing`, `comparison`, `frameworks`, `storybook`, `releasing`) 및 `docs/images/releasing-pipeline-*.svg`

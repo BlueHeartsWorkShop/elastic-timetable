@@ -36,9 +36,9 @@ import type {
   TimetableItem,
   TimetableMessages,
   VirtualizeOption,
-} from "@blueheart0/elastic-timetable";
-import { DEFAULT_VIRTUALIZE_THRESHOLD } from "@blueheart0/elastic-timetable";
-import { defaultGetItemText } from "@blueheart0/elastic-timetable/dom";
+} from "@blueheartsworkshop/elastic-timetable";
+import { DEFAULT_VIRTUALIZE_THRESHOLD } from "@blueheartsworkshop/elastic-timetable";
+import { defaultGetItemText } from "@blueheartsworkshop/elastic-timetable/dom";
 
 export type ElasticTimetableRendererResult = string | Node | null;
 type ItemCallback = (item: TimetableItem, placement: CardPlacement, info: ItemActionInfo) => void;

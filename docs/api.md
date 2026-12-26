@@ -2,13 +2,13 @@
 
 [한국어](./api.ko.md)
 
-Every prop, keyboard and screen-reader behavior, move/resize flow, virtualization option, and direct core usage for `<ElasticTimetable>`. Interactive examples for every feature live in [Storybook](https://blueheart0.github.io/elastic-timetable/storybook/).
+Every prop, keyboard and screen-reader behavior, move/resize flow, virtualization option, and direct core usage for `<ElasticTimetable>`. Interactive examples for every feature live in [Storybook](https://blueheartsworkshop.github.io/elastic-timetable/storybook/).
 
 ## Usage
 
 ```tsx
-import { ElasticTimetable } from "@blueheart0/elastic-timetable-react";
-import "@blueheart0/elastic-timetable-react/styles.css";
+import { ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-react";
+import "@blueheartsworkshop/elastic-timetable-react/styles.css";
 
 const columns = [
   { id: "a", label: "Room A" },
@@ -289,7 +289,7 @@ table.current?.scrollToColumn("room-b", { inline: "nearest" });
 Times accept `Date` (local wall-clock time), dayjs/Moment (`hour()`/`minute()` preserve `utc()` and `tz()` zones), date-fns (`Date`), and Temporal/Luxon objects. Only time of day counts; the column defines the date.
 
 ```ts
-import { minutesToDate, splitMinutes } from "@blueheart0/elastic-timetable-react";
+import { minutesToDate, splitMinutes } from "@blueheartsworkshop/elastic-timetable-react";
 
 const day = new Date(2026, 11, 1); // date of the item's column
 const apply = (e: ItemChangeEvent<Booking>) => {
@@ -328,7 +328,7 @@ Pass `timeAdapter` to change how times are written and read. The library adds no
 `temporalToMinutes(value)` converts any `TemporalTimeLike` (`{ hour, minute, second?, millisecond? }`, such as a `Temporal.PlainTime` or `PlainDateTime`) to minutes since 00:00. Seconds become a fraction of a minute and `millisecond` is ignored. It throws a `RangeError` when the result is not finite.
 
 ```tsx
-import { createTemporalTimeAdapter, temporalToMinutes } from "@blueheart0/elastic-timetable-react";
+import { createTemporalTimeAdapter, temporalToMinutes } from "@blueheartsworkshop/elastic-timetable-react";
 
 const timeAdapter = createTemporalTimeAdapter("en-US", { hour12: true });
 
@@ -343,7 +343,7 @@ The date libraries below are your app's dependencies, not the package's. Each re
 #### `Intl.DateTimeFormat`
 
 ```tsx
-import { createIntlTimeAdapter, ElasticTimetable } from "@blueheart0/elastic-timetable-react";
+import { createIntlTimeAdapter, ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-react";
 
 const timeAdapter = createIntlTimeAdapter("en-US", { hour12: true });
 
@@ -353,7 +353,7 @@ const timeAdapter = createIntlTimeAdapter("en-US", { hour12: true });
 #### dayjs
 
 ```ts
-import { splitMinutes, type TimeAdapter } from "@blueheart0/elastic-timetable-react";
+import { splitMinutes, type TimeAdapter } from "@blueheartsworkshop/elastic-timetable-react";
 import dayjs from "dayjs";
 
 const timeAdapter: TimeAdapter = {
@@ -367,7 +367,7 @@ const timeAdapter: TimeAdapter = {
 #### date-fns
 
 ```ts
-import { splitMinutes, type TimeAdapter } from "@blueheart0/elastic-timetable-react";
+import { splitMinutes, type TimeAdapter } from "@blueheartsworkshop/elastic-timetable-react";
 import { format } from "date-fns";
 
 const timeAdapter: TimeAdapter = {
@@ -381,7 +381,7 @@ const timeAdapter: TimeAdapter = {
 #### Luxon
 
 ```ts
-import { splitMinutes, type TimeAdapter } from "@blueheart0/elastic-timetable-react";
+import { splitMinutes, type TimeAdapter } from "@blueheartsworkshop/elastic-timetable-react";
 import { DateTime } from "luxon";
 
 const timeAdapter: TimeAdapter = {
@@ -393,7 +393,7 @@ const timeAdapter: TimeAdapter = {
 #### Temporal
 
 ```ts
-import { splitMinutes, type TimeAdapter } from "@blueheart0/elastic-timetable-react";
+import { splitMinutes, type TimeAdapter } from "@blueheartsworkshop/elastic-timetable-react";
 
 // Requires a runtime with Temporal, or a polyfill.
 const timeAdapter: TimeAdapter = {
@@ -407,7 +407,7 @@ const timeAdapter: TimeAdapter = {
 Combine `dir="rtl"` (layout and arrow keys), `arMessages` (built-in labels and announcements), and an Arabic adapter (digits and day period).
 
 ```tsx
-import { arMessages, createIntlTimeAdapter, ElasticTimetable } from "@blueheart0/elastic-timetable-react";
+import { arMessages, createIntlTimeAdapter, ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-react";
 
 const timeAdapter = createIntlTimeAdapter("ar-SA", { numberingSystem: "arab" });
 
@@ -457,7 +457,7 @@ import {
   ElasticTimetable,
   historyKeyAction,
   type ItemChangeEvent,
-} from "@blueheart0/elastic-timetable-react";
+} from "@blueheartsworkshop/elastic-timetable-react";
 import { useState, useSyncExternalStore } from "react";
 
 function Schedule() {
@@ -501,7 +501,7 @@ function Schedule() {
 
 ```vue
 <script setup lang="ts">
-import { createScheduleHistory } from "@blueheart0/elastic-timetable-vue";
+import { createScheduleHistory } from "@blueheartsworkshop/elastic-timetable-vue";
 import { onScopeDispose, shallowRef } from "vue";
 
 const history = createScheduleHistory(initialItems);
@@ -513,7 +513,7 @@ onScopeDispose(history.subscribe((next) => (snapshot.value = next)));
 
 ```svelte
 <script lang="ts">
-  import { createScheduleHistory } from "@blueheart0/elastic-timetable-svelte";
+  import { createScheduleHistory } from "@blueheartsworkshop/elastic-timetable-svelte";
 
   const history = createScheduleHistory(initialItems);
   let snapshot = $state.raw(history.getSnapshot());
@@ -535,7 +535,7 @@ onScopeDispose(history.subscribe((next) => (snapshot.value = next)));
 ![Core computeLayout pipeline](./images/api-core-flow-en.svg)
 
 ```ts
-import { computeLayout } from "@blueheart0/elastic-timetable";
+import { computeLayout } from "@blueheartsworkshop/elastic-timetable";
 
 const layout = computeLayout(items, columns, {
   start: "09:00",
@@ -550,7 +550,7 @@ layout.hiddenBars; // bars omitted per column by maxBarLanes
 layout.skipped; // items outside range or in unknown columns
 ```
 
-Use the official packages for React 19, Vue 3.5+, and Svelte 5 (see [Vue, Svelte & Web Component guides](./frameworks.md); other frameworks can also use the [Web Component](#web-component)). On React 18, plain DOM, or other frameworks, wire placements directly into CSS Grid with `@blueheart0/elastic-timetable` and `/dom` controllers.
+Use the official packages for React 19, Vue 3.5+, and Svelte 5 (see [Vue, Svelte & Web Component guides](./frameworks.md); other frameworks can also use the [Web Component](#web-component)). On React 18, plain DOM, or other frameworks, wire placements directly into CSS Grid with `@blueheartsworkshop/elastic-timetable` and `/dom` controllers.
 
 ```ts
 const grid = document.querySelector<HTMLElement>("#schedule")!;
@@ -569,18 +569,18 @@ for (const p of layout.placements) {
 
 ### Exported TypeScript types
 
-- **Core (`@blueheart0/elastic-timetable`)**: `ColumnDef` (`width`, `minWidth`, `pinned`), `LeafColumn`, `ColumnPin`, `ColumnResizeEvent`, `ColumnReorderEvent`, `ColumnReorderPreview`, `ColumnSiblingInfo`, `ColumnReorderTarget`, `ResizeEdge` (`"start" | "end"`), `TimetableItem`, `LayoutOptions`, `TimetableLayout`, `Placement`, `CardPlacement`, `BarPlacement`, `Row`, `HeaderCell`, `PinnedTopItem`, `RenderPinnedTopItemContext`, `MoveToPinnedTopEvent`, `ScheduleFromPinnedTopEvent`, `PinnedTopMoveEvent`, `PinnedTopGroup`, `BackgroundRangeKind`, `BackgroundRange`, `BackgroundBandPlacement`, `ResolvedBackgroundRanges`, `CollapsedRangeSummary`, `CollapsedRangesOptions`, `CollapsedRangesResult`, `NowIndicatorMode`, `NowIndicatorPosition`, `OverlapCandidate`, `FindOverlappingOptions`, `SelectionAction`, `SelectionChangeEvent`, `ComputeNextSelectionOptions`, `ComputeNextSelectionResult`, `BatchMoveMember`, `BatchItemMoveEvent`, `BatchMoveBuildResult`, `TimeAdapter`, `ResolvedTimeAdapter`, `IntlTimeAdapterOptions`, `ScheduleHistory`, `ScheduleHistoryOptions`, `ScheduleHistorySnapshot`, `HistoryKeyAction`.
-- **History helpers (`@blueheart0/elastic-timetable`)**: `createScheduleHistory`, `historyKeyAction`, `applyItemChange`.
-- **Time and message helpers (`@blueheart0/elastic-timetable`)**: `createIntlTimeAdapter`, `createTemporalTimeAdapter`, `temporalToMinutes`, `TemporalTimeLike`, `TemporalTimeAdapterOptions`, `resolveTimeAdapter`, `defaultTimeAdapter`, `enMessages`, `koMessages`, `jaMessages`, `arMessages`.
-- **Column resize & reorder helpers (`@blueheart0/elastic-timetable`)**: `DEFAULT_COLUMN_RESIZE_MIN`, `DEFAULT_COLUMN_RESIZE_STEP`, `DEFAULT_COLUMN_RESIZE_LARGE_STEP`, `clampColumnWidth`, `computeResizedWidth`, `applyColumnResize`, `findReorderableSiblings`, `computeColumnReorderTarget`, `buildColumnReorder`, `applyColumnReorder`, `resolveColumnDropResult`.
-- **Index & agenda helpers (`@blueheart0/elastic-timetable`)**: `createIntervalIndex`, `IntervalIndex`, `IntervalIndexEntry`, `IntervalIndexOptions`, `computeAgenda`, `AgendaEntry`, `AgendaGroup`, `AgendaResult`, `ComputeAgendaOptions`.
-- **Selection, batch & overlap helpers (`@blueheart0/elastic-timetable`)**: `findOverlappingItems`, `normalizeSelectedIds`, `orderedItemIds`, `computeNextSelection`, `collectBatchMembers`, `clampBatchTarget`, `buildBatchMove`, `applyItemsMove`, `computeGuardedCanDropBatch`.
-- **Range helpers (`@blueheart0/elastic-timetable`)**: `collapsedRangeKey`, `resolveBackgroundRanges`, `composeCellDisabled`, `computeCollapsedRanges`, `defaultCollapsedRangeLabel`, `computeNowIndicator`.
-- **React (`@blueheart0/elastic-timetable-react`)**: `ElasticTimetableProps`, `ElasticTimetableHandle`, `ScrollToOptions`, `ItemChangeEvent`, `ResizeEdges` (`"end" | "start" | "both"`), `DropResult` (`boolean | string`), `DragMessage`, `RangeSelectEvent`, `ExternalDropEvent`, `CellInfo`, `RenderItemContext`, `ItemActionInfo`.
+- **Core (`@blueheartsworkshop/elastic-timetable`)**: `ColumnDef` (`width`, `minWidth`, `pinned`), `LeafColumn`, `ColumnPin`, `ColumnResizeEvent`, `ColumnReorderEvent`, `ColumnReorderPreview`, `ColumnSiblingInfo`, `ColumnReorderTarget`, `ResizeEdge` (`"start" | "end"`), `TimetableItem`, `LayoutOptions`, `TimetableLayout`, `Placement`, `CardPlacement`, `BarPlacement`, `Row`, `HeaderCell`, `PinnedTopItem`, `RenderPinnedTopItemContext`, `MoveToPinnedTopEvent`, `ScheduleFromPinnedTopEvent`, `PinnedTopMoveEvent`, `PinnedTopGroup`, `BackgroundRangeKind`, `BackgroundRange`, `BackgroundBandPlacement`, `ResolvedBackgroundRanges`, `CollapsedRangeSummary`, `CollapsedRangesOptions`, `CollapsedRangesResult`, `NowIndicatorMode`, `NowIndicatorPosition`, `OverlapCandidate`, `FindOverlappingOptions`, `SelectionAction`, `SelectionChangeEvent`, `ComputeNextSelectionOptions`, `ComputeNextSelectionResult`, `BatchMoveMember`, `BatchItemMoveEvent`, `BatchMoveBuildResult`, `TimeAdapter`, `ResolvedTimeAdapter`, `IntlTimeAdapterOptions`, `ScheduleHistory`, `ScheduleHistoryOptions`, `ScheduleHistorySnapshot`, `HistoryKeyAction`.
+- **History helpers (`@blueheartsworkshop/elastic-timetable`)**: `createScheduleHistory`, `historyKeyAction`, `applyItemChange`.
+- **Time and message helpers (`@blueheartsworkshop/elastic-timetable`)**: `createIntlTimeAdapter`, `createTemporalTimeAdapter`, `temporalToMinutes`, `TemporalTimeLike`, `TemporalTimeAdapterOptions`, `resolveTimeAdapter`, `defaultTimeAdapter`, `enMessages`, `koMessages`, `jaMessages`, `arMessages`.
+- **Column resize & reorder helpers (`@blueheartsworkshop/elastic-timetable`)**: `DEFAULT_COLUMN_RESIZE_MIN`, `DEFAULT_COLUMN_RESIZE_STEP`, `DEFAULT_COLUMN_RESIZE_LARGE_STEP`, `clampColumnWidth`, `computeResizedWidth`, `applyColumnResize`, `findReorderableSiblings`, `computeColumnReorderTarget`, `buildColumnReorder`, `applyColumnReorder`, `resolveColumnDropResult`.
+- **Index & agenda helpers (`@blueheartsworkshop/elastic-timetable`)**: `createIntervalIndex`, `IntervalIndex`, `IntervalIndexEntry`, `IntervalIndexOptions`, `computeAgenda`, `AgendaEntry`, `AgendaGroup`, `AgendaResult`, `ComputeAgendaOptions`.
+- **Selection, batch & overlap helpers (`@blueheartsworkshop/elastic-timetable`)**: `findOverlappingItems`, `normalizeSelectedIds`, `orderedItemIds`, `computeNextSelection`, `collectBatchMembers`, `clampBatchTarget`, `buildBatchMove`, `applyItemsMove`, `computeGuardedCanDropBatch`.
+- **Range helpers (`@blueheartsworkshop/elastic-timetable`)**: `collapsedRangeKey`, `resolveBackgroundRanges`, `composeCellDisabled`, `computeCollapsedRanges`, `defaultCollapsedRangeLabel`, `computeNowIndicator`.
+- **React (`@blueheartsworkshop/elastic-timetable-react`)**: `ElasticTimetableProps`, `ElasticTimetableHandle`, `ScrollToOptions`, `ItemChangeEvent`, `ResizeEdges` (`"end" | "start" | "both"`), `DropResult` (`boolean | string`), `DragMessage`, `RangeSelectEvent`, `ExternalDropEvent`, `CellInfo`, `RenderItemContext`, `ItemActionInfo`.
 
 ## Web Component
 
-`@blueheart0/elastic-timetable-wc` provides the `<elastic-timetable>` custom element. It has no third-party runtime dependencies and re-exports the core types and utilities of `@blueheart0/elastic-timetable`. Styles are `@blueheart0/elastic-timetable-wc/styles.css` and `themes/astryx*.css`. See the [Web Component guide](./frameworks.md#web-component) for an example.
+`@blueheartsworkshop/elastic-timetable-wc` provides the `<elastic-timetable>` custom element. It has no third-party runtime dependencies and re-exports the core types and utilities of `@blueheartsworkshop/elastic-timetable`. Styles are `@blueheartsworkshop/elastic-timetable-wc/styles.css` and `themes/astryx*.css`. See the [Web Component guide](./frameworks.md#web-component) for an example.
 
 ### Exports
 
@@ -784,7 +784,7 @@ export interface IntervalIndexEntry<T extends TimetableItem = TimetableItem> {
 - It throws a `RangeError` when `start` or `end` is not finite, or when `end` is not after `start`.
 
 ```ts
-import { createIntervalIndex } from "@blueheart0/elastic-timetable";
+import { createIntervalIndex } from "@blueheartsworkshop/elastic-timetable";
 
 const index = createIntervalIndex(items, { columns, start: "09:00", end: "18:00", includeBuffers: true });
 
@@ -840,7 +840,7 @@ export interface AgendaEntry<T extends TimetableItem = TimetableItem> {
 - It throws a `RangeError` when `start` or `end` is not finite, or when `end` is not after `start`.
 
 ```ts
-import { computeAgenda, createIntlTimeAdapter } from "@blueheart0/elastic-timetable";
+import { computeAgenda, createIntlTimeAdapter } from "@blueheartsworkshop/elastic-timetable";
 
 const { groups, skipped } = computeAgenda(items, columns, {
   start: "09:00",

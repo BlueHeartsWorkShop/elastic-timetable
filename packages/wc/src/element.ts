@@ -7,7 +7,7 @@ import type {
   SelectionChangeEvent,
   TimeInput,
   TimetableItem,
-} from "@blueheart0/elastic-timetable";
+} from "@blueheartsworkshop/elastic-timetable";
 import {
   clampPosition,
   computeGuardedCanDrop,
@@ -35,7 +35,7 @@ import {
   scrollKeyboardDragPreviewIntoView,
   scrollToRow,
   type VirtualWindowRefs,
-} from "@blueheart0/elastic-timetable/dom";
+} from "@blueheartsworkshop/elastic-timetable/dom";
 import {
   attributes,
   type Callbacks,

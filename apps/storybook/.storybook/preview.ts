@@ -1,9 +1,9 @@
 import type { Decorator, Preview } from "@storybook/react-vite";
-import "@blueheart0/elastic-timetable-react/styles.css";
-import "@blueheart0/elastic-timetable-react/themes/astryx.css";
-import "@blueheart0/elastic-timetable-react/themes/astryx-neutral.css";
-import "@blueheart0/elastic-timetable-react/themes/astryx-matcha.css";
-import "@blueheart0/elastic-timetable-react/themes/astryx-y2k.css";
+import "@blueheartsworkshop/elastic-timetable-react/styles.css";
+import "@blueheartsworkshop/elastic-timetable-react/themes/astryx.css";
+import "@blueheartsworkshop/elastic-timetable-react/themes/astryx-neutral.css";
+import "@blueheartsworkshop/elastic-timetable-react/themes/astryx-matcha.css";
+import "@blueheartsworkshop/elastic-timetable-react/themes/astryx-y2k.css";
 // Real Astryx themes, for the bridge stories. They only apply inside [data-astryx-theme].
 import "@astryxdesign/theme-neutral/theme.css";
 import "@astryxdesign/theme-matcha/theme.css";

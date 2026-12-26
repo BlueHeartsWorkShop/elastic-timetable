@@ -21,7 +21,7 @@ import {
   type TimeInput,
   type TimetableItem,
   toMinutes,
-} from "@blueheart0/elastic-timetable";
+} from "@blueheartsworkshop/elastic-timetable";
 import axe from "axe-core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";

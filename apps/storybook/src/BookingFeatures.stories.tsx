@@ -1,11 +1,11 @@
-import { exportToCsv, exportToIcs } from "@blueheart0/elastic-timetable/export";
+import { exportToCsv, exportToIcs } from "@blueheartsworkshop/elastic-timetable/export";
 import type {
   ColumnDef,
   ElasticTimetableHandle,
   ItemChangeEvent,
   TimetableItem,
-} from "@blueheart0/elastic-timetable-react";
-import { ElasticTimetable, findAvailableSlots, formatMinutes } from "@blueheart0/elastic-timetable-react";
+} from "@blueheartsworkshop/elastic-timetable-react";
+import { ElasticTimetable, findAvailableSlots, formatMinutes } from "@blueheartsworkshop/elastic-timetable-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useRef, useState } from "react";
 import { Bi, bi } from "./i18n";

@@ -1,12 +1,12 @@
 {
-  "name": "@blueheart0/elastic-timetable-svelte",
-  "version": "0.9.0",
+  "name": "@blueheartsworkshop/elastic-timetable-svelte",
+  "version": "0.9.1",
   "description": "Svelte 5 timetable whose rows grow to stack concurrent items instead of squeezing them.",
   "license": "MIT",
   "author": "blueheart0 (https://github.com/blueheart0)",
-  "homepage": "https://blueheart0.github.io/elastic-timetable/",
+  "homepage": "https://blueheartsworkshop.github.io/elastic-timetable/",
   "bugs": {
-    "url": "https://github.com/blueheart0/elastic-timetable/issues"
+    "url": "https://github.com/BlueHeartsWorkShop/elastic-timetable/issues"
   },
   "type": "module",
   "sideEffects": [
@@ -53,7 +53,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit && node scripts/build.mjs --check"
   },
   "dependencies": {
-    "@blueheart0/elastic-timetable": "workspace:*"
+    "@blueheartsworkshop/elastic-timetable": "workspace:*"
   },
   "peerDependencies": {
     "svelte": "^5.20.0"
@@ -75,7 +75,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/blueheart0/elastic-timetable.git",
+    "url": "git+https://github.com/BlueHeartsWorkShop/elastic-timetable.git",
     "directory": "packages/svelte"
   },
   "devDependencies": {

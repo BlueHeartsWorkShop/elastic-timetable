@@ -2,13 +2,13 @@
 
 [English](./api.md)
 
-`<ElasticTimetable>`의 모든 prop, 키보드·스크린리더 동작, 이동·리사이즈, 큰 표 가상화, 그리고 프레임워크 무관 코어 엔진 사용법을 안내합니다. 각 기능은 [Storybook](https://blueheart0.github.io/elastic-timetable/storybook/)에서 직접 조작해 볼 수 있습니다.
+`<ElasticTimetable>`의 모든 prop, 키보드·스크린리더 동작, 이동·리사이즈, 큰 표 가상화, 그리고 프레임워크 무관 코어 엔진 사용법을 안내합니다. 각 기능은 [Storybook](https://blueheartsworkshop.github.io/elastic-timetable/storybook/)에서 직접 조작해 볼 수 있습니다.
 
 ## 사용법
 
 ```tsx
-import { ElasticTimetable } from "@blueheart0/elastic-timetable-react";
-import "@blueheart0/elastic-timetable-react/styles.css";
+import { ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-react";
+import "@blueheartsworkshop/elastic-timetable-react/styles.css";
 
 const columns = [
   { id: "a", label: "A실" },
@@ -289,7 +289,7 @@ table.current?.scrollToColumn("room-b", { inline: "nearest" });
 시간 입력은 `Date`(로컬 벽시계), dayjs·Moment(`hour()`·`minute()`로 `utc()`·`tz()` 보존), date-fns(`Date`), Temporal·Luxon 객체를 모두 허용합니다. 시각만 추출하며 날짜는 열이 결정합니다.
 
 ```ts
-import { minutesToDate, splitMinutes } from "@blueheart0/elastic-timetable-react";
+import { minutesToDate, splitMinutes } from "@blueheartsworkshop/elastic-timetable-react";
 
 const day = new Date(2026, 11, 1); // 일정이 속한 열의 날짜
 const apply = (e: ItemChangeEvent<Booking>) => {
@@ -328,7 +328,7 @@ const apply = (e: ItemChangeEvent<Booking>) => {
 `temporalToMinutes(value)`는 `TemporalTimeLike`(`{ hour, minute, second?, millisecond? }`, 예: `Temporal.PlainTime`, `PlainDateTime`)를 00:00 기준 분으로 변환합니다. 초는 분의 소수로 반영되고 `millisecond`는 무시합니다. 결과가 유한하지 않으면 `RangeError`를 던집니다.
 
 ```tsx
-import { createTemporalTimeAdapter, temporalToMinutes } from "@blueheart0/elastic-timetable-react";
+import { createTemporalTimeAdapter, temporalToMinutes } from "@blueheartsworkshop/elastic-timetable-react";
 
 const timeAdapter = createTemporalTimeAdapter("ko-KR", { hour12: false });
 
@@ -343,7 +343,7 @@ const start = temporalToMinutes(Temporal.PlainTime.from("09:30")); // 570
 #### `Intl.DateTimeFormat`
 
 ```tsx
-import { createIntlTimeAdapter, ElasticTimetable } from "@blueheart0/elastic-timetable-react";
+import { createIntlTimeAdapter, ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-react";
 
 const timeAdapter = createIntlTimeAdapter("ko-KR");
 
@@ -353,7 +353,7 @@ const timeAdapter = createIntlTimeAdapter("ko-KR");
 #### dayjs
 
 ```ts
-import { splitMinutes, type TimeAdapter } from "@blueheart0/elastic-timetable-react";
+import { splitMinutes, type TimeAdapter } from "@blueheartsworkshop/elastic-timetable-react";
 import dayjs from "dayjs";
 
 const timeAdapter: TimeAdapter = {
@@ -367,7 +367,7 @@ const timeAdapter: TimeAdapter = {
 #### date-fns
 
 ```ts
-import { splitMinutes, type TimeAdapter } from "@blueheart0/elastic-timetable-react";
+import { splitMinutes, type TimeAdapter } from "@blueheartsworkshop/elastic-timetable-react";
 import { format } from "date-fns";
 
 const timeAdapter: TimeAdapter = {
@@ -381,7 +381,7 @@ const timeAdapter: TimeAdapter = {
 #### Luxon
 
 ```ts
-import { splitMinutes, type TimeAdapter } from "@blueheart0/elastic-timetable-react";
+import { splitMinutes, type TimeAdapter } from "@blueheartsworkshop/elastic-timetable-react";
 import { DateTime } from "luxon";
 
 const timeAdapter: TimeAdapter = {
@@ -393,7 +393,7 @@ const timeAdapter: TimeAdapter = {
 #### Temporal
 
 ```ts
-import { splitMinutes, type TimeAdapter } from "@blueheart0/elastic-timetable-react";
+import { splitMinutes, type TimeAdapter } from "@blueheartsworkshop/elastic-timetable-react";
 
 // Temporal을 지원하는 런타임이나 polyfill이 필요합니다.
 const timeAdapter: TimeAdapter = {
@@ -407,7 +407,7 @@ const timeAdapter: TimeAdapter = {
 `dir="rtl"`(레이아웃과 방향키), `arMessages`(내장 라벨과 안내), 아랍어 어댑터(숫자와 오전·오후 표기)를 함께 사용합니다.
 
 ```tsx
-import { arMessages, createIntlTimeAdapter, ElasticTimetable } from "@blueheart0/elastic-timetable-react";
+import { arMessages, createIntlTimeAdapter, ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-react";
 
 const timeAdapter = createIntlTimeAdapter("ar-SA", { numberingSystem: "arab" });
 
@@ -457,7 +457,7 @@ import {
   ElasticTimetable,
   historyKeyAction,
   type ItemChangeEvent,
-} from "@blueheart0/elastic-timetable-react";
+} from "@blueheartsworkshop/elastic-timetable-react";
 import { useState, useSyncExternalStore } from "react";
 
 function Schedule() {
@@ -501,7 +501,7 @@ function Schedule() {
 
 ```vue
 <script setup lang="ts">
-import { createScheduleHistory } from "@blueheart0/elastic-timetable-vue";
+import { createScheduleHistory } from "@blueheartsworkshop/elastic-timetable-vue";
 import { onScopeDispose, shallowRef } from "vue";
 
 const history = createScheduleHistory(initialItems);
@@ -513,7 +513,7 @@ onScopeDispose(history.subscribe((next) => (snapshot.value = next)));
 
 ```svelte
 <script lang="ts">
-  import { createScheduleHistory } from "@blueheart0/elastic-timetable-svelte";
+  import { createScheduleHistory } from "@blueheartsworkshop/elastic-timetable-svelte";
 
   const history = createScheduleHistory(initialItems);
   let snapshot = $state.raw(history.getSnapshot());
@@ -535,7 +535,7 @@ onScopeDispose(history.subscribe((next) => (snapshot.value = next)));
 ![코어 computeLayout 배치 파이프라인](./images/api-core-flow-ko.svg)
 
 ```ts
-import { computeLayout } from "@blueheart0/elastic-timetable";
+import { computeLayout } from "@blueheartsworkshop/elastic-timetable";
 
 const layout = computeLayout(items, columns, {
   start: "09:00",
@@ -550,7 +550,7 @@ layout.hiddenBars; // maxBarLanes 제한으로 열별 생략된 막대 수
 layout.skipped; // 범위 밖이거나 존재하지 않는 열의 일정
 ```
 
-React 19, Vue 3.5+, Svelte 5는 공식 패키지와 [Vue · Svelte · Web Component 가이드](./frameworks.ko.md)를 사용할 수 있고, 다른 프레임워크에서는 [Web Component](#web-component)도 쓸 수 있습니다. React 18, 순수 DOM, 또는 다른 프레임워크에서는 `@blueheart0/elastic-timetable`과 `/dom` 컨트롤러로 CSS Grid에 직접 연결할 수 있습니다.
+React 19, Vue 3.5+, Svelte 5는 공식 패키지와 [Vue · Svelte · Web Component 가이드](./frameworks.ko.md)를 사용할 수 있고, 다른 프레임워크에서는 [Web Component](#web-component)도 쓸 수 있습니다. React 18, 순수 DOM, 또는 다른 프레임워크에서는 `@blueheartsworkshop/elastic-timetable`과 `/dom` 컨트롤러로 CSS Grid에 직접 연결할 수 있습니다.
 
 ```ts
 const grid = document.querySelector<HTMLElement>("#schedule")!;
@@ -569,18 +569,18 @@ for (const p of layout.placements) {
 
 ### 내보내는 TypeScript 타입
 
-- **코어 (`@blueheart0/elastic-timetable`)**: `ColumnDef` (`width`, `minWidth`, `pinned`), `LeafColumn`, `ColumnPin`, `ColumnResizeEvent`, `ColumnReorderEvent`, `ColumnReorderPreview`, `ColumnSiblingInfo`, `ColumnReorderTarget`, `ResizeEdge` (`"start" | "end"`), `TimetableItem`, `LayoutOptions`, `TimetableLayout`, `Placement`, `CardPlacement`, `BarPlacement`, `Row`, `HeaderCell`, `PinnedTopItem`, `RenderPinnedTopItemContext`, `MoveToPinnedTopEvent`, `ScheduleFromPinnedTopEvent`, `PinnedTopMoveEvent`, `PinnedTopGroup`, `BackgroundRangeKind`, `BackgroundRange`, `BackgroundBandPlacement`, `ResolvedBackgroundRanges`, `CollapsedRangeSummary`, `CollapsedRangesOptions`, `CollapsedRangesResult`, `NowIndicatorMode`, `NowIndicatorPosition`, `OverlapCandidate`, `FindOverlappingOptions`, `SelectionAction`, `SelectionChangeEvent`, `ComputeNextSelectionOptions`, `ComputeNextSelectionResult`, `BatchMoveMember`, `BatchItemMoveEvent`, `BatchMoveBuildResult`, `TimeAdapter`, `ResolvedTimeAdapter`, `IntlTimeAdapterOptions`, `ScheduleHistory`, `ScheduleHistoryOptions`, `ScheduleHistorySnapshot`, `HistoryKeyAction`.
-- **실행 취소 헬퍼 (`@blueheart0/elastic-timetable`)**: `createScheduleHistory`, `historyKeyAction`, `applyItemChange`.
-- **시간·메시지 헬퍼 (`@blueheart0/elastic-timetable`)**: `createIntlTimeAdapter`, `createTemporalTimeAdapter`, `temporalToMinutes`, `TemporalTimeLike`, `TemporalTimeAdapterOptions`, `resolveTimeAdapter`, `defaultTimeAdapter`, `enMessages`, `koMessages`, `jaMessages`, `arMessages`.
-- **열 리사이즈·순서 변경 헬퍼 (`@blueheart0/elastic-timetable`)**: `DEFAULT_COLUMN_RESIZE_MIN`, `DEFAULT_COLUMN_RESIZE_STEP`, `DEFAULT_COLUMN_RESIZE_LARGE_STEP`, `clampColumnWidth`, `computeResizedWidth`, `applyColumnResize`, `findReorderableSiblings`, `computeColumnReorderTarget`, `buildColumnReorder`, `applyColumnReorder`, `resolveColumnDropResult`.
-- **인덱스·아젠다 헬퍼 (`@blueheart0/elastic-timetable`)**: `createIntervalIndex`, `IntervalIndex`, `IntervalIndexEntry`, `IntervalIndexOptions`, `computeAgenda`, `AgendaEntry`, `AgendaGroup`, `AgendaResult`, `ComputeAgendaOptions`.
-- **선택·일괄 이동·겹침 탐지 헬퍼 (`@blueheart0/elastic-timetable`)**: `findOverlappingItems`, `normalizeSelectedIds`, `orderedItemIds`, `computeNextSelection`, `collectBatchMembers`, `clampBatchTarget`, `buildBatchMove`, `applyItemsMove`, `computeGuardedCanDropBatch`.
-- **범위·접기·현재선 헬퍼 (`@blueheart0/elastic-timetable`)**: `collapsedRangeKey`, `resolveBackgroundRanges`, `composeCellDisabled`, `computeCollapsedRanges`, `defaultCollapsedRangeLabel`, `computeNowIndicator`.
-- **React (`@blueheart0/elastic-timetable-react`)**: `ElasticTimetableProps`, `ElasticTimetableHandle`, `ScrollToOptions`, `ItemChangeEvent`, `ResizeEdges` (`"end" | "start" | "both"`), `DropResult` (`boolean | string`), `DragMessage`, `RangeSelectEvent`, `ExternalDropEvent`, `CellInfo`, `RenderItemContext`, `ItemActionInfo`.
+- **코어 (`@blueheartsworkshop/elastic-timetable`)**: `ColumnDef` (`width`, `minWidth`, `pinned`), `LeafColumn`, `ColumnPin`, `ColumnResizeEvent`, `ColumnReorderEvent`, `ColumnReorderPreview`, `ColumnSiblingInfo`, `ColumnReorderTarget`, `ResizeEdge` (`"start" | "end"`), `TimetableItem`, `LayoutOptions`, `TimetableLayout`, `Placement`, `CardPlacement`, `BarPlacement`, `Row`, `HeaderCell`, `PinnedTopItem`, `RenderPinnedTopItemContext`, `MoveToPinnedTopEvent`, `ScheduleFromPinnedTopEvent`, `PinnedTopMoveEvent`, `PinnedTopGroup`, `BackgroundRangeKind`, `BackgroundRange`, `BackgroundBandPlacement`, `ResolvedBackgroundRanges`, `CollapsedRangeSummary`, `CollapsedRangesOptions`, `CollapsedRangesResult`, `NowIndicatorMode`, `NowIndicatorPosition`, `OverlapCandidate`, `FindOverlappingOptions`, `SelectionAction`, `SelectionChangeEvent`, `ComputeNextSelectionOptions`, `ComputeNextSelectionResult`, `BatchMoveMember`, `BatchItemMoveEvent`, `BatchMoveBuildResult`, `TimeAdapter`, `ResolvedTimeAdapter`, `IntlTimeAdapterOptions`, `ScheduleHistory`, `ScheduleHistoryOptions`, `ScheduleHistorySnapshot`, `HistoryKeyAction`.
+- **실행 취소 헬퍼 (`@blueheartsworkshop/elastic-timetable`)**: `createScheduleHistory`, `historyKeyAction`, `applyItemChange`.
+- **시간·메시지 헬퍼 (`@blueheartsworkshop/elastic-timetable`)**: `createIntlTimeAdapter`, `createTemporalTimeAdapter`, `temporalToMinutes`, `TemporalTimeLike`, `TemporalTimeAdapterOptions`, `resolveTimeAdapter`, `defaultTimeAdapter`, `enMessages`, `koMessages`, `jaMessages`, `arMessages`.
+- **열 리사이즈·순서 변경 헬퍼 (`@blueheartsworkshop/elastic-timetable`)**: `DEFAULT_COLUMN_RESIZE_MIN`, `DEFAULT_COLUMN_RESIZE_STEP`, `DEFAULT_COLUMN_RESIZE_LARGE_STEP`, `clampColumnWidth`, `computeResizedWidth`, `applyColumnResize`, `findReorderableSiblings`, `computeColumnReorderTarget`, `buildColumnReorder`, `applyColumnReorder`, `resolveColumnDropResult`.
+- **인덱스·아젠다 헬퍼 (`@blueheartsworkshop/elastic-timetable`)**: `createIntervalIndex`, `IntervalIndex`, `IntervalIndexEntry`, `IntervalIndexOptions`, `computeAgenda`, `AgendaEntry`, `AgendaGroup`, `AgendaResult`, `ComputeAgendaOptions`.
+- **선택·일괄 이동·겹침 탐지 헬퍼 (`@blueheartsworkshop/elastic-timetable`)**: `findOverlappingItems`, `normalizeSelectedIds`, `orderedItemIds`, `computeNextSelection`, `collectBatchMembers`, `clampBatchTarget`, `buildBatchMove`, `applyItemsMove`, `computeGuardedCanDropBatch`.
+- **범위·접기·현재선 헬퍼 (`@blueheartsworkshop/elastic-timetable`)**: `collapsedRangeKey`, `resolveBackgroundRanges`, `composeCellDisabled`, `computeCollapsedRanges`, `defaultCollapsedRangeLabel`, `computeNowIndicator`.
+- **React (`@blueheartsworkshop/elastic-timetable-react`)**: `ElasticTimetableProps`, `ElasticTimetableHandle`, `ScrollToOptions`, `ItemChangeEvent`, `ResizeEdges` (`"end" | "start" | "both"`), `DropResult` (`boolean | string`), `DragMessage`, `RangeSelectEvent`, `ExternalDropEvent`, `CellInfo`, `RenderItemContext`, `ItemActionInfo`.
 
 ## Web Component
 
-`@blueheart0/elastic-timetable-wc`는 `<elastic-timetable>` 커스텀 엘리먼트를 제공합니다. 외부 런타임 의존성이 없고 `@blueheart0/elastic-timetable`의 코어 타입·유틸을 재수출합니다. 스타일은 `@blueheart0/elastic-timetable-wc/styles.css`와 `themes/astryx*.css`입니다. 사용 예시는 [Web Component 가이드](./frameworks.ko.md#web-component)를 참고하세요.
+`@blueheartsworkshop/elastic-timetable-wc`는 `<elastic-timetable>` 커스텀 엘리먼트를 제공합니다. 외부 런타임 의존성이 없고 `@blueheartsworkshop/elastic-timetable`의 코어 타입·유틸을 재수출합니다. 스타일은 `@blueheartsworkshop/elastic-timetable-wc/styles.css`와 `themes/astryx*.css`입니다. 사용 예시는 [Web Component 가이드](./frameworks.ko.md#web-component)를 참고하세요.
 
 ### 내보내기
 
@@ -784,7 +784,7 @@ export interface IntervalIndexEntry<T extends TimetableItem = TimetableItem> {
 - `start`나 `end`가 유한하지 않거나 `end`가 `start`보다 뒤가 아니면 `RangeError`를 던집니다.
 
 ```ts
-import { createIntervalIndex } from "@blueheart0/elastic-timetable";
+import { createIntervalIndex } from "@blueheartsworkshop/elastic-timetable";
 
 const index = createIntervalIndex(items, { columns, start: "09:00", end: "18:00", includeBuffers: true });
 
@@ -840,7 +840,7 @@ export interface AgendaEntry<T extends TimetableItem = TimetableItem> {
 - `start`나 `end`가 유한하지 않거나 `end`가 `start`보다 뒤가 아니면 `RangeError`를 던집니다.
 
 ```ts
-import { computeAgenda, createIntlTimeAdapter } from "@blueheart0/elastic-timetable";
+import { computeAgenda, createIntlTimeAdapter } from "@blueheartsworkshop/elastic-timetable";
 
 const { groups, skipped } = computeAgenda(items, columns, {
   start: "09:00",

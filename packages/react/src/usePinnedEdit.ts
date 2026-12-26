@@ -7,12 +7,12 @@ import type {
   PinnedTopMoveEvent,
   ScheduleFromPinnedTopEvent,
   TimetableLayout,
-} from "@blueheart0/elastic-timetable";
+} from "@blueheartsworkshop/elastic-timetable";
 import {
   createPinnedEditController,
   type PinnedEditOptions,
   type PinnedEditSnapshot,
-} from "@blueheart0/elastic-timetable/dom";
+} from "@blueheartsworkshop/elastic-timetable/dom";
 import { type KeyboardEvent, type PointerEvent, useCallback, useEffect, useRef, useState } from "react";
 
 export interface UsePinnedEditOptions<P extends PinnedTopItem> {

@@ -1,4 +1,4 @@
-import { ElasticTimetable } from "@blueheart0/elastic-timetable-react";
+import { ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { CSSProperties } from "react";
 import { bi } from "./i18n";
@@ -127,8 +127,8 @@ const meta: Meta<Args> = {
     docs: {
       description: {
         component: bi(
-          "The default stylesheet (`@blueheart0/elastic-timetable-react/styles.css`) is plain CSS driven by public `--et-*` custom properties. Set them on `.et`, on any parent (`:root`, your app's theme wrapper) or in `style`; the nearest value wins.\n\nDark mode: by default the table follows the OS (`--et-color-scheme: light dark`). Set `--et-color-scheme: light` or `dark` on a parent, or add the class `et--light` / `et--dark`. The toolbar's **Color scheme** button does this on the page root, like an app would.\n\nSizes stay CSS: rows are `--et-line-height` × lines, so changing a size never needs JavaScript. Placement variables (`--et-lines`, `--et-bar-lane`, `--et-bar-lanes`) belong to the renderer and are not part of the theme. See docs/theming.md.",
-          "기본 스타일시트(`@blueheart0/elastic-timetable-react/styles.css`)는 공개된 `--et-*` 커스텀 프로퍼티로 움직이는 순수 CSS입니다. `.et`, 부모 요소(`:root`나 앱의 테마 래퍼), `style` 어디에든 지정할 수 있고 가장 가까운 값이 적용됩니다.\n\n다크 모드는 기본적으로 OS 설정을 따릅니다(`--et-color-scheme: light dark`). 부모에 `--et-color-scheme: light` 또는 `dark`를 지정하거나 `et--light` / `et--dark` 클래스를 붙이면 고정됩니다. 도구 모음의 **Color scheme** 버튼이 실제 앱처럼 페이지 루트에 이 값을 지정합니다.\n\n크기도 CSS로 정해집니다. 행 높이는 `--et-line-height` × 줄 수라서 크기를 바꿀 때 JavaScript가 필요 없습니다. 배치용 변수(`--et-lines`, `--et-bar-lane`, `--et-bar-lanes`)는 렌더러가 쓰는 값이라 테마에 속하지 않습니다. docs/theming.ko.md를 참고하세요.",
+          "The default stylesheet (`@blueheartsworkshop/elastic-timetable-react/styles.css`) is plain CSS driven by public `--et-*` custom properties. Set them on `.et`, on any parent (`:root`, your app's theme wrapper) or in `style`; the nearest value wins.\n\nDark mode: by default the table follows the OS (`--et-color-scheme: light dark`). Set `--et-color-scheme: light` or `dark` on a parent, or add the class `et--light` / `et--dark`. The toolbar's **Color scheme** button does this on the page root, like an app would.\n\nSizes stay CSS: rows are `--et-line-height` × lines, so changing a size never needs JavaScript. Placement variables (`--et-lines`, `--et-bar-lane`, `--et-bar-lanes`) belong to the renderer and are not part of the theme. See docs/theming.md.",
+          "기본 스타일시트(`@blueheartsworkshop/elastic-timetable-react/styles.css`)는 공개된 `--et-*` 커스텀 프로퍼티로 움직이는 순수 CSS입니다. `.et`, 부모 요소(`:root`나 앱의 테마 래퍼), `style` 어디에든 지정할 수 있고 가장 가까운 값이 적용됩니다.\n\n다크 모드는 기본적으로 OS 설정을 따릅니다(`--et-color-scheme: light dark`). 부모에 `--et-color-scheme: light` 또는 `dark`를 지정하거나 `et--light` / `et--dark` 클래스를 붙이면 고정됩니다. 도구 모음의 **Color scheme** 버튼이 실제 앱처럼 페이지 루트에 이 값을 지정합니다.\n\n크기도 CSS로 정해집니다. 행 높이는 `--et-line-height` × 줄 수라서 크기를 바꿀 때 JavaScript가 필요 없습니다. 배치용 변수(`--et-lines`, `--et-bar-lane`, `--et-bar-lanes`)는 렌더러가 쓰는 값이라 테마에 속하지 않습니다. docs/theming.ko.md를 참고하세요.",
         ),
       },
     },

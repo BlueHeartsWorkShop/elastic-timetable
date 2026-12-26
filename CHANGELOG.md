@@ -2,8 +2,8 @@
 
 [한국어](./CHANGELOG.ko.md)
 
-All notable changes to `@blueheart0/elastic-timetable`, `@blueheart0/elastic-timetable-react`,
-`@blueheart0/elastic-timetable-vue`, `@blueheart0/elastic-timetable-svelte`, and `@blueheart0/elastic-timetable-wc` are recorded here. All five packages
+All notable changes to `@blueheartsworkshop/elastic-timetable`, `@blueheartsworkshop/elastic-timetable-react`,
+`@blueheartsworkshop/elastic-timetable-vue`, `@blueheartsworkshop/elastic-timetable-svelte`, and `@blueheartsworkshop/elastic-timetable-wc` are recorded here. All five packages
 are released together and always share the same version.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
@@ -11,6 +11,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 changes; they are listed under **Breaking**.
 
 ## [Unreleased]
+
+## [0.9.1] - 2026-12-27
+
+### Changed
+
+- Migrated the repository from `blueheart0/elastic-timetable` to the `BlueHeartsWorkShop` organization (`https://github.com/BlueHeartsWorkShop/elastic-timetable`) and GitHub Pages (`https://blueheartsworkshop.github.io/elastic-timetable/`).
+- Published all five packages under the new `@blueheartsworkshop` npm scope (`@blueheartsworkshop/elastic-timetable`, `-react`, `-vue`, `-svelte`, `-wc`).
 
 ## [0.9.0] - 2026-12-27
 
@@ -30,7 +37,7 @@ changes; they are listed under **Breaking**.
 
 ### Changed
 
-- `@blueheart0/elastic-timetable-svelte` now requires Svelte `^5.20.0` (it uses `$props.id()`).
+- `@blueheartsworkshop/elastic-timetable-svelte` now requires Svelte `^5.20.0` (it uses `$props.id()`).
 - `exportToCsv` sanitizes spreadsheet formulas in strings by default (`sanitizeFormulas`, default `true`); negative numbers are preserved.
 
 ### Added
@@ -60,7 +67,7 @@ changes; they are listed under **Breaking**.
 - Collapsible column groups (`ColumnDef.collapsible`, `collapsedGroupIds`, `defaultCollapsedGroupIds`, `onCollapsedGroupIdsChange`, WC `collapsed-group-ids` / `default-collapsed-group-ids` attributes and `et-collapsed-group-ids-change` event) with accessible `.et-header-collapse-btn` buttons (`aria-expanded`) and localized i18n labels.
 - Mobile responsive display presets (`responsive?: "none" | "snap" | "compact"`, `.et--snap-columns`, `.et--compact-mobile`) with horizontal column scroll-snap and tighter spacing / larger touch targets on narrow viewports.
 - Availability search utility `findAvailableSlots` (with `FindAvailableSlotsOptions`, `AvailableSlot`) exported from core and all four framework adapters.
-- Zero-dependency calendar export subpath `@blueheart0/elastic-timetable/export` providing `exportToIcs` (RFC 5545 iCalendar) and `exportToCsv` (RFC 4180 CSV).
+- Zero-dependency calendar export subpath `@blueheartsworkshop/elastic-timetable/export` providing `exportToIcs` (RFC 5545 iCalendar) and `exportToCsv` (RFC 4180 CSV).
 - SSR integration guides for Next.js App Router, Nuxt 3, SvelteKit, Astro, and Web Components (`docs/frameworks.{md,ko.md}`), Storybook `Docs/Accessibility` (`Accessibility.mdx`), and `BookingFeatures` stories.
 
 ## [0.7.2] - 2026-12-26
@@ -85,7 +92,7 @@ changes; they are listed under **Breaking**.
 - Korean / English switching in the Vue 3 and Svelte 5 demo apps.
 - Interactive `--et-*` theme builder on the documentation site (`/theme-builder`, `/ko/theme-builder`): presets, light/dark editing, a live timetable preview, and copyable CSS.
 - Undo / redo history for controlled schedules: `createScheduleHistory` (`push`, `replace`, `undo`, `redo`, `batch`, `clear`, `reset`, `getSnapshot`, `subscribe`; options `limit`, `isEqual`, `clone`), `historyKeyAction`, and `applyItemChange`, exported by the core and the React, Vue, and Svelte packages, with Storybook `E12ScheduleHistory` and behavior rule `V18`.
-- Web Component package `@blueheart0/elastic-timetable-wc` with no third-party runtime dependencies: `defineElasticTimetableElement`, `ELASTIC_TIMETABLE_TAG`, and `ElasticTimetableElement` (Light DOM rendering, HTML attributes, JS properties, callback properties plus bubbling and composed `et-*` `CustomEvent`s, `string | Node | null` renderers, and `ElasticTimetableHandle` methods), with re-exported core types and utilities, `styles.css`, and `themes/astryx*.css`.
+- Web Component package `@blueheartsworkshop/elastic-timetable-wc` with no third-party runtime dependencies: `defineElasticTimetableElement`, `ELASTIC_TIMETABLE_TAG`, and `ElasticTimetableElement` (Light DOM rendering, HTML attributes, JS properties, callback properties plus bubbling and composed `et-*` `CustomEvent`s, `string | Node | null` renderers, and `ElasticTimetableHandle` methods), with re-exported core types and utilities, `styles.css`, and `themes/astryx*.css`.
 
 ## [0.6.0] - 2026-12-24
 
@@ -119,15 +126,15 @@ changes; they are listed under **Breaking**.
 
 ### Added
 
-- `@blueheart0/elastic-timetable-vue` (Vue `^3.5.0`): full feature-parity adapter with scoped slots (`#item`, `#time`, `#column-header`), event callback props (`@item-move`, `@item-resize`, `@range-select`, `@external-drop`), `useTemplateRef` handle (`focusItem`, `scrollToTime`, `scrollToNow`, `scrollToColumn`), 2D virtualization, find in page, RTL, dark mode, Astryx themes, SSR tests, and Chromium `axe-core` tests.
-- `@blueheart0/elastic-timetable-svelte` (Svelte `^5.0.0`, Runes & Snippets): full feature-parity adapter with `{#snippet item}`, `{#snippet time}`, `{#snippet columnHeader}`, callback props, `bind:this` handle, pure-JS compiled `.svelte` distribution verified against both client and server compilers, SSR tests, and Chromium `axe-core` tests.
-- `@blueheart0/elastic-timetable/dom` subpath export exposing framework-agnostic interaction controllers (`createItemEditController`, `createRangeSelectController`, `createVirtualWindowController`), scroll/sticky-header utilities, external drag resolution, and pure view model helpers (`view.ts`).
-- Stylesheet and Astryx theme exports (`./styles.css`, `./themes/astryx*.css`) directly from `@blueheart0/elastic-timetable` as the single source of truth shared across React, Vue, and Svelte packages.
+- `@blueheartsworkshop/elastic-timetable-vue` (Vue `^3.5.0`): full feature-parity adapter with scoped slots (`#item`, `#time`, `#column-header`), event callback props (`@item-move`, `@item-resize`, `@range-select`, `@external-drop`), `useTemplateRef` handle (`focusItem`, `scrollToTime`, `scrollToNow`, `scrollToColumn`), 2D virtualization, find in page, RTL, dark mode, Astryx themes, SSR tests, and Chromium `axe-core` tests.
+- `@blueheartsworkshop/elastic-timetable-svelte` (Svelte `^5.0.0`, Runes & Snippets): full feature-parity adapter with `{#snippet item}`, `{#snippet time}`, `{#snippet columnHeader}`, callback props, `bind:this` handle, pure-JS compiled `.svelte` distribution verified against both client and server compilers, SSR tests, and Chromium `axe-core` tests.
+- `@blueheartsworkshop/elastic-timetable/dom` subpath export exposing framework-agnostic interaction controllers (`createItemEditController`, `createRangeSelectController`, `createVirtualWindowController`), scroll/sticky-header utilities, external drag resolution, and pure view model helpers (`view.ts`).
+- Stylesheet and Astryx theme exports (`./styles.css`, `./themes/astryx*.css`) directly from `@blueheartsworkshop/elastic-timetable` as the single source of truth shared across React, Vue, and Svelte packages.
 - Interactive demo apps (`apps/demo-vue`, `apps/demo-svelte`) published under `/demos/vue/` and `/demos/svelte/` on GitHub Pages, plus `docs/frameworks.md` / `docs/frameworks.ko.md` and framework switcher tabs on the landing page.
 
 ### Changed
 
-- Moved `drag.ts`, `keyboard.ts`, `virtual.ts`, `interaction-logic.feature`, `styles.css`, and `themes/astryx*.css` from `packages/react` into `packages/core` while preserving full backwards compatibility for `@blueheart0/elastic-timetable-react` exports and CSS paths.
+- Moved `drag.ts`, `keyboard.ts`, `virtual.ts`, `interaction-logic.feature`, `styles.css`, and `themes/astryx*.css` from `packages/react` into `packages/core` while preserving full backwards compatibility for `@blueheartsworkshop/elastic-timetable-react` exports and CSS paths.
 - Extended `scripts/check-release.mjs`, `scripts/check-packages.mjs`, `ci.yml`, `release.yml`, `pages.yml`, and `stryker.config.mjs` to validate, build, and publish all four packages together.
 
 ### Fixed
@@ -183,10 +190,10 @@ changes; they are listed under **Breaking**.
 
 ### Added
 
-- `@blueheart0/elastic-timetable`: `itemSpan`, `moveSpan`, `resizeSpan` and `toItemTimes`, pure functions that turn a
+- `@blueheartsworkshop/elastic-timetable`: `itemSpan`, `moveSpan`, `resizeSpan` and `toItemTimes`, pure functions that turn a
   drop target (rows and a column) into the new `column`, `start` and `end` of an item. They keep the special cases:
   overnight items, the part carried into the next day's column, and axes that run past midnight.
-- `@blueheart0/elastic-timetable-react`: move items by dragging a card (`onItemMove`) and resize them with a handle at
+- `@blueheartsworkshop/elastic-timetable-react`: move items by dragging a card (`onItemMove`) and resize them with a handle at
   the bottom of the last card (`onItemResize`). The table does not change `items`: it reports the new values and you
   write them back. `canDropItem` refuses targets, `canDragItem` locks items. The preview is placed by CSS Grid like
   the duration bars, and works in virtualized tables (the dragged card stays rendered, the table scrolls near its edge).
@@ -209,7 +216,7 @@ First public release.
 
 ### Added
 
-#### `@blueheart0/elastic-timetable`
+#### `@blueheartsworkshop/elastic-timetable`
 
 - `computeLayout(items, columns, options)`: rows with a fixed step that grow to the busiest cell; all columns of a row
   grow together. Returns `rows`, `placements` (cards and duration bars) and `skipped` items with a reason.
@@ -223,7 +230,7 @@ First public release.
 - Input validation: malformed times, duplicate item ids and non-finite `order` throw a descriptive error.
 - No dependencies, ESM only, TypeScript types and source maps included.
 
-#### `@blueheart0/elastic-timetable-react`
+#### `@blueheartsworkshop/elastic-timetable-react`
 
 - `<ElasticTimetable>` component (React 19) that places cards with CSS Grid, plus `styles.css` with `--et-*` custom
   properties and light/dark themes.
@@ -245,17 +252,17 @@ First public release.
   by CSS Grid, with the scrollbar corrected from measured row heights.
 - Find in page (Ctrl+F) keeps finding items that are not rendered (`findInPage`, `getItemText`).
 
-[Unreleased]: https://github.com/blueheart0/elastic-timetable/compare/v0.9.0...HEAD
-[0.9.0]: https://github.com/blueheart0/elastic-timetable/compare/v0.8.1...v0.9.0
-[0.8.1]: https://github.com/blueheart0/elastic-timetable/compare/v0.8.0...v0.8.1
-[0.8.0]: https://github.com/blueheart0/elastic-timetable/releases/tag/v0.8.0
-[0.7.2]: https://github.com/blueheart0/elastic-timetable/releases/tag/v0.7.2
-[0.7.1]: https://github.com/blueheart0/elastic-timetable/releases/tag/v0.7.1
-[0.7.0]: https://github.com/blueheart0/elastic-timetable/releases/tag/v0.7.0
-[0.6.0]: https://github.com/blueheart0/elastic-timetable/releases/tag/v0.6.0
-[0.5.0]: https://github.com/blueheart0/elastic-timetable/releases/tag/v0.5.0
-[0.4.0]: https://github.com/blueheart0/elastic-timetable/releases/tag/v0.4.0
-[0.3.0]: https://github.com/blueheart0/elastic-timetable/releases/tag/v0.3.0
-[0.2.1]: https://github.com/blueheart0/elastic-timetable/releases/tag/v0.2.1
-[0.2.0]: https://github.com/blueheart0/elastic-timetable/releases/tag/v0.2.0
-[0.1.0]: https://github.com/blueheart0/elastic-timetable/releases/tag/v0.1.0
+[Unreleased]: https://github.com/BlueHeartsWorkShop/elastic-timetable/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/BlueHeartsWorkShop/elastic-timetable/compare/v0.8.1...v0.9.0
+[0.8.1]: https://github.com/BlueHeartsWorkShop/elastic-timetable/compare/v0.8.0...v0.8.1
+[0.8.0]: https://github.com/BlueHeartsWorkShop/elastic-timetable/releases/tag/v0.8.0
+[0.7.2]: https://github.com/BlueHeartsWorkShop/elastic-timetable/releases/tag/v0.7.2
+[0.7.1]: https://github.com/BlueHeartsWorkShop/elastic-timetable/releases/tag/v0.7.1
+[0.7.0]: https://github.com/BlueHeartsWorkShop/elastic-timetable/releases/tag/v0.7.0
+[0.6.0]: https://github.com/BlueHeartsWorkShop/elastic-timetable/releases/tag/v0.6.0
+[0.5.0]: https://github.com/BlueHeartsWorkShop/elastic-timetable/releases/tag/v0.5.0
+[0.4.0]: https://github.com/BlueHeartsWorkShop/elastic-timetable/releases/tag/v0.4.0
+[0.3.0]: https://github.com/BlueHeartsWorkShop/elastic-timetable/releases/tag/v0.3.0
+[0.2.1]: https://github.com/BlueHeartsWorkShop/elastic-timetable/releases/tag/v0.2.1
+[0.2.0]: https://github.com/BlueHeartsWorkShop/elastic-timetable/releases/tag/v0.2.0
+[0.1.0]: https://github.com/BlueHeartsWorkShop/elastic-timetable/releases/tag/v0.1.0

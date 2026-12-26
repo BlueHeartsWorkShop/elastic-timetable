@@ -5,7 +5,7 @@ import {
   type ElasticTimetableProps,
   type PinnedTopItem,
   type TimetableItem,
-} from "@blueheart0/elastic-timetable-react";
+} from "@blueheartsworkshop/elastic-timetable-react";
 import type { ReactNode } from "react";
 import { Bi, type L } from "./i18n";
 

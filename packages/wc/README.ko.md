@@ -2,11 +2,11 @@
 
 [English](./README.md)
 
-`@blueheart0/elastic-timetable-wc`는 같은 시간대에 예약이 몰리면 행을 늘려 카드를 쌓는 프레임워크 독립형 시간표입니다.
+`@blueheartsworkshop/elastic-timetable-wc`는 같은 시간대에 예약이 몰리면 행을 늘려 카드를 쌓는 프레임워크 독립형 시간표입니다.
 
 ```js
-import { defineElasticTimetableElement } from "@blueheart0/elastic-timetable-wc";
-import "@blueheart0/elastic-timetable-wc/styles.css";
+import { defineElasticTimetableElement } from "@blueheartsworkshop/elastic-timetable-wc";
+import "@blueheartsworkshop/elastic-timetable-wc/styles.css";
 
 defineElasticTimetableElement();
 
@@ -52,5 +52,5 @@ HTML 속성으로 지정할 수 있는 옵션은 다음과 같습니다.
 ## 스타일 및 등록
 
 엘리먼트는 Light DOM에 렌더링됩니다. 엘리먼트 또는 상위 요소에 `--et-*` 변수를 지정하고,
-`@blueheart0/elastic-timetable-wc/themes/`에서 Astryx 프리셋을 가져오면 코어 스타일시트와 같은 방식으로 테마를 적용할 수 있습니다.
+`@blueheartsworkshop/elastic-timetable-wc/themes/`에서 Astryx 프리셋을 가져오면 코어 스타일시트와 같은 방식으로 테마를 적용할 수 있습니다.
 Node에서도 패키지를 안전하게 가져올 수 있습니다. 브라우저에서는 `defineElasticTimetableElement()`로 엘리먼트를 등록하세요.

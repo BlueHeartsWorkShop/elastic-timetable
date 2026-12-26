@@ -1,17 +1,17 @@
-# @blueheart0/elastic-timetable
+# @blueheartsworkshop/elastic-timetable
 
-[Website and docs](https://blueheart0.github.io/elastic-timetable/) · [Core API](https://blueheart0.github.io/elastic-timetable/docs/api#using-the-core-directly) · [한국어](https://github.com/blueheart0/elastic-timetable/blob/main/packages/core/README.ko.md)
+[Website and docs](https://blueheartsworkshop.github.io/elastic-timetable/) · [Core API](https://blueheartsworkshop.github.io/elastic-timetable/docs/api#using-the-core-directly) · [한국어](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/packages/core/README.ko.md)
 
 The framework-free, zero-dependency layout engine behind `elastic-timetable`. Rows share a fixed time step; when several items land in the same row, that row expands across every column and cards stack in order.
 
-Provides layout calculation, framework-free DOM controllers (`./dom`), and shared stylesheets (`./styles.css`, `./themes/*.css`). For ready-made components, use [`@blueheart0/elastic-timetable-react`](https://www.npmjs.com/package/@blueheart0/elastic-timetable-react), [`@blueheart0/elastic-timetable-vue`](https://www.npmjs.com/package/@blueheart0/elastic-timetable-vue), or [`@blueheart0/elastic-timetable-svelte`](https://www.npmjs.com/package/@blueheart0/elastic-timetable-svelte).
+Provides layout calculation, framework-free DOM controllers (`./dom`), and shared stylesheets (`./styles.css`, `./themes/*.css`). For ready-made components, use [`@blueheartsworkshop/elastic-timetable-react`](https://www.npmjs.com/package/@blueheartsworkshop/elastic-timetable-react), [`@blueheartsworkshop/elastic-timetable-vue`](https://www.npmjs.com/package/@blueheartsworkshop/elastic-timetable-vue), or [`@blueheartsworkshop/elastic-timetable-svelte`](https://www.npmjs.com/package/@blueheartsworkshop/elastic-timetable-svelte).
 
 > **Status:** early development (v0.x). The API may change.
 
 ## Install
 
 ```bash
-npm install @blueheart0/elastic-timetable
+npm install @blueheartsworkshop/elastic-timetable
 ```
 
 ESM only, with bundled TypeScript types.
@@ -19,7 +19,7 @@ ESM only, with bundled TypeScript types.
 ## Usage
 
 ```ts
-import { computeLayout } from "@blueheart0/elastic-timetable";
+import { computeLayout } from "@blueheartsworkshop/elastic-timetable";
 
 const columns = [
   { id: "a", label: "Room A" },
@@ -53,13 +53,13 @@ Feed the output into React 18, Angular, Solid, plain DOM/Canvas, or any other re
 - **`mode`:** `"start"` places one card plus a vertical duration bar; `"repeat"` repeats the card in every covered row.
 - **Nested columns and widths:** use `children` for multi-level headers (e.g. days × rooms) and optional leaf `width`/`minWidth`.
 
-See the [layout behavior specification](https://blueheart0.github.io/elastic-timetable/docs/behavior) for every numbered rule (`R1`–`V12`).
+See the [layout behavior specification](https://blueheartsworkshop.github.io/elastic-timetable/docs/behavior) for every numbered rule (`R1`–`V12`).
 
 ## Links
 
-- [Project README](https://github.com/blueheart0/elastic-timetable/blob/main/README.md) ([한국어](https://github.com/blueheart0/elastic-timetable/blob/main/README.ko.md))
-- [Changelog](https://github.com/blueheart0/elastic-timetable/blob/main/CHANGELOG.md)
-- [Repository and issues](https://github.com/blueheart0/elastic-timetable)
+- [Project README](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/README.md) ([한국어](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/README.ko.md))
+- [Changelog](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/CHANGELOG.md)
+- [Repository and issues](https://github.com/BlueHeartsWorkShop/elastic-timetable)
 
 ## License
 

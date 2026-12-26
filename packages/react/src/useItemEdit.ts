@@ -12,12 +12,12 @@ import type {
   ResolvedTimeAdapter,
   TimetableItem,
   TimetableLayout,
-} from "@blueheart0/elastic-timetable";
+} from "@blueheartsworkshop/elastic-timetable";
 import {
   createItemEditController,
   type ItemEditOptions,
   type ItemEditSnapshot,
-} from "@blueheart0/elastic-timetable/dom";
+} from "@blueheartsworkshop/elastic-timetable/dom";
 import { type KeyboardEvent, type PointerEvent, useCallback, useEffect, useRef, useState } from "react";
 
 export interface EditOptions<T extends TimetableItem> {

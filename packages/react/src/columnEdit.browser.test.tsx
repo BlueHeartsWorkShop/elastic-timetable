@@ -5,7 +5,7 @@ import {
   applyColumnResize,
   type ColumnDef,
   type TimetableItem,
-} from "@blueheart0/elastic-timetable";
+} from "@blueheartsworkshop/elastic-timetable";
 import axe from "axe-core";
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";

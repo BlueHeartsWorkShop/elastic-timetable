@@ -2,20 +2,20 @@
 
 [한국어](./frameworks.ko.md)
 
-`@blueheart0/elastic-timetable-vue` (Vue `^3.5.0`) and `@blueheart0/elastic-timetable-svelte` (Svelte `^5.20.0`, Runes & Snippets) provide the **exact same feature set** as `@blueheart0/elastic-timetable-react` — all three packages share `@blueheart0/elastic-timetable/dom` controllers and `@blueheart0/elastic-timetable/styles.css`.
+`@blueheartsworkshop/elastic-timetable-vue` (Vue `^3.5.0`) and `@blueheartsworkshop/elastic-timetable-svelte` (Svelte `^5.20.0`, Runes & Snippets) provide the **exact same feature set** as `@blueheartsworkshop/elastic-timetable-react` — all three packages share `@blueheartsworkshop/elastic-timetable/dom` controllers and `@blueheartsworkshop/elastic-timetable/styles.css`.
 
-- Live Vue 3 demo: [elastic-timetable Vue 3 Demo](https://blueheart0.github.io/elastic-timetable/demos/vue/)
-- Live Svelte 5 demo: [elastic-timetable Svelte 5 Demo](https://blueheart0.github.io/elastic-timetable/demos/svelte/)
+- Live Vue 3 demo: [elastic-timetable Vue 3 Demo](https://blueheartsworkshop.github.io/elastic-timetable/demos/vue/)
+- Live Svelte 5 demo: [elastic-timetable Svelte 5 Demo](https://blueheartsworkshop.github.io/elastic-timetable/demos/svelte/)
 
 ## Package matrix
 
-| Framework     | Package                                | Minimum version      | Custom rendering                                                                                                                                                           | Event handling                                                                                                                                                                                                                                                                                                                    | Imperative handle |
-| ------------- | -------------------------------------- | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
-| React         | `@blueheart0/elastic-timetable-react`  | React `^19.0.0`      | `renderItem`, `renderPinnedTopItem`, `renderCollapsedRange`, `renderTime`, `renderColumnHeader(cell, meta)`, `renderColumnFooter(col, meta)`                               | `onItemMove`, `onItemResize`, `onItemReorder`, `onItemMoveToPinnedTop`, `onPinnedTopItemSchedule`, `onPinnedTopItemMove`, `onCollapsedRangeToggle`, `onItemDoubleClick`, `onCellDoubleClick`, `onHeaderClick`, `onItemHover`, `onRangeSelect`, `onExternalDrop`, `onColumnResize`, `onColumnReorder`                              | `ref`             |
-| Vue           | `@blueheart0/elastic-timetable-vue`    | Vue `^3.5.0`         | `#item`, `#pinned-top-item`, `#collapsed-range`, `#time`, `#column-header="{ cell, meta }"`, `#column-footer="{ column, meta }"` (plus `render*` props)                    | `@item-move`, `@item-resize`, `@item-reorder`, `@item-move-to-pinned-top`, `@pinned-top-item-schedule`, `@pinned-top-item-move`, `@collapsed-range-toggle`, `@item-double-click`, `@cell-double-click`, `@header-click`, `@item-hover`, `@range-select`, `@external-drop`, `@column-resize`, `@column-reorder` (or `:on-*` props) | `useTemplateRef`  |
-| Svelte        | `@blueheart0/elastic-timetable-svelte` | Svelte `^5.20.0`     | `{#snippet item}`, `{#snippet pinnedTopItem}`, `{#snippet collapsedRange}`, `{#snippet time}`, `{#snippet columnHeader(cell, meta)}`, `{#snippet columnFooter(col, meta)}` | `onItemMove`, `onItemResize`, `onItemReorder`, `onItemMoveToPinnedTop`, `onPinnedTopItemSchedule`, `onPinnedTopItemMove`, `onCollapsedRangeToggle`, `onItemDoubleClick`, `onCellDoubleClick`, `onHeaderClick`, `onItemHover`, `onRangeSelect`, `onExternalDrop`, `onColumnResize`, `onColumnReorder`                              | `bind:this`       |
-| Web Component | `@blueheart0/elastic-timetable-wc`     | ESM, Custom Elements | `render*` properties (`string \| Node \| null`)                                                                                                                            | `on*` properties or `et-*` `CustomEvent`s                                                                                                                                                                                                                                                                                         | Element methods   |
-| Any / DOM     | `@blueheart0/elastic-timetable`        | ESM / Node 22+       | Your renderer + `/dom` controllers                                                                                                                                         | Direct callbacks                                                                                                                                                                                                                                                                                                                  | Direct DOM        |
+| Framework     | Package                                        | Minimum version      | Custom rendering                                                                                                                                                           | Event handling                                                                                                                                                                                                                                                                                                                    | Imperative handle |
+| ------------- | ---------------------------------------------- | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| React         | `@blueheartsworkshop/elastic-timetable-react`  | React `^19.0.0`      | `renderItem`, `renderPinnedTopItem`, `renderCollapsedRange`, `renderTime`, `renderColumnHeader(cell, meta)`, `renderColumnFooter(col, meta)`                               | `onItemMove`, `onItemResize`, `onItemReorder`, `onItemMoveToPinnedTop`, `onPinnedTopItemSchedule`, `onPinnedTopItemMove`, `onCollapsedRangeToggle`, `onItemDoubleClick`, `onCellDoubleClick`, `onHeaderClick`, `onItemHover`, `onRangeSelect`, `onExternalDrop`, `onColumnResize`, `onColumnReorder`                              | `ref`             |
+| Vue           | `@blueheartsworkshop/elastic-timetable-vue`    | Vue `^3.5.0`         | `#item`, `#pinned-top-item`, `#collapsed-range`, `#time`, `#column-header="{ cell, meta }"`, `#column-footer="{ column, meta }"` (plus `render*` props)                    | `@item-move`, `@item-resize`, `@item-reorder`, `@item-move-to-pinned-top`, `@pinned-top-item-schedule`, `@pinned-top-item-move`, `@collapsed-range-toggle`, `@item-double-click`, `@cell-double-click`, `@header-click`, `@item-hover`, `@range-select`, `@external-drop`, `@column-resize`, `@column-reorder` (or `:on-*` props) | `useTemplateRef`  |
+| Svelte        | `@blueheartsworkshop/elastic-timetable-svelte` | Svelte `^5.20.0`     | `{#snippet item}`, `{#snippet pinnedTopItem}`, `{#snippet collapsedRange}`, `{#snippet time}`, `{#snippet columnHeader(cell, meta)}`, `{#snippet columnFooter(col, meta)}` | `onItemMove`, `onItemResize`, `onItemReorder`, `onItemMoveToPinnedTop`, `onPinnedTopItemSchedule`, `onPinnedTopItemMove`, `onCollapsedRangeToggle`, `onItemDoubleClick`, `onCellDoubleClick`, `onHeaderClick`, `onItemHover`, `onRangeSelect`, `onExternalDrop`, `onColumnResize`, `onColumnReorder`                              | `bind:this`       |
+| Web Component | `@blueheartsworkshop/elastic-timetable-wc`     | ESM, Custom Elements | `render*` properties (`string \| Node \| null`)                                                                                                                            | `on*` properties or `et-*` `CustomEvent`s                                                                                                                                                                                                                                                                                         | Element methods   |
+| Any / DOM     | `@blueheartsworkshop/elastic-timetable`        | ESM / Node 22+       | Your renderer + `/dom` controllers                                                                                                                                         | Direct callbacks                                                                                                                                                                                                                                                                                                                  | Direct DOM        |
 
 Every package re-exports core utilities (`computeLayout`, `flattenColumns`, `toMinutes`, `formatMinutes`, `moveSpan`, `resizeSpan`, `applyItemReorder`, `applyPinnedTopMove`, `applyColumnResize`, `applyColumnReorder`, `groupPinnedTopItems`, `resolveBackgroundRanges`, `computeCollapsedRanges`, `computeNowIndicator`, `defaultCollapsedRangeLabel`, `defaultDragMessage`, `enMessages`, `koMessages`, `jaMessages`, `arMessages`, `resolveMessages`, `createIntlTimeAdapter`, `resolveTimeAdapter`, `defaultTimeAdapter`) and ships its own standalone `./styles.css` and `./themes/astryx*.css` files. All three framework adapters share `activeItemId`, card/bar/overnight linked highlight sync, default `+N` `hiddenBars` header badges, sticky `pinnedTopItems` bands with bidirectional drag, `backgroundRanges`, `collapseEmptyRanges`, `nowIndicator` (`"row" | "line"`), pinned columns, sticky column summary footers, interactive column width resize (`resizableColumns`) and sibling reordering (`canReorderColumn`), `role="list"` / `role="listitem"` (`aria-posinset` / `aria-setsize`), and the `messages` i18n prop (including `arMessages`).
 
@@ -53,17 +53,17 @@ See [Undo / redo history](./api.md#undo--redo-history-createschedulehistory) for
 ### Install
 
 ```bash
-npm install @blueheart0/elastic-timetable-vue
+npm install @blueheartsworkshop/elastic-timetable-vue
 ```
 
 ### Styles and themes
 
 ```ts
-import "@blueheart0/elastic-timetable-vue/styles.css";
+import "@blueheartsworkshop/elastic-timetable-vue/styles.css";
 // Optional standalone Astryx presets (no Astryx dependency required):
-import "@blueheart0/elastic-timetable-vue/themes/astryx-neutral.css";
-import "@blueheart0/elastic-timetable-vue/themes/astryx-matcha.css";
-import "@blueheart0/elastic-timetable-vue/themes/astryx-y2k.css";
+import "@blueheartsworkshop/elastic-timetable-vue/themes/astryx-neutral.css";
+import "@blueheartsworkshop/elastic-timetable-vue/themes/astryx-matcha.css";
+import "@blueheartsworkshop/elastic-timetable-vue/themes/astryx-y2k.css";
 ```
 
 ### Interactive example
@@ -80,7 +80,7 @@ import {
   type RangeSelectEvent,
   type TimetableItem,
   toMinutes,
-} from "@blueheart0/elastic-timetable-vue";
+} from "@blueheartsworkshop/elastic-timetable-vue";
 import { ref, useTemplateRef } from "vue";
 
 interface Booking extends TimetableItem {
@@ -170,7 +170,7 @@ function onExternalDrop(event: ExternalDropEvent) {
 ### Install
 
 ```bash
-npm install @blueheart0/elastic-timetable-svelte
+npm install @blueheartsworkshop/elastic-timetable-svelte
 ```
 
 The distributed `dist/ElasticTimetable.svelte` file ships with pure JavaScript inside `<script>`, so consuming apps do **not** need a TypeScript preprocessor.
@@ -178,11 +178,11 @@ The distributed `dist/ElasticTimetable.svelte` file ships with pure JavaScript i
 ### Styles and themes
 
 ```ts
-import "@blueheart0/elastic-timetable-svelte/styles.css";
+import "@blueheartsworkshop/elastic-timetable-svelte/styles.css";
 // Optional standalone Astryx presets:
-import "@blueheart0/elastic-timetable-svelte/themes/astryx-neutral.css";
-import "@blueheart0/elastic-timetable-svelte/themes/astryx-matcha.css";
-import "@blueheart0/elastic-timetable-svelte/themes/astryx-y2k.css";
+import "@blueheartsworkshop/elastic-timetable-svelte/themes/astryx-neutral.css";
+import "@blueheartsworkshop/elastic-timetable-svelte/themes/astryx-matcha.css";
+import "@blueheartsworkshop/elastic-timetable-svelte/themes/astryx-y2k.css";
 ```
 
 ### Interactive example
@@ -199,7 +199,7 @@ import "@blueheart0/elastic-timetable-svelte/themes/astryx-y2k.css";
     type RangeSelectEvent,
     type TimetableItem,
     toMinutes,
-  } from "@blueheart0/elastic-timetable-svelte";
+  } from "@blueheartsworkshop/elastic-timetable-svelte";
 
   interface Booking extends TimetableItem {
     readonly title: string;
@@ -283,22 +283,22 @@ import "@blueheart0/elastic-timetable-svelte/themes/astryx-y2k.css";
 
 ## Web Component
 
-`@blueheart0/elastic-timetable-wc` provides the `<elastic-timetable>` custom element. It has no third-party runtime dependencies and re-exports core types and utilities. It renders into the Light DOM, so `--et-*` CSS variables, Astryx themes, and `hidden="until-found"` find in page apply as usual, and it is compatible with `axe-core`.
+`@blueheartsworkshop/elastic-timetable-wc` provides the `<elastic-timetable>` custom element. It has no third-party runtime dependencies and re-exports core types and utilities. It renders into the Light DOM, so `--et-*` CSS variables, Astryx themes, and `hidden="until-found"` find in page apply as usual, and it is compatible with `axe-core`.
 
 ### Install
 
 ```bash
-npm install @blueheart0/elastic-timetable-wc
+npm install @blueheartsworkshop/elastic-timetable-wc
 ```
 
 ### Styles and themes
 
 ```ts
-import "@blueheart0/elastic-timetable-wc/styles.css";
+import "@blueheartsworkshop/elastic-timetable-wc/styles.css";
 // Optional standalone Astryx presets:
-import "@blueheart0/elastic-timetable-wc/themes/astryx-neutral.css";
-import "@blueheart0/elastic-timetable-wc/themes/astryx-matcha.css";
-import "@blueheart0/elastic-timetable-wc/themes/astryx-y2k.css";
+import "@blueheartsworkshop/elastic-timetable-wc/themes/astryx-neutral.css";
+import "@blueheartsworkshop/elastic-timetable-wc/themes/astryx-matcha.css";
+import "@blueheartsworkshop/elastic-timetable-wc/themes/astryx-y2k.css";
 ```
 
 ### Register the element
@@ -319,8 +319,8 @@ import {
   type ElasticTimetableElement,
   type ItemChangeEvent,
   type TimetableItem,
-} from "@blueheart0/elastic-timetable-wc";
-import "@blueheart0/elastic-timetable-wc/styles.css";
+} from "@blueheartsworkshop/elastic-timetable-wc";
+import "@blueheartsworkshop/elastic-timetable-wc/styles.css";
 
 defineElasticTimetableElement();
 
@@ -367,7 +367,7 @@ See the [Web Component API](./api.md#web-component) for attributes, properties, 
 
 ## SSR integration guide
 
-When server-rendering `@blueheart0/elastic-timetable` adapters, the stylesheet is safe to import on the first paint because it is plain CSS with no runtime. However, hydration directives are needed to avoid flash of unstyled content (FOUC) and to ensure client-side interactivity works immediately.
+When server-rendering `@blueheartsworkshop/elastic-timetable` adapters, the stylesheet is safe to import on the first paint because it is plain CSS with no runtime. However, hydration directives are needed to avoid flash of unstyled content (FOUC) and to ensure client-side interactivity works immediately.
 
 ### Next.js App Router (`app/` directory)
 
@@ -377,8 +377,8 @@ Mark interactive timetable components with `"use client"` so pointer/keyboard ha
 "use client";
 
 import { useState } from "react";
-import "@blueheart0/elastic-timetable-react/styles.css";
-import { ElasticTimetable } from "@blueheart0/elastic-timetable-react";
+import "@blueheartsworkshop/elastic-timetable-react/styles.css";
+import { ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-react";
 
 export default function Schedule() {
   const [collapsedGroupIds, setCollapsedGroupIds] = useState<string[]>([]);
@@ -404,8 +404,8 @@ Import the stylesheet in `app/layout.tsx` or the client component so CSS is bund
 ```vue
 <script setup lang="ts">
 import { ref } from "vue";
-import "@blueheart0/elastic-timetable-vue/styles.css";
-import { ElasticTimetable } from "@blueheart0/elastic-timetable-vue";
+import "@blueheartsworkshop/elastic-timetable-vue/styles.css";
+import { ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-vue";
 
 const collapsedGroupIds = ref<string[]>([]);
 </script>
@@ -430,8 +430,8 @@ Nuxt renders the initial grid HTML on the server and automatically injects the i
 
 ```svelte
 <script lang="ts">
-import "@blueheart0/elastic-timetable-svelte/styles.css";
-import { ElasticTimetable } from "@blueheart0/elastic-timetable-svelte";
+import "@blueheartsworkshop/elastic-timetable-svelte/styles.css";
+import { ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-svelte";
 
 let collapsedGroupIds = $state<string[]>([]);
 </script>
@@ -458,8 +458,8 @@ For an adapter component, add `client:load` in an `.astro` file so the timetable
 
 ```astro
 ---
-import "@blueheart0/elastic-timetable-react/styles.css";
-import { ElasticTimetable } from "@blueheart0/elastic-timetable-react";
+import "@blueheartsworkshop/elastic-timetable-react/styles.css";
+import { ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-react";
 import { items, columns } from "../data/schedule";
 ---
 
@@ -477,12 +477,12 @@ Or use the Web Component in `.astro`; load its stylesheet and register the eleme
 
 ```astro
 ---
-import "@blueheart0/elastic-timetable-wc/styles.css";
+import "@blueheartsworkshop/elastic-timetable-wc/styles.css";
 ---
 
 <elastic-timetable start="09:00" end="18:00" step="10"></elastic-timetable>
 <script>
-  import { defineElasticTimetableElement } from "@blueheart0/elastic-timetable-wc";
+  import { defineElasticTimetableElement } from "@blueheartsworkshop/elastic-timetable-wc";
   defineElasticTimetableElement();
 </script>
 ```
@@ -491,7 +491,7 @@ import "@blueheart0/elastic-timetable-wc/styles.css";
 
 `defineElasticTimetableElement()` is SSR-safe (a no-op when `customElements` is unavailable) and renders into the Light DOM once upgraded in the browser, so `--et-*` CSS variables, `hidden="until-found"` find-in-page, and `axe-core` accessibility checks work without Shadow DOM barriers.
 
-## Shared architecture (`@blueheart0/elastic-timetable/dom`)
+## Shared architecture (`@blueheartsworkshop/elastic-timetable/dom`)
 
 If you are building a custom adapter instead of using the [Web Component](#web-component) (e.g., Solid, Preact, Angular, or vanilla TypeScript), import the framework-agnostic DOM controllers directly:
 
@@ -504,7 +504,7 @@ import {
   resolveExternalDrag,
   scrollToColumn,
   scrollToRow,
-} from "@blueheart0/elastic-timetable/dom";
+} from "@blueheartsworkshop/elastic-timetable/dom";
 ```
 
 ## Multi-selection & batch drag parity

@@ -6,7 +6,7 @@ import {
   type PinnedTopMoveEvent,
   type ScheduleFromPinnedTopEvent,
   type TimetableItem,
-} from "@blueheart0/elastic-timetable";
+} from "@blueheartsworkshop/elastic-timetable";
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { userEvent } from "vitest/browser";
