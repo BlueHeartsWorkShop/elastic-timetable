@@ -11,6 +11,20 @@
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-27
+
+### Added
+
+- `createIntervalIndex(items, options)`: 열별 겹침 조회를 빠르게 하는 무의존성 정적 구간 인덱스입니다(정렬된 `Float64Array` 사용). `query`, `hasOverlap`, `countMaxOverlap`(모두 `excludeId` 지원), `size`를 반환합니다. 옵션: `columns`, `start`, `end`, `nextDayColumn`, `includeBuffers`, `parseTime`. 타입: `IntervalIndex`, `IntervalIndexEntry`, `IntervalIndexOptions`.
+- `createTemporalTimeAdapter(locale?, options?)`와 `temporalToMinutes(value)`: Temporal이 있는 런타임에서는 `Temporal.PlainTime` 벽시계 값을 네이티브로 포맷하는 `TimeAdapter`입니다. Temporal이 없거나 폴리필이 네이티브 포매터에서 받아들여지지 않으면 `createIntlTimeAdapter`로 대체합니다. 타입: `TemporalTimeLike`, `TemporalTimeAdapterOptions`.
+- `computeAgenda(items, columns, options)`: 무의존성 아젠다(목록) 뷰 모델입니다. 항목을 리프 열별로 묶고 시작, 끝, `order`, 입력 순서로 정렬합니다. `computeLayout`의 열 규칙(`collapsedGroupIds` 라우팅, `nextDayColumn` 이월, 사용자 `timeAdapter`, `includeEmptyColumns`)을 따르고 `skipped` 항목을 보고합니다. 타입: `AgendaEntry`, `AgendaGroup`, `AgendaResult`, `ComputeAgendaOptions`.
+
+### Performance
+
+- `findAvailableSlots`: 열마다 단일 패스 스윕 라인으로 점유 구간을 한 번만 계산하고, 매 행마다 모든 항목을 다시 검사하는 대신 투 포인터 스캔으로 후보 슬롯을 확인합니다.
+- DOM `itemEdit`: 셀 조회에 `CSS.escape`를 쓴 직접 속성 선택자를 사용하고, 같은 셀 안에서 순서를 바꾸는 동안 카드 중간점과 드롭 라인 위치를 드래그 세션 단위로 캐시합니다.
+- `computeGuardedCanDrop`: 이동 후보마다 전체 `computeLayout`을 실행하는 대신, 이동하는 항목 하나의 차지 범위만 계산합니다.
+
 ## [0.8.1] - 2026-12-26
 
 ### Changed
@@ -229,7 +243,8 @@
   스크롤바를 보정합니다.
 - 페이지 내 찾기(Ctrl+F)가 그려지지 않은 항목도 찾습니다(`findInPage`, `getItemText`).
 
-[Unreleased]: https://github.com/blueheart0/elastic-timetable/compare/v0.8.1...HEAD
+[Unreleased]: https://github.com/blueheart0/elastic-timetable/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/blueheart0/elastic-timetable/compare/v0.8.1...v0.9.0
 [0.8.1]: https://github.com/blueheart0/elastic-timetable/compare/v0.8.0...v0.8.1
 [0.8.0]: https://github.com/blueheart0/elastic-timetable/releases/tag/v0.8.0
 [0.7.2]: https://github.com/blueheart0/elastic-timetable/releases/tag/v0.7.2

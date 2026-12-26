@@ -321,6 +321,21 @@ const apply = (e: ItemChangeEvent<Booking>) => {
 
 `createIntlTimeAdapter(locale?, options?)`는 `Intl.DateTimeFormat` 기반이며 실행 환경의 시간대와 무관하게 벽시계 시각을 보여 줍니다. `IntlTimeAdapterOptions`는 `hour12`, `hourCycle`, `numberingSystem`, `hour`·`minute`(`"numeric" | "2-digit"`, 기본값 `"2-digit"`), `rangeSeparator`입니다. 자정을 넘기거나 하루 전체인 구간(`24:00` 끝 포함)은 두 시각을 대시로 이어 표시합니다.
 
+### Temporal (`createTemporalTimeAdapter`, `temporalToMinutes`)
+
+`createTemporalTimeAdapter(locale?, options?)`는 `createIntlTimeAdapter`와 같은 `options`를 받습니다(`TemporalTimeAdapterOptions`는 `IntlTimeAdapterOptions`의 별칭). 실행 환경에 네이티브 `Temporal.PlainTime`이 있으면 `Date`를 거치지 않고 `Temporal.PlainTime` 벽시계 값을 바로 포맷합니다. `Temporal`이 없거나, 네이티브 `Intl.DateTimeFormat`이 받아들이지 못하는 폴리필이면 `createIntlTimeAdapter` 결과를 반환하므로 어디서든 안전하게 호출할 수 있습니다. 포맷만 바꾸며 `parseTime`은 지정하지 않으므로 시간 입력은 그대로 `toMinutes`를 거칩니다.
+
+`temporalToMinutes(value)`는 `TemporalTimeLike`(`{ hour, minute, second?, millisecond? }`, 예: `Temporal.PlainTime`, `PlainDateTime`)를 00:00 기준 분으로 변환합니다. 초는 분의 소수로 반영되고 `millisecond`는 무시합니다. 결과가 유한하지 않으면 `RangeError`를 던집니다.
+
+```tsx
+import { createTemporalTimeAdapter, temporalToMinutes } from "@blueheart0/elastic-timetable-react";
+
+const timeAdapter = createTemporalTimeAdapter("ko-KR", { hour12: false });
+
+// Temporal 값을 일반 분(minutes)으로 넘길 때는 `temporalToMinutes`를 사용하세요.
+const start = temporalToMinutes(Temporal.PlainTime.from("09:30")); // 570
+```
+
 ### 레시피
 
 아래 날짜 라이브러리는 패키지가 아니라 앱의 의존성입니다. 모든 레시피는 고정된 날짜로 포맷하므로 서머타임 때문에 라벨이 밀리지 않습니다.
@@ -556,8 +571,9 @@ for (const p of layout.placements) {
 
 - **코어 (`@blueheart0/elastic-timetable`)**: `ColumnDef` (`width`, `minWidth`, `pinned`), `LeafColumn`, `ColumnPin`, `ColumnResizeEvent`, `ColumnReorderEvent`, `ColumnReorderPreview`, `ColumnSiblingInfo`, `ColumnReorderTarget`, `ResizeEdge` (`"start" | "end"`), `TimetableItem`, `LayoutOptions`, `TimetableLayout`, `Placement`, `CardPlacement`, `BarPlacement`, `Row`, `HeaderCell`, `PinnedTopItem`, `RenderPinnedTopItemContext`, `MoveToPinnedTopEvent`, `ScheduleFromPinnedTopEvent`, `PinnedTopMoveEvent`, `PinnedTopGroup`, `BackgroundRangeKind`, `BackgroundRange`, `BackgroundBandPlacement`, `ResolvedBackgroundRanges`, `CollapsedRangeSummary`, `CollapsedRangesOptions`, `CollapsedRangesResult`, `NowIndicatorMode`, `NowIndicatorPosition`, `OverlapCandidate`, `FindOverlappingOptions`, `SelectionAction`, `SelectionChangeEvent`, `ComputeNextSelectionOptions`, `ComputeNextSelectionResult`, `BatchMoveMember`, `BatchItemMoveEvent`, `BatchMoveBuildResult`, `TimeAdapter`, `ResolvedTimeAdapter`, `IntlTimeAdapterOptions`, `ScheduleHistory`, `ScheduleHistoryOptions`, `ScheduleHistorySnapshot`, `HistoryKeyAction`.
 - **실행 취소 헬퍼 (`@blueheart0/elastic-timetable`)**: `createScheduleHistory`, `historyKeyAction`, `applyItemChange`.
-- **시간·메시지 헬퍼 (`@blueheart0/elastic-timetable`)**: `createIntlTimeAdapter`, `resolveTimeAdapter`, `defaultTimeAdapter`, `enMessages`, `koMessages`, `jaMessages`, `arMessages`.
+- **시간·메시지 헬퍼 (`@blueheart0/elastic-timetable`)**: `createIntlTimeAdapter`, `createTemporalTimeAdapter`, `temporalToMinutes`, `TemporalTimeLike`, `TemporalTimeAdapterOptions`, `resolveTimeAdapter`, `defaultTimeAdapter`, `enMessages`, `koMessages`, `jaMessages`, `arMessages`.
 - **열 리사이즈·순서 변경 헬퍼 (`@blueheart0/elastic-timetable`)**: `DEFAULT_COLUMN_RESIZE_MIN`, `DEFAULT_COLUMN_RESIZE_STEP`, `DEFAULT_COLUMN_RESIZE_LARGE_STEP`, `clampColumnWidth`, `computeResizedWidth`, `applyColumnResize`, `findReorderableSiblings`, `computeColumnReorderTarget`, `buildColumnReorder`, `applyColumnReorder`, `resolveColumnDropResult`.
+- **인덱스·아젠다 헬퍼 (`@blueheart0/elastic-timetable`)**: `createIntervalIndex`, `IntervalIndex`, `IntervalIndexEntry`, `IntervalIndexOptions`, `computeAgenda`, `AgendaEntry`, `AgendaGroup`, `AgendaResult`, `ComputeAgendaOptions`.
 - **선택·일괄 이동·겹침 탐지 헬퍼 (`@blueheart0/elastic-timetable`)**: `findOverlappingItems`, `normalizeSelectedIds`, `orderedItemIds`, `computeNextSelection`, `collectBatchMembers`, `clampBatchTarget`, `buildBatchMove`, `applyItemsMove`, `computeGuardedCanDropBatch`.
 - **범위·접기·현재선 헬퍼 (`@blueheart0/elastic-timetable`)**: `collapsedRangeKey`, `resolveBackgroundRanges`, `composeCellDisabled`, `computeCollapsedRanges`, `defaultCollapsedRangeLabel`, `computeNowIndicator`.
 - **React (`@blueheart0/elastic-timetable-react`)**: `ElasticTimetableProps`, `ElasticTimetableHandle`, `ScrollToOptions`, `ItemChangeEvent`, `ResizeEdges` (`"end" | "start" | "both"`), `DropResult` (`boolean | string`), `DragMessage`, `RangeSelectEvent`, `ExternalDropEvent`, `CellInfo`, `RenderItemContext`, `ItemActionInfo`.
@@ -710,6 +726,133 @@ export interface FindAvailableSlotsOptions<T extends TimetableItem = TimetableIt
 ## `findOverlappingItems` API
 
 `findOverlappingItems(items, candidate, options?)`는 후보 일정과 시간이 겹치는 일정을 반환합니다. `FindOverlappingOptions.nextDayColumn`에 같은 형태의 함수를 넘기면 후보 열로 이월되는 일정도 검사합니다. 이 옵션을 생략하거나 `false`로 지정하면 후보와 같은 열만 검사합니다. 시간표의 시간 축을 기준으로 시간을 정규화하려면 `axisStart`와 `axisEnd`를 함께 지정하세요.
+
+## `createIntervalIndex` API
+
+`createIntervalIndex(items, options)`는 무의존성 정적 구간 인덱스(정렬된 `Float64Array`와 끝 시각의 누적 최댓값)를 만들어, 리프 열별 겹침 검사가 모든 항목을 훑지 않도록 합니다. 이후 `items`가 바뀌어도 따라가지 않으므로 바뀌면 다시 만드세요. 알 수 없는 열의 항목은 제외되며, 숫자가 아닌 `end`가 `start`보다 앞서면 시간표 축과 같이 자정을 넘긴 것으로 봅니다.
+
+```ts
+export function createIntervalIndex<T extends TimetableItem = TimetableItem>(
+  items: readonly T[],
+  options: IntervalIndexOptions,
+): IntervalIndex<T>;
+
+export interface IntervalIndexOptions {
+  readonly columns: readonly ColumnDef[];
+  readonly start: TimeInput; // 축의 첫 시각(포함)
+  readonly end: TimeInput; // 축의 마지막 시각(미포함)
+  readonly nextDayColumn?: NextDayColumnOption;
+  readonly includeBuffers?: boolean; // bufferBefore / bufferAfter만큼 항목을 넓힘, 기본값 false
+  readonly parseTime?: (input: TimeInput) => number; // 기본값 toMinutes
+}
+
+export interface IntervalIndex<T extends TimetableItem = TimetableItem> {
+  readonly query: (
+    columnId: string,
+    start: TimeInput,
+    end: TimeInput,
+    options?: { excludeId?: string },
+  ) => IntervalIndexEntry<T>[];
+  readonly hasOverlap: (
+    columnId: string,
+    start: TimeInput,
+    end: TimeInput,
+    options?: { excludeId?: string },
+  ) => boolean;
+  readonly countMaxOverlap: (
+    columnId: string,
+    start: TimeInput,
+    end: TimeInput,
+    options?: { excludeId?: string },
+  ) => number;
+  readonly size: number; // 밤샘 이월분은 따로 셈
+}
+
+export interface IntervalIndexEntry<T extends TimetableItem = TimetableItem> {
+  readonly item: T;
+  readonly columnId: string;
+  readonly start: number; // 축 기준 분
+  readonly end: number;
+  readonly carriedOver: boolean; // 다음 날 열로 이월된 밤샘 항목의 일부인지 여부
+}
+```
+
+- `query`는 `[start, end)`와 겹치는 항목을 시작, 끝 순으로 정렬해 반환합니다. 끝점만 맞닿으면 겹치지 않으며, 빈 범위는 `[]`를 반환합니다.
+- `hasOverlap`은 `query(...).length > 0`과 같고, `countMaxOverlap`은 범위 안에서 동시에 진행되는 항목의 최대 개수를 반환합니다.
+- `excludeId`는 해당 id의 항목을 건너뜁니다. 드래그 중인 항목이 놓일 수 있는지 확인할 때 유용합니다.
+- `nextDayColumn`은 `findAvailableSlots`와 같은 규칙입니다(기본값: 다음 최상위 그룹의 같은 위치 리프 열, `false`면 이월 끔).
+- `start`나 `end`가 유한하지 않거나 `end`가 `start`보다 뒤가 아니면 `RangeError`를 던집니다.
+
+```ts
+import { createIntervalIndex } from "@blueheart0/elastic-timetable";
+
+const index = createIntervalIndex(items, { columns, start: "09:00", end: "18:00", includeBuffers: true });
+
+index.hasOverlap("room-a", "10:00", "10:30", { excludeId: dragged.id }); // boolean
+index.query("room-a", "10:00", "11:00"); // IntervalIndexEntry[]
+index.countMaxOverlap("room-a", "09:00", "18:00"); // 동시 예약 최대 개수
+```
+
+## `computeAgenda` API
+
+`computeAgenda(items, columns, options)`는 시간표와 같은 항목·열을 목록(아젠다) 뷰로 보여 주기 위한 무의존성 뷰 모델입니다. 항목을 리프 열별로 묶고 각 열을 시작, 끝, `order`, 입력 순서로 정렬합니다. 항목 검증은 `computeLayout`과 같아서, 중복 id는 `Error`, 유한하지 않은 `order`는 `RangeError`를 던집니다.
+
+```ts
+export function computeAgenda<T extends TimetableItem = TimetableItem>(
+  items: readonly T[],
+  columnDefs: readonly ColumnDef[],
+  options: ComputeAgendaOptions,
+): AgendaResult<T>;
+
+export interface ComputeAgendaOptions {
+  readonly start: TimeInput; // 축의 첫 시각(포함)
+  readonly end: TimeInput; // 축의 마지막 시각(미포함)
+  readonly nextDayColumn?: NextDayColumnOption;
+  readonly collapsedGroupIds?: readonly string[]; // 이 그룹들을 하나의 요약 리프 열로 합침
+  readonly timeAdapter?: TimeAdapter; // 시간을 파싱하고 `timeLabel`을 포맷
+  readonly includeEmptyColumns?: boolean; // 기본값 false
+}
+
+export interface AgendaResult<T extends TimetableItem = TimetableItem> {
+  readonly groups: readonly AgendaGroup<T>[]; // 열 순서
+  readonly skipped: readonly SkippedItem[];
+}
+
+export interface AgendaGroup<T extends TimetableItem = TimetableItem> {
+  readonly column: LeafColumn;
+  readonly entries: readonly AgendaEntry<T>[];
+}
+
+export interface AgendaEntry<T extends TimetableItem = TimetableItem> {
+  readonly item: T;
+  readonly columnId: string; // 접힌 그룹의 요약 열이나 다음 날 열일 수 있음
+  readonly start: number; // 해당 열 축 기준 분
+  readonly end: number;
+  readonly timeLabel: string; // 시간 어댑터로 포맷한 시작–끝
+  readonly carriedOver: boolean;
+}
+```
+
+- 접힌 그룹의 자식 열에 속한 항목은 그 그룹의 요약 열에 나열됩니다.
+- 밤샘 항목은 다음 날 열에 `carriedOver: true` 항목이 하나 더 생깁니다(`nextDayColumn` 참고).
+- `skipped`에는 알 수 없는 열(`"unknown-column"`)이거나 축 밖에 완전히 벗어난(`"out-of-range"`) 항목이 담깁니다.
+- 항목이 없는 열은 `includeEmptyColumns`가 `true`일 때만 포함됩니다.
+- `start`나 `end`가 유한하지 않거나 `end`가 `start`보다 뒤가 아니면 `RangeError`를 던집니다.
+
+```ts
+import { computeAgenda, createIntlTimeAdapter } from "@blueheart0/elastic-timetable";
+
+const { groups, skipped } = computeAgenda(items, columns, {
+  start: "09:00",
+  end: "18:00",
+  timeAdapter: createIntlTimeAdapter("ko-KR"),
+});
+
+for (const { column, entries } of groups) {
+  console.log(column.label);
+  for (const entry of entries) console.log(`${entry.timeLabel} ${entry.item.id}`);
+}
+```
 
 ## iCalendar 내보내기 (`exportToIcs`)
 

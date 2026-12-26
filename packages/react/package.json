@@ -1,6 +1,6 @@
 {
   "name": "@blueheart0/elastic-timetable-react",
-  "version": "0.8.1",
+  "version": "0.9.0",
   "description": "React timetable whose rows grow to stack concurrent items instead of squeezing them.",
   "license": "MIT",
   "author": "blueheart0 (https://github.com/blueheart0)",
@@ -65,7 +65,14 @@
     "schedule",
     "calendar",
     "resource",
-    "booking"
+    "booking",
+    "react19",
+    "scheduler",
+    "reservation",
+    "resource-scheduler",
+    "timeline",
+    "typescript",
+    "zero-dependency"
   ],
   "repository": {
     "type": "git",
