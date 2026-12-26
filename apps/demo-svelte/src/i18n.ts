@@ -4,7 +4,7 @@ import {
   enMessages,
   koMessages,
   resolveTimeAdapter,
-} from "@blueheart0/elastic-timetable-svelte";
+} from "@blueheartsworkshop/elastic-timetable-svelte";
 
 export type Lang = "ko" | "en";
 export type LocalizedText = Readonly<Record<Lang, string>>;

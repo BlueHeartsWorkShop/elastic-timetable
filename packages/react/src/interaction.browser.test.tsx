@@ -7,8 +7,8 @@ import {
   type HeaderCell,
   type ItemActionInfo,
   type TimetableItem,
-} from "@blueheart0/elastic-timetable";
-import { indexPlacements, resolveItemTarget } from "@blueheart0/elastic-timetable/dom";
+} from "@blueheartsworkshop/elastic-timetable";
+import { indexPlacements, resolveItemTarget } from "@blueheartsworkshop/elastic-timetable/dom";
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { userEvent } from "vitest/browser";

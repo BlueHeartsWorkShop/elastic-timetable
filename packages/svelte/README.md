@@ -1,15 +1,15 @@
-# @blueheart0/elastic-timetable-svelte
+# @blueheartsworkshop/elastic-timetable-svelte
 
 [한국어](./README.ko.md)
 
 Svelte 5 (Runes & Snippets) component for **elastic timetables** — booking grids where concurrent items stack inside a shared row that grows across every column in sync.
 
-Full documentation: [Elastic Timetable Docs](https://blueheart0.github.io/elastic-timetable/docs/frameworks) · [Live Svelte 5 Demo](https://blueheart0.github.io/elastic-timetable/demos/svelte/)
+Full documentation: [Elastic Timetable Docs](https://blueheartsworkshop.github.io/elastic-timetable/docs/frameworks) · [Live Svelte 5 Demo](https://blueheartsworkshop.github.io/elastic-timetable/demos/svelte/)
 
 ## Install
 
 ```bash
-npm install @blueheart0/elastic-timetable-svelte
+npm install @blueheartsworkshop/elastic-timetable-svelte
 ```
 
 Requires Svelte `^5.20.0`, ESM only, with TypeScript definitions included. The shipped `.svelte` component contains pure JavaScript so it works with or without a TypeScript preprocessor.
@@ -18,13 +18,13 @@ Requires Svelte `^5.20.0`, ESM only, with TypeScript definitions included. The s
 
 ```svelte
 <script lang="ts">
-  import "@blueheart0/elastic-timetable-svelte/styles.css";
+  import "@blueheartsworkshop/elastic-timetable-svelte/styles.css";
   import {
     ElasticTimetable,
     type ElasticTimetableHandle,
     type ItemChangeEvent,
     type TimetableItem,
-  } from "@blueheart0/elastic-timetable-svelte";
+  } from "@blueheartsworkshop/elastic-timetable-svelte";
 
   interface Booking extends TimetableItem {
     readonly title: string;
@@ -65,7 +65,7 @@ Requires Svelte `^5.20.0`, ESM only, with TypeScript definitions included. The s
 
 ## Features
 
-Full parity with `@blueheart0/elastic-timetable-react`:
+Full parity with `@blueheartsworkshop/elastic-timetable-react`:
 
 - `start` (card + duration bar with `maxBarLanes`) and `repeat` modes
 - Nested multi-level column headers with sticky offsets and per-column `width` / `minWidth`
@@ -74,7 +74,7 @@ Full parity with `@blueheart0/elastic-timetable-react`:
 - 2D CSS Grid virtualization with scroll anchoring and `hidden="until-found"` Ctrl+F support
 - Svelte 5 Snippets (`item`, `time`, `columnHeader`)
 - Imperative handle (`bind:this`): `focusItem`, `scrollToTime`, `scrollToNow`, `scrollToColumn`
-- Light/dark mode, RTL layout, print styles, and opt-in Astryx themes (`@blueheart0/elastic-timetable-svelte/themes/astryx-neutral.css`, `-matcha.css`, `-y2k.css`)
+- Light/dark mode, RTL layout, print styles, and opt-in Astryx themes (`@blueheartsworkshop/elastic-timetable-svelte/themes/astryx-neutral.css`, `-matcha.css`, `-y2k.css`)
 
 ## License
 

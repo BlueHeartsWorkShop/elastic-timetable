@@ -1,4 +1,4 @@
-import { computeGuardedCanDrop } from "@blueheart0/elastic-timetable/dom";
+import { computeGuardedCanDrop } from "@blueheartsworkshop/elastic-timetable/dom";
 import { expect, it, vi } from "vitest";
 import { defineElasticTimetableElement, ELASTIC_TIMETABLE_TAG, ElasticTimetableElement, toMinutes } from "./index.js";
 import { attributes, booleanAttribute, defaults, numberAttribute, timeAttribute } from "./options.js";

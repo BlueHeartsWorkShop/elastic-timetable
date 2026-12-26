@@ -16,11 +16,11 @@ type Framework = "react" | "vue" | "svelte";
 const SNIPPETS: Record<Framework, { label: string; install: string; code: string; language: string; title: string }> = {
   react: {
     label: "React 19",
-    install: "npm install @blueheart0/elastic-timetable-react",
+    install: "npm install @blueheartsworkshop/elastic-timetable-react",
     language: "tsx",
     title: "Schedule.tsx",
-    code: `import { ElasticTimetable } from "@blueheart0/elastic-timetable-react";
-import "@blueheart0/elastic-timetable-react/styles.css";
+    code: `import { ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-react";
+import "@blueheartsworkshop/elastic-timetable-react/styles.css";
 
 const columns = [
   { id: "a", label: "Room A" },
@@ -39,12 +39,12 @@ export function Schedule() {
   },
   vue: {
     label: "Vue 3",
-    install: "npm install @blueheart0/elastic-timetable-vue",
+    install: "npm install @blueheartsworkshop/elastic-timetable-vue",
     language: "html",
     title: "Schedule.vue",
     code: `<script setup lang="ts">
-import { ElasticTimetable } from "@blueheart0/elastic-timetable-vue";
-import "@blueheart0/elastic-timetable-vue/styles.css";
+import { ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-vue";
+import "@blueheartsworkshop/elastic-timetable-vue/styles.css";
 
 const columns = [
   { id: "a", label: "Room A" },
@@ -64,12 +64,12 @@ const items = [
   },
   svelte: {
     label: "Svelte 5",
-    install: "npm install @blueheart0/elastic-timetable-svelte",
+    install: "npm install @blueheartsworkshop/elastic-timetable-svelte",
     language: "html",
     title: "Schedule.svelte",
     code: `<script lang="ts">
-  import { ElasticTimetable } from "@blueheart0/elastic-timetable-svelte";
-  import "@blueheart0/elastic-timetable-svelte/styles.css";
+  import { ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-svelte";
+  import "@blueheartsworkshop/elastic-timetable-svelte/styles.css";
 
   const columns = [
     { id: "a", label: "Room A" },

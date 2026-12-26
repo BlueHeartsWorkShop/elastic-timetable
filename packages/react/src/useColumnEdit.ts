@@ -3,7 +3,7 @@ import {
   type ColumnEditOptions,
   type ColumnEditSnapshot,
   createColumnEditController,
-} from "@blueheart0/elastic-timetable/dom";
+} from "@blueheartsworkshop/elastic-timetable/dom";
 import {
   type KeyboardEvent,
   type MouseEvent,

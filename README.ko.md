@@ -1,7 +1,7 @@
 # elastic-timetable
 
-[![npm](https://img.shields.io/npm/v/@blueheart0/elastic-timetable-react?label=npm)](https://www.npmjs.com/package/@blueheart0/elastic-timetable-react)
-[![CI](https://github.com/blueheart0/elastic-timetable/actions/workflows/ci.yml/badge.svg)](https://github.com/blueheart0/elastic-timetable/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/@blueheartsworkshop/elastic-timetable-react?label=npm)](https://www.npmjs.com/package/@blueheartsworkshop/elastic-timetable-react)
+[![CI](https://github.com/BlueHeartsWorkShop/elastic-timetable/actions/workflows/ci.yml/badge.svg)](https://github.com/BlueHeartsWorkShop/elastic-timetable/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 
 **v0.9.0** — 무의존성 `createIntervalIndex`(열별 겹침 고속 조회), `createTemporalTimeAdapter` / `temporalToMinutes`(Temporal 벽시계 포맷, `Intl` 대체), `computeAgenda`(아젠다 목록 뷰 모델) 추가, `findAvailableSlots`·드래그 순서 변경·드롭 가드 성능 개선([변경 기록](./CHANGELOG.ko.md)).
@@ -12,11 +12,11 @@
 
 같은 방, 같은 시각에 짧은 예약이 몰리는 예약 화면용 **React 19 · Vue 3.5+ · Svelte 5** 시간표입니다. 시간 행 간격은 고정이고, 한 행에 예약이 여러 개 몰리면 그 행이 모든 열에서 함께 높아지며 카드는 순서대로 쌓입니다. 카드가 가로로 좁아지거나 서로 가려지지 않습니다.
 
-**[웹사이트와 React 데모](https://blueheart0.github.io/elastic-timetable/ko/)** ·
-[Vue 3 데모](https://blueheart0.github.io/elastic-timetable/demos/vue/) ·
-[Svelte 5 데모](https://blueheart0.github.io/elastic-timetable/demos/svelte/) ·
-[문서](https://blueheart0.github.io/elastic-timetable/ko/docs/api) ·
-[Storybook](https://blueheart0.github.io/elastic-timetable/storybook/) ·
+**[웹사이트와 React 데모](https://blueheartsworkshop.github.io/elastic-timetable/ko/)** ·
+[Vue 3 데모](https://blueheartsworkshop.github.io/elastic-timetable/demos/vue/) ·
+[Svelte 5 데모](https://blueheartsworkshop.github.io/elastic-timetable/demos/svelte/) ·
+[문서](https://blueheartsworkshop.github.io/elastic-timetable/ko/docs/api) ·
+[Storybook](https://blueheartsworkshop.github.io/elastic-timetable/storybook/) ·
 [English](./README.md)
 
 <picture>
@@ -31,15 +31,15 @@ A 스튜디오의 09:00 예약이 세 개라서 09:00 행은 모든 방에서 �
 ## 빠른 시작
 
 ```bash
-npm install @blueheart0/elastic-timetable-react   # React 19
-npm install @blueheart0/elastic-timetable-vue     # Vue 3.5+
-npm install @blueheart0/elastic-timetable-svelte  # Svelte 5
-npm install @blueheart0/elastic-timetable-wc      # Web Component
+npm install @blueheartsworkshop/elastic-timetable-react   # React 19
+npm install @blueheartsworkshop/elastic-timetable-vue     # Vue 3.5+
+npm install @blueheartsworkshop/elastic-timetable-svelte  # Svelte 5
+npm install @blueheartsworkshop/elastic-timetable-wc      # Web Component
 ```
 
 ```tsx
-import { ElasticTimetable } from "@blueheart0/elastic-timetable-react";
-import "@blueheart0/elastic-timetable-react/styles.css";
+import { ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-react";
+import "@blueheartsworkshop/elastic-timetable-react/styles.css";
 
 const columns = [
   { id: "a", label: "A실" },
@@ -61,15 +61,15 @@ ESM 전용이며 TypeScript 타입이 포함되어 있습니다. Vue 3.5+와 Sve
 
 ### Web Component
 
-프레임워크 없이 쓰거나 Angular·Solid 같은 다른 환경에 붙일 때는 `@blueheart0/elastic-timetable-wc`의 `<elastic-timetable>` 커스텀 엘리먼트를 사용합니다. 시간축은 HTML 속성으로, 데이터는 JS 프로퍼티로 전달합니다. 상세 사용법은 [프레임워크 가이드](./docs/frameworks.ko.md#web-component)를 참고하세요.
+프레임워크 없이 쓰거나 Angular·Solid 같은 다른 환경에 붙일 때는 `@blueheartsworkshop/elastic-timetable-wc`의 `<elastic-timetable>` 커스텀 엘리먼트를 사용합니다. 시간축은 HTML 속성으로, 데이터는 JS 프로퍼티로 전달합니다. 상세 사용법은 [프레임워크 가이드](./docs/frameworks.ko.md#web-component)를 참고하세요.
 
 ```html
 <elastic-timetable start="09:00" end="18:00" step="10"></elastic-timetable>
 ```
 
 ```ts
-import { defineElasticTimetableElement, type ElasticTimetableElement } from "@blueheart0/elastic-timetable-wc";
-import "@blueheart0/elastic-timetable-wc/styles.css";
+import { defineElasticTimetableElement, type ElasticTimetableElement } from "@blueheartsworkshop/elastic-timetable-wc";
+import "@blueheartsworkshop/elastic-timetable-wc/styles.css";
 
 defineElasticTimetableElement();
 
@@ -120,15 +120,15 @@ table.items = [
 
 ## 패키지
 
-| 패키지                                                      | 설명                                                               |
-| ----------------------------------------------------------- | ------------------------------------------------------------------ |
-| [`@blueheart0/elastic-timetable-react`](./packages/react)   | React 19 컴포넌트와 기본 스타일 (코어 재내보내기 포함)             |
-| [`@blueheart0/elastic-timetable-vue`](./packages/vue)       | Vue 3.5+ Composition API 컴포넌트와 scoped slots (코어 재내보내기) |
-| [`@blueheart0/elastic-timetable-svelte`](./packages/svelte) | Svelte 5 Runes·Snippets 컴포넌트와 기본 스타일 (코어 재내보내기)   |
-| [`@blueheart0/elastic-timetable-wc`](./packages/wc)         | `<elastic-timetable>` 커스텀 엘리먼트와 스타일 (코어 재내보내기)   |
-| [`@blueheart0/elastic-timetable`](./packages/core)          | 프레임워크·외부 의존성이 없는 레이아웃 엔진, DOM 컨트롤러, CSS     |
+| 패키지                                                              | 설명                                                               |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| [`@blueheartsworkshop/elastic-timetable-react`](./packages/react)   | React 19 컴포넌트와 기본 스타일 (코어 재내보내기 포함)             |
+| [`@blueheartsworkshop/elastic-timetable-vue`](./packages/vue)       | Vue 3.5+ Composition API 컴포넌트와 scoped slots (코어 재내보내기) |
+| [`@blueheartsworkshop/elastic-timetable-svelte`](./packages/svelte) | Svelte 5 Runes·Snippets 컴포넌트와 기본 스타일 (코어 재내보내기)   |
+| [`@blueheartsworkshop/elastic-timetable-wc`](./packages/wc)         | `<elastic-timetable>` 커스텀 엘리먼트와 스타일 (코어 재내보내기)   |
+| [`@blueheartsworkshop/elastic-timetable`](./packages/core)          | 프레임워크·외부 의존성이 없는 레이아웃 엔진, DOM 컨트롤러, CSS     |
 
-다섯 패키지는 항상 동일한 버전으로 함께 npm에 배포합니다: [react](https://www.npmjs.com/package/@blueheart0/elastic-timetable-react), [vue](https://www.npmjs.com/package/@blueheart0/elastic-timetable-vue), [svelte](https://www.npmjs.com/package/@blueheart0/elastic-timetable-svelte), [wc](https://www.npmjs.com/package/@blueheart0/elastic-timetable-wc), [core](https://www.npmjs.com/package/@blueheart0/elastic-timetable). 라이브 데모는 [React/랜딩](https://blueheart0.github.io/elastic-timetable/ko/), [Vue 3](https://blueheart0.github.io/elastic-timetable/demos/vue/), [Svelte 5](https://blueheart0.github.io/elastic-timetable/demos/svelte/)에서 바로 확인할 수 있으며, React 18이나 순수 DOM/Canvas에서는 코어와 `./dom` 컨트롤러를 직접 쓸 수 있습니다([프레임워크 가이드](./docs/frameworks.ko.md)).
+다섯 패키지는 항상 동일한 버전으로 함께 npm에 배포합니다: [react](https://www.npmjs.com/package/@blueheartsworkshop/elastic-timetable-react), [vue](https://www.npmjs.com/package/@blueheartsworkshop/elastic-timetable-vue), [svelte](https://www.npmjs.com/package/@blueheartsworkshop/elastic-timetable-svelte), [wc](https://www.npmjs.com/package/@blueheartsworkshop/elastic-timetable-wc), [core](https://www.npmjs.com/package/@blueheartsworkshop/elastic-timetable). 라이브 데모는 [React/랜딩](https://blueheartsworkshop.github.io/elastic-timetable/ko/), [Vue 3](https://blueheartsworkshop.github.io/elastic-timetable/demos/vue/), [Svelte 5](https://blueheartsworkshop.github.io/elastic-timetable/demos/svelte/)에서 바로 확인할 수 있으며, React 18이나 순수 DOM/Canvas에서는 코어와 `./dom` 컨트롤러를 직접 쓸 수 있습니다([프레임워크 가이드](./docs/frameworks.ko.md)).
 
 ## 문서
 
@@ -144,7 +144,7 @@ table.items = [
 | [Storybook](./docs/storybook.ko.md)             | 규칙·쇼케이스 스토리 구성과 CI 실제 브라우저 검증         |
 | [배포하기](./docs/releasing.ko.md)              | npm 5패키지 동시 배포 절차와 GitHub Pages 자동 배포       |
 
-웹사이트: [blueheart0.github.io/elastic-timetable/ko](https://blueheart0.github.io/elastic-timetable/ko/)
+웹사이트: [blueheartsworkshop.github.io/elastic-timetable/ko](https://blueheartsworkshop.github.io/elastic-timetable/ko/)
 
 ## 개발
 
@@ -179,7 +179,7 @@ CI는 Storybook 실제 브라우저 검사(전체 스토리 렌더링, 가상화
 - [x] npm 배포 (`0.1.0`, `0.2.0`, `0.2.1`, `0.3.0`, `0.4.0`; `0.5.0` 배포 준비 완료)
 - [x] 포인터·터치·키보드 이동, 양쪽 가장자리 리사이즈, 거부 사유, 범위 선택, 외부 드롭
 - [x] 진행 막대 레인 수 제한(`maxBarLanes`), RTL, 인쇄 스타일
-- [x] 공식 Vue 3.5+(`@blueheart0/elastic-timetable-vue`) 및 Svelte 5(`@blueheart0/elastic-timetable-svelte`) 패키지·데모
+- [x] 공식 Vue 3.5+(`@blueheartsworkshop/elastic-timetable-vue`) 및 Svelte 5(`@blueheartsworkshop/elastic-timetable-svelte`) 패키지·데모
 - [x] 같은 셀 `order` 재정렬, 카드↔막대 연동 강조·헤더 배지, 상단 고정 `pinnedTopItems` 밴드, `backgroundRanges`, `collapseEmptyRanges`, `nowIndicator="line"`
 
 ## 라이선스

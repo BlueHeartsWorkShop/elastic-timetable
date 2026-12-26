@@ -1,10 +1,10 @@
-import type { Row } from "@blueheart0/elastic-timetable";
+import type { Row } from "@blueheartsworkshop/elastic-timetable";
 import {
   clippingAncestors,
   createVirtualWindowController,
   type VirtualRange,
   type VirtualWindowSnapshot,
-} from "@blueheart0/elastic-timetable/dom";
+} from "@blueheartsworkshop/elastic-timetable/dom";
 import { type RefObject, useCallback, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 

@@ -1,6 +1,6 @@
 // The theme interface of styles.css in a real browser: public --et-* variables set on the table or on any
 // parent, the color scheme (OS, class, --et-color-scheme on a parent), and dark-mode colour contrast.
-import type { ColumnDef, TimetableItem } from "@blueheart0/elastic-timetable";
+import type { ColumnDef, TimetableItem } from "@blueheartsworkshop/elastic-timetable";
 import type {} from "@vitest/browser-playwright";
 import axe from "axe-core";
 import type { CSSProperties, ReactElement, ReactNode } from "react";

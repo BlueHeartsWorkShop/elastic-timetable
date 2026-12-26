@@ -1,4 +1,4 @@
-import { computeLayout } from "@blueheart0/elastic-timetable-react";
+import { computeLayout } from "@blueheartsworkshop/elastic-timetable-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Example, item, plainColumns, Throws } from "../helpers";
 import { bi } from "../i18n";
@@ -11,8 +11,8 @@ const meta: Meta = {
     docs: {
       description: {
         component: bi(
-          "Rows have a fixed step and grow to fit their busiest cell. The row height is shared by every column, and the axis can run past midnight. Rules R1–R4 in [docs/behavior.md](https://blueheart0.github.io/elastic-timetable/docs/behavior#time-axis-and-rows-r1-r4).",
-          "행은 간격이 고정이고 가장 바쁜 셀에 맞춰 늘어납니다. 행 높이는 모든 열이 함께 쓰고, 축은 자정을 넘길 수 있습니다. 규칙 R1–R4는 [docs/behavior.ko.md](https://blueheart0.github.io/elastic-timetable/ko/docs/behavior#시간-축과-행-r1-r4)에 있습니다.",
+          "Rows have a fixed step and grow to fit their busiest cell. The row height is shared by every column, and the axis can run past midnight. Rules R1–R4 in [docs/behavior.md](https://blueheartsworkshop.github.io/elastic-timetable/docs/behavior#time-axis-and-rows-r1-r4).",
+          "행은 간격이 고정이고 가장 바쁜 셀에 맞춰 늘어납니다. 행 높이는 모든 열이 함께 쓰고, 축은 자정을 넘길 수 있습니다. 규칙 R1–R4는 [docs/behavior.ko.md](https://blueheartsworkshop.github.io/elastic-timetable/ko/docs/behavior#시간-축과-행-r1-r4)에 있습니다.",
         ),
       },
     },

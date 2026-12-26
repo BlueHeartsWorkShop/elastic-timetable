@@ -272,10 +272,10 @@ importers:
 
   apps/bench:
     dependencies:
-      '@blueheart0/elastic-timetable':
+      '@blueheartsworkshop/elastic-timetable':
         specifier: workspace:*
         version: link:../../packages/core
-      '@blueheart0/elastic-timetable-react':
+      '@blueheartsworkshop/elastic-timetable-react':
         specifier: workspace:*
         version: link:../../packages/react
       react:
@@ -309,7 +309,7 @@ importers:
 
   apps/demo:
     dependencies:
-      '@blueheart0/elastic-timetable-react':
+      '@blueheartsworkshop/elastic-timetable-react':
         specifier: workspace:*
         version: link:../../packages/react
       react:
@@ -340,7 +340,7 @@ importers:
 
   apps/demo-svelte:
     dependencies:
-      '@blueheart0/elastic-timetable-svelte':
+      '@blueheartsworkshop/elastic-timetable-svelte':
         specifier: workspace:*
         version: link:../../packages/svelte
       svelte:
@@ -362,7 +362,7 @@ importers:
 
   apps/demo-vue:
     dependencies:
-      '@blueheart0/elastic-timetable-vue':
+      '@blueheartsworkshop/elastic-timetable-vue':
         specifier: workspace:*
         version: link:../../packages/vue
       vue:
@@ -390,7 +390,7 @@ importers:
       '@astryxdesign/theme-neutral':
         specifier: 0.7.24
         version: 0.7.24(@astryxdesign/core@0.7.24(@stylexjs/stylex@0.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.3)(react@19.3.1)
-      '@blueheart0/elastic-timetable-react':
+      '@blueheartsworkshop/elastic-timetable-react':
         specifier: workspace:*
         version: link:../../packages/react
       '@stylexjs/stylex':
@@ -424,10 +424,10 @@ importers:
 
   apps/storybook:
     dependencies:
-      '@blueheart0/elastic-timetable':
+      '@blueheartsworkshop/elastic-timetable':
         specifier: workspace:*
         version: link:../../packages/core
-      '@blueheart0/elastic-timetable-react':
+      '@blueheartsworkshop/elastic-timetable-react':
         specifier: workspace:*
         version: link:../../packages/react
       react:
@@ -491,7 +491,7 @@ importers:
 
   packages/react:
     dependencies:
-      '@blueheart0/elastic-timetable':
+      '@blueheartsworkshop/elastic-timetable':
         specifier: workspace:*
         version: link:../core
     devDependencies:
@@ -510,7 +510,7 @@ importers:
 
   packages/svelte:
     dependencies:
-      '@blueheart0/elastic-timetable':
+      '@blueheartsworkshop/elastic-timetable':
         specifier: workspace:*
         version: link:../core
     devDependencies:
@@ -520,7 +520,7 @@ importers:
 
   packages/vue:
     dependencies:
-      '@blueheart0/elastic-timetable':
+      '@blueheartsworkshop/elastic-timetable':
         specifier: workspace:*
         version: link:../core
     devDependencies:
@@ -530,7 +530,7 @@ importers:
 
   packages/wc:
     dependencies:
-      '@blueheart0/elastic-timetable':
+      '@blueheartsworkshop/elastic-timetable':
         specifier: workspace:*
         version: link:../core
 

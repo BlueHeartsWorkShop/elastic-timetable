@@ -2,7 +2,7 @@
 
 [한국어](./releasing.ko.md)
 
-`@blueheart0/elastic-timetable`, `@blueheart0/elastic-timetable-react`, `@blueheart0/elastic-timetable-vue`, `@blueheart0/elastic-timetable-svelte`, and `@blueheart0/elastic-timetable-wc` are always released together at the same version. npm publishing runs only through the manual **Release** workflow ([`.github/workflows/release.yml`](../.github/workflows/release.yml))—pushes, merges, and tags never publish to npm. By contrast, the documentation site, Storybook, and Vue/Svelte demos deploy automatically to GitHub Pages on pushes to `main`.
+`@blueheartsworkshop/elastic-timetable`, `@blueheartsworkshop/elastic-timetable-react`, `@blueheartsworkshop/elastic-timetable-vue`, `@blueheartsworkshop/elastic-timetable-svelte`, and `@blueheartsworkshop/elastic-timetable-wc` are always released together at the same version. npm publishing runs only through the manual **Release** workflow ([`.github/workflows/release.yml`](../.github/workflows/release.yml))—pushes, merges, and tags never publish to npm. By contrast, the documentation site, Storybook, and Vue/Svelte demos deploy automatically to GitHub Pages on pushes to `main`.
 
 ![CI checks, automatic Pages deploy, and manual npm release pipeline](./images/releasing-pipeline-en.svg)
 
@@ -27,13 +27,13 @@ If publishing fails halfway through (for example core succeeded and a wrapper fa
 
 ## npm authentication and environment setup
 
-1. **npm account and public access:** Published under personal scope `@blueheart0` with 2FA enabled. All five packages set `publishConfig.access: "public"` and the workflow passes `--access public`.
+1. **npm account and public access:** Published under organization scope `@blueheartsworkshop` with 2FA enabled. All five packages set `publishConfig.access: "public"` and the workflow passes `--access public`.
 2. **GitHub environment (`npm`):** Under **Settings → Environments →** `npm`, add `NPM_TOKEN` (granular access token, _Read and write_ permission, 2FA bypass enabled for CI). Optionally add required reviewers for an extra approval gate.
 3. **OIDC Trusted Publishing (recommended):** Once packages exist on npm, register this repository and `release.yml` as the [trusted publisher](https://docs.npmjs.com/trusted-publishers) for each package and remove `NPM_TOKEN`.
 
 ## Website, Storybook, and demo deployment (GitHub Pages)
 
-- [blueheart0.github.io/elastic-timetable](https://blueheart0.github.io/elastic-timetable/) (`apps/site`, built with Astryx) publishes the landing page and bilingual `docs/*.md` guides with the static Storybook under `/storybook/` and standalone framework demos under `/demos/vue/` and `/demos/svelte/`.
+- [blueheartsworkshop.github.io/elastic-timetable](https://blueheartsworkshop.github.io/elastic-timetable/) (`apps/site`, built with Astryx) publishes the landing page and bilingual `docs/*.md` guides with the static Storybook under `/storybook/` and standalone framework demos under `/demos/vue/` and `/demos/svelte/`.
 - The **Pages** workflow ([`.github/workflows/pages.yml`](../.github/workflows/pages.yml)) deploys automatically on `main` pushes touching `apps/site/**`, `apps/storybook/**`, `apps/demo-vue/**`, `apps/demo-svelte/**`, `docs/**`, `packages/**`, or `pnpm-lock.yaml` (and supports manual runs).
 - One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**. Free GitHub Pages requires a public repository.
 - Package README images (`packages/{react,vue,svelte,wc}/README*.md`) use `raw.githubusercontent.com` URLs so they render correctly on npm.

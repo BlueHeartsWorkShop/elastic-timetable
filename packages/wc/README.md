@@ -2,11 +2,11 @@
 
 [한국어](./README.ko.md)
 
-`@blueheart0/elastic-timetable-wc` provides a framework-free timetable whose rows grow to stack concurrent bookings.
+`@blueheartsworkshop/elastic-timetable-wc` provides a framework-free timetable whose rows grow to stack concurrent bookings.
 
 ```js
-import { defineElasticTimetableElement } from "@blueheart0/elastic-timetable-wc";
-import "@blueheart0/elastic-timetable-wc/styles.css";
+import { defineElasticTimetableElement } from "@blueheartsworkshop/elastic-timetable-wc";
+import "@blueheartsworkshop/elastic-timetable-wc/styles.css";
 
 defineElasticTimetableElement();
 
@@ -52,5 +52,5 @@ To activate an event-driven feature, set its callback property or attach a liste
 ## Styles and registration
 
 The element renders in light DOM. Set `--et-*` variables on the element or an ancestor, and import an Astryx
-preset from `@blueheart0/elastic-timetable-wc/themes/` to apply it in the same way as with the core stylesheet.
+preset from `@blueheartsworkshop/elastic-timetable-wc/themes/` to apply it in the same way as with the core stylesheet.
 Importing the package is safe in Node. Register the element in the browser with `defineElasticTimetableElement()`.

@@ -1,19 +1,19 @@
-# @blueheart0/elastic-timetable-react
+# @blueheartsworkshop/elastic-timetable-react
 
-[Website and live demo](https://blueheart0.github.io/elastic-timetable/) · [Docs](https://blueheart0.github.io/elastic-timetable/docs/api) · [Storybook](https://blueheart0.github.io/elastic-timetable/storybook/) · [한국어](https://github.com/blueheart0/elastic-timetable/blob/main/packages/react/README.ko.md)
+[Website and live demo](https://blueheartsworkshop.github.io/elastic-timetable/) · [Docs](https://blueheartsworkshop.github.io/elastic-timetable/docs/api) · [Storybook](https://blueheartsworkshop.github.io/elastic-timetable/storybook/) · [한국어](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/packages/react/README.ko.md)
 
 A React 19 timetable for booking screens where many short appointments land on the same rooms at the same time. Rows use a fixed time step; when several items fall into one row, that row expands across every column and cards stack in order instead of squeezing side by side or overlapping.
 
-![A timetable with three rooms: Studio A has three bookings at 09:00, so the 09:00 row is three lines tall in every room.](https://raw.githubusercontent.com/blueheart0/elastic-timetable/main/docs/images/timetable-light.png)
+![A timetable with three rooms: Studio A has three bookings at 09:00, so the 09:00 row is three lines tall in every room.](https://raw.githubusercontent.com/BlueHeartsWorkShop/elastic-timetable/main/docs/images/timetable-light.png)
 
-Built on [`@blueheart0/elastic-timetable`](https://www.npmjs.com/package/@blueheart0/elastic-timetable) (re-exported here). Placement uses CSS Grid. Official [Vue 3.5+](https://www.npmjs.com/package/@blueheart0/elastic-timetable-vue) and [Svelte 5](https://www.npmjs.com/package/@blueheart0/elastic-timetable-svelte) packages share the same feature set and stylesheets.
+Built on [`@blueheartsworkshop/elastic-timetable`](https://www.npmjs.com/package/@blueheartsworkshop/elastic-timetable) (re-exported here). Placement uses CSS Grid. Official [Vue 3.5+](https://www.npmjs.com/package/@blueheartsworkshop/elastic-timetable-vue) and [Svelte 5](https://www.npmjs.com/package/@blueheartsworkshop/elastic-timetable-svelte) packages share the same feature set and stylesheets.
 
 > **Status:** early development (v0.x). The API may change.
 
 ## Install
 
 ```bash
-npm install @blueheart0/elastic-timetable-react
+npm install @blueheartsworkshop/elastic-timetable-react
 ```
 
 Requires React 19 (`react` and `react-dom` peer dependencies). ESM only, with bundled TypeScript types.
@@ -21,8 +21,8 @@ Requires React 19 (`react` and `react-dom` peer dependencies). ESM only, with bu
 ## Usage
 
 ```tsx
-import { ElasticTimetable } from "@blueheart0/elastic-timetable-react";
-import "@blueheart0/elastic-timetable-react/styles.css";
+import { ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-react";
+import "@blueheartsworkshop/elastic-timetable-react/styles.css";
 
 const columns = [
   { id: "a", label: "Room A" },
@@ -98,7 +98,7 @@ const columns = [
 | `ref`               | `Ref<ElasticTimetableHandle>`           | —                         | `focusItem`, `scrollToTime`, `scrollToNow`, `scrollToColumn` |
 | `virtualize`        | `"auto" \| boolean`                     | `"auto"`                  | 2D virtualization & `Ctrl+F` from 1,500 cells                |
 
-Full props, keyboard shortcuts, accessibility, RTL, print, and core API: [React component API](https://blueheart0.github.io/elastic-timetable/docs/api).
+Full props, keyboard shortcuts, accessibility, RTL, print, and core API: [React component API](https://blueheartsworkshop.github.io/elastic-timetable/docs/api).
 
 ### Theming
 
@@ -113,15 +113,15 @@ Plain CSS customized with `--et-*` variables on `.et` or any ancestor. Follows t
 }
 ```
 
-All variables: [Theming and dark mode](https://blueheart0.github.io/elastic-timetable/docs/theming). Ships the [Astryx](https://github.com/facebook/astryx) bridge (`themes/astryx.css`, `.et-theme-astryx`) and standalone presets (`themes/astryx-neutral.css`, `themes/astryx-matcha.css`, `themes/astryx-y2k.css`).
+All variables: [Theming and dark mode](https://blueheartsworkshop.github.io/elastic-timetable/docs/theming). Ships the [Astryx](https://github.com/facebook/astryx) bridge (`themes/astryx.css`, `.et-theme-astryx`) and standalone presets (`themes/astryx-neutral.css`, `themes/astryx-matcha.css`, `themes/astryx-y2k.css`).
 
 ## Links
 
-- [Project README](https://github.com/blueheart0/elastic-timetable/blob/main/README.md) ([한국어](https://github.com/blueheart0/elastic-timetable/blob/main/README.ko.md))
-- [Website and docs](https://blueheart0.github.io/elastic-timetable/) · [Storybook](https://blueheart0.github.io/elastic-timetable/storybook/)
-- [Layout behavior specification](https://blueheart0.github.io/elastic-timetable/docs/behavior) · [Rendering performance](https://blueheart0.github.io/elastic-timetable/docs/performance)
-- [Changelog](https://github.com/blueheart0/elastic-timetable/blob/main/CHANGELOG.md)
-- [Repository and issues](https://github.com/blueheart0/elastic-timetable)
+- [Project README](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/README.md) ([한국어](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/README.ko.md))
+- [Website and docs](https://blueheartsworkshop.github.io/elastic-timetable/) · [Storybook](https://blueheartsworkshop.github.io/elastic-timetable/storybook/)
+- [Layout behavior specification](https://blueheartsworkshop.github.io/elastic-timetable/docs/behavior) · [Rendering performance](https://blueheartsworkshop.github.io/elastic-timetable/docs/performance)
+- [Changelog](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/CHANGELOG.md)
+- [Repository and issues](https://github.com/BlueHeartsWorkShop/elastic-timetable)
 
 ## License
 

@@ -1,7 +1,7 @@
 import { strings } from "./i18n";
 import { href, type Lang } from "./router";
 
-const REPO = "https://github.com/blueheart0/elastic-timetable";
+const REPO = "https://github.com/BlueHeartsWorkShop/elastic-timetable";
 
 // Every docs/*.md and docs/*.ko.md as text (docs/reviews/ is internal and not published).
 const files = import.meta.glob<string>("../../../docs/*.md", { query: "?raw", import: "default", eager: true });
@@ -150,4 +150,4 @@ function rewriteLink(target: string, lang: Lang): string {
 }
 
 export const REPO_URL = REPO;
-export const NPM_URL = "https://www.npmjs.com/package/@blueheart0/elastic-timetable-react";
+export const NPM_URL = "https://www.npmjs.com/package/@blueheartsworkshop/elastic-timetable-react";

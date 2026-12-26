@@ -12,19 +12,19 @@ Customization follows three levels, from safest to most specific. Start with the
 
 ## Loading the CSS
 
-The stylesheet is plain CSS with no runtime. Import it once, before your own CSS. Importing the same paths from `-vue`, `-svelte`, or the core package (`@blueheart0/elastic-timetable`) loads the exact same stylesheet.
+The stylesheet is plain CSS with no runtime. Import it once, before your own CSS. Importing the same paths from `-vue`, `-svelte`, or the core package (`@blueheartsworkshop/elastic-timetable`) loads the exact same stylesheet.
 
 ```ts
 // Bundlers (Vite, webpack, Next.js, etc.)
-import "@blueheart0/elastic-timetable-react/styles.css";
-import "@blueheart0/elastic-timetable-react/themes/astryx-neutral.css"; // optional preset
+import "@blueheartsworkshop/elastic-timetable-react/styles.css";
+import "@blueheartsworkshop/elastic-timetable-react/themes/astryx-neutral.css"; // optional preset
 import "./my-timetable.css"; // your variables and overrides
 ```
 
 ```css
 /* Or from CSS */
-@import "@blueheart0/elastic-timetable-react/styles.css";
-@import "@blueheart0/elastic-timetable-react/themes/astryx-neutral.css";
+@import "@blueheartsworkshop/elastic-timetable-react/styles.css";
+@import "@blueheartsworkshop/elastic-timetable-react/themes/astryx-neutral.css";
 ```
 
 Linking `dist/` files via `<link rel="stylesheet">` works identically. Because it is plain CSS, SSR HTML renders with the right styles and color scheme on first paint—no theme flash.
@@ -215,7 +215,7 @@ The stylesheet is unlayered, and unlayered CSS always beats layered rules regard
 
 ```css
 @layer elastic-timetable, base, components, utilities;
-@import "@blueheart0/elastic-timetable-react/styles.css" layer(elastic-timetable);
+@import "@blueheartsworkshop/elastic-timetable-react/styles.css" layer(elastic-timetable);
 ```
 
 Custom properties are unaffected by cascade layers, so Tailwind arbitrary properties work out of the box.

@@ -55,7 +55,7 @@ import {
   type TimetableLayout,
   type TimetableMessages,
   type VirtualizeOption,
-} from "@blueheart0/elastic-timetable";
+} from "@blueheartsworkshop/elastic-timetable";
 import {
   bodyRowTracks,
   buildFindRowEntries,
@@ -99,7 +99,7 @@ import {
   shouldVirtualize,
   targetCount,
   timeRange,
-} from "@blueheart0/elastic-timetable/dom";
+} from "@blueheartsworkshop/elastic-timetable/dom";
 import {
   type CSSProperties,
   type DragEvent,

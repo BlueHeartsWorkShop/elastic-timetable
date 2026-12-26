@@ -2,22 +2,22 @@
 
 > Dense, multi-resource timetable for React 19, Vue 3.5+, Svelte 5, and Web Components, with a zero-dependency layout engine whose time rows grow to stack concurrent bookings cleanly instead of squeezing them into narrow columns.
 
-- Package (React): `@blueheart0/elastic-timetable-react` (MIT, ESM only, React 19)
-- Package (Vue): `@blueheart0/elastic-timetable-vue` (MIT, ESM only, Vue 3.5+)
-- Package (Svelte): `@blueheart0/elastic-timetable-svelte` (MIT, ESM only, Svelte ^5.20.0)
-- Package (Web Component): `@blueheart0/elastic-timetable-wc` (MIT, ESM only, no third-party runtime dependencies, `<elastic-timetable>` custom element)
-- Package (Core): `@blueheart0/elastic-timetable` (MIT, ESM only, 0 dependencies, `./dom` controllers, shared CSS)
-- Current version: 0.9.0 (all five packages).
+- Package (React): `@blueheartsworkshop/elastic-timetable-react` (MIT, ESM only, React 19)
+- Package (Vue): `@blueheartsworkshop/elastic-timetable-vue` (MIT, ESM only, Vue 3.5+)
+- Package (Svelte): `@blueheartsworkshop/elastic-timetable-svelte` (MIT, ESM only, Svelte ^5.20.0)
+- Package (Web Component): `@blueheartsworkshop/elastic-timetable-wc` (MIT, ESM only, no third-party runtime dependencies, `<elastic-timetable>` custom element)
+- Package (Core): `@blueheartsworkshop/elastic-timetable` (MIT, ESM only, 0 dependencies, `./dom` controllers, shared CSS)
+- Current version: 0.9.1 (all five packages, published under `@blueheartsworkshop/*`).
 - v0.9.0 new core APIs (zero dependencies): `createIntervalIndex(items, { columns, start, end, nextDayColumn, includeBuffers, parseTime })` returning `query`, `hasOverlap`, `countMaxOverlap` (each with `excludeId`) and `size`; `createTemporalTimeAdapter(locale, options)` and `temporalToMinutes(value)` (native `Temporal.PlainTime` wall-clock formatting with an `Intl` fallback); `computeAgenda(items, columns, { start, end, nextDayColumn, collapsedGroupIds, timeAdapter, includeEmptyColumns })` returning column-grouped `groups` and `skipped`. Faster `findAvailableSlots` (sweep-line busy intervals), DOM item reorder, and `computeGuardedCanDrop`.
 - v0.8.1 APIs and security: `exportToCsv` `sanitizeFormulas` (default `true`, formula injection protection for strings); `axisStart` / `axisEnd` export options for overnight axes; ICS `getUid`, control-character stripping, and 75-octet UTF-8 line folding; `nextDayColumn` in `findAvailableSlots` / `findOverlappingItems`; Svelte peer `^5.20.0`; Web Component events `et-pinned-top-item-click`, `et-pinned-top-item-double-click`, `et-pinned-top-cell-click`; wrap a `responsive="snap"` table in a `.et-snap-scroller` element.
-- v0.8.0 new APIs: `bufferBefore`, `bufferAfter`, `groupId` for linked reservations, `collapsible` / `collapsedGroupIds` / `defaultCollapsedGroupIds` / `onCollapsedGroupIdsChange` for collapsible column groups, `responsive="snap"` / `"compact"` presets, `findAvailableSlots`, `@blueheart0/elastic-timetable/export` (ICS/CSV), SSR guide notes.
-- Live site & docs: https://blueheart0.github.io/elastic-timetable/
-- Korean docs: https://blueheart0.github.io/elastic-timetable/ko/
-- Interactive theme builder: https://blueheart0.github.io/elastic-timetable/theme-builder (Korean: https://blueheart0.github.io/elastic-timetable/ko/theme-builder)
-- Vue 3 live demo: https://blueheart0.github.io/elastic-timetable/demos/vue/
-- Svelte 5 live demo: https://blueheart0.github.io/elastic-timetable/demos/svelte/
-- Storybook: https://blueheart0.github.io/elastic-timetable/storybook/
-- Repository: https://github.com/blueheart0/elastic-timetable
+- v0.8.0 new APIs: `bufferBefore`, `bufferAfter`, `groupId` for linked reservations, `collapsible` / `collapsedGroupIds` / `defaultCollapsedGroupIds` / `onCollapsedGroupIdsChange` for collapsible column groups, `responsive="snap"` / `"compact"` presets, `findAvailableSlots`, `@blueheartsworkshop/elastic-timetable/export` (ICS/CSV), SSR guide notes.
+- Live site & docs: https://blueheartsworkshop.github.io/elastic-timetable/
+- Korean docs: https://blueheartsworkshop.github.io/elastic-timetable/ko/
+- Interactive theme builder: https://blueheartsworkshop.github.io/elastic-timetable/theme-builder (Korean: https://blueheartsworkshop.github.io/elastic-timetable/ko/theme-builder)
+- Vue 3 live demo: https://blueheartsworkshop.github.io/elastic-timetable/demos/vue/
+- Svelte 5 live demo: https://blueheartsworkshop.github.io/elastic-timetable/demos/svelte/
+- Storybook: https://blueheartsworkshop.github.io/elastic-timetable/storybook/
+- Repository: https://github.com/BlueHeartsWorkShop/elastic-timetable
 
 ## Key Concepts
 
@@ -43,21 +43,21 @@
 
 ## Documentation (Raw Markdown)
 
-- [React Component API (EN)](https://github.com/blueheart0/elastic-timetable/blob/main/docs/api.md)
-- [React Component API (KO)](https://github.com/blueheart0/elastic-timetable/blob/main/docs/api.ko.md)
-- [Framework Guide — React 19 / Vue 3.5+ / Svelte 5 / Web Component (EN)](https://github.com/blueheart0/elastic-timetable/blob/main/docs/frameworks.md)
-- [Framework Guide — React 19 / Vue 3.5+ / Svelte 5 / Web Component (KO)](https://github.com/blueheart0/elastic-timetable/blob/main/docs/frameworks.ko.md)
-- [Layout Behavior Specification R1–V18 (EN)](https://github.com/blueheart0/elastic-timetable/blob/main/docs/behavior.md)
-- [Layout Behavior Specification R1–V18 (KO)](https://github.com/blueheart0/elastic-timetable/blob/main/docs/behavior.ko.md)
-- [Theming & Dark Mode (EN)](https://github.com/blueheart0/elastic-timetable/blob/main/docs/theming.md)
-- [Theming & Dark Mode (KO)](https://github.com/blueheart0/elastic-timetable/blob/main/docs/theming.ko.md)
-- [Customizing Styles (EN)](https://github.com/blueheart0/elastic-timetable/blob/main/docs/customizing.md)
-- [Customizing Styles (KO)](https://github.com/blueheart0/elastic-timetable/blob/main/docs/customizing.ko.md)
-- [Rendering Performance & Virtualization (EN)](https://github.com/blueheart0/elastic-timetable/blob/main/docs/performance.md)
-- [Rendering Performance & Virtualization (KO)](https://github.com/blueheart0/elastic-timetable/blob/main/docs/performance.ko.md)
-- [Comparing Calendar Libraries (EN)](https://github.com/blueheart0/elastic-timetable/blob/main/docs/comparison.md)
-- [Comparing Calendar Libraries (KO)](https://github.com/blueheart0/elastic-timetable/blob/main/docs/comparison.ko.md)
-- [Storybook Guide (EN)](https://github.com/blueheart0/elastic-timetable/blob/main/docs/storybook.md)
-- [Storybook Guide (KO)](https://github.com/blueheart0/elastic-timetable/blob/main/docs/storybook.ko.md)
-- [Releasing (EN)](https://github.com/blueheart0/elastic-timetable/blob/main/docs/releasing.md)
-- [Releasing (KO)](https://github.com/blueheart0/elastic-timetable/blob/main/docs/releasing.ko.md)
+- [React Component API (EN)](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/api.md)
+- [React Component API (KO)](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/api.ko.md)
+- [Framework Guide — React 19 / Vue 3.5+ / Svelte 5 / Web Component (EN)](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/frameworks.md)
+- [Framework Guide — React 19 / Vue 3.5+ / Svelte 5 / Web Component (KO)](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/frameworks.ko.md)
+- [Layout Behavior Specification R1–V18 (EN)](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/behavior.md)
+- [Layout Behavior Specification R1–V18 (KO)](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/behavior.ko.md)
+- [Theming & Dark Mode (EN)](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/theming.md)
+- [Theming & Dark Mode (KO)](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/theming.ko.md)
+- [Customizing Styles (EN)](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/customizing.md)
+- [Customizing Styles (KO)](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/customizing.ko.md)
+- [Rendering Performance & Virtualization (EN)](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/performance.md)
+- [Rendering Performance & Virtualization (KO)](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/performance.ko.md)
+- [Comparing Calendar Libraries (EN)](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/comparison.md)
+- [Comparing Calendar Libraries (KO)](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/comparison.ko.md)
+- [Storybook Guide (EN)](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/storybook.md)
+- [Storybook Guide (KO)](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/storybook.ko.md)
+- [Releasing (EN)](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/releasing.md)
+- [Releasing (KO)](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/releasing.ko.md)

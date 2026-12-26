@@ -36,7 +36,7 @@ import type {
   TimetableItem,
   TimetableMessages,
   VirtualizeOption,
-} from "@blueheart0/elastic-timetable";
+} from "@blueheartsworkshop/elastic-timetable";
 import type { Component, Snippet } from "svelte";
 
 export interface ElasticTimetableProps<T extends TimetableItem = TimetableItem, P extends PinnedTopItem = PinnedTopItem>

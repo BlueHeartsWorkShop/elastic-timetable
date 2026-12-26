@@ -9,7 +9,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@blueheart0/elastic-timetable-vue": "workspace:*",
+    "@blueheartsworkshop/elastic-timetable-vue": "workspace:*",
     "vue": "^3.5.0"
   },
   "devDependencies": {

@@ -1,4 +1,4 @@
-import type { ColumnDef, PinnedTopItem, TimetableItem } from "@blueheart0/elastic-timetable-vue";
+import type { ColumnDef, PinnedTopItem, TimetableItem } from "@blueheartsworkshop/elastic-timetable-vue";
 
 import { inBothLanguages, type Lang, type LocalizedText } from "./i18n";
 

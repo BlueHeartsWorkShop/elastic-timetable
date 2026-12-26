@@ -1,6 +1,6 @@
 // Pinned start/end columns, sticky footer summary, header stats, RTL, and accessibility in real Chromium.
 
-import type { ColumnDef, ElasticTimetableHandle, TimetableItem } from "@blueheart0/elastic-timetable";
+import type { ColumnDef, ElasticTimetableHandle, TimetableItem } from "@blueheartsworkshop/elastic-timetable";
 import axe from "axe-core";
 import { createRef } from "react";
 import { afterEach, describe, expect, it } from "vitest";

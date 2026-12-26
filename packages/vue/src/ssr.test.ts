@@ -1,4 +1,4 @@
-import type { ColumnDef, TimetableItem } from "@blueheart0/elastic-timetable";
+import type { ColumnDef, TimetableItem } from "@blueheartsworkshop/elastic-timetable";
 import { describe, expect, it } from "vitest";
 import { createSSRApp, h } from "vue";
 import { renderToString } from "vue/server-renderer";

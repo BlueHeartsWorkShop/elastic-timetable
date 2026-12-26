@@ -1,4 +1,4 @@
-import type { ColumnDef, PinnedTopItem, TimetableItem } from "@blueheart0/elastic-timetable-svelte";
+import type { ColumnDef, PinnedTopItem, TimetableItem } from "@blueheartsworkshop/elastic-timetable-svelte";
 
 import { inBothLanguages, type Lang, type LocalizedText } from "./i18n";
 

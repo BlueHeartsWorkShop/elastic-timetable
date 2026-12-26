@@ -2,7 +2,7 @@
 
 [English](./releasing.md)
 
-`@blueheart0/elastic-timetable`, `@blueheart0/elastic-timetable-react`, `@blueheart0/elastic-timetable-vue`, `@blueheart0/elastic-timetable-svelte`, `@blueheart0/elastic-timetable-wc`는 항상 동일한 버전으로 함께 배포합니다. npm 배포는 수동 실행 전용 **Release** 워크플로([`.github/workflows/release.yml`](../.github/workflows/release.yml))로만 진행되며, push·병합·태그 생성만으로는 npm에 배포되지 않습니다. 반면 문서 사이트, Storybook, Vue/Svelte 데모는 `main` 병합 시 **Pages** 워크플로로 자동 배포됩니다.
+`@blueheartsworkshop/elastic-timetable`, `@blueheartsworkshop/elastic-timetable-react`, `@blueheartsworkshop/elastic-timetable-vue`, `@blueheartsworkshop/elastic-timetable-svelte`, `@blueheartsworkshop/elastic-timetable-wc`는 항상 동일한 버전으로 함께 배포합니다. npm 배포는 수동 실행 전용 **Release** 워크플로([`.github/workflows/release.yml`](../.github/workflows/release.yml))로만 진행되며, push·병합·태그 생성만으로는 npm에 배포되지 않습니다. 반면 문서 사이트, Storybook, Vue/Svelte 데모는 `main` 병합 시 **Pages** 워크플로로 자동 배포됩니다.
 
 ![CI 검증부터 npm 동시 배포 및 GitHub Pages 자동 배포까지의 흐름](./images/releasing-pipeline-ko.svg)
 
@@ -27,13 +27,13 @@
 
 ## npm 인증 및 환경 설정
 
-1. **npm 계정 및 공개 설정:** 개인 scope `@blueheart0` 아래에 배포하며 2FA를 활성화합니다. 다섯 패키지의 `publishConfig.access`가 `"public"`이고 워크플로가 `--access public`을 전달하므로 공개 패키지로 발행됩니다.
+1. **npm 계정 및 공개 설정:** organization scope `@blueheartsworkshop` 아래에 배포하며 2FA를 활성화합니다. 다섯 패키지의 `publishConfig.access`가 `"public"`이고 워크플로가 `--access public`을 전달하므로 공개 패키지로 발행됩니다.
 2. **GitHub environment (`npm`):** 저장소 **Settings → Environments →** `npm`에 `NPM_TOKEN`(granular access token, _Read and write_ 권한, CI용 2FA bypass 활성)을 등록합니다. 필요하면 required reviewer를 지정해 수동 승인 단계를 추가할 수 있습니다.
 3. **OIDC Trusted Publishing 전환 (권장):** 패키지 생성 후에는 각 패키지에 이 저장소와 `release.yml`을 [trusted publisher](https://docs.npmjs.com/trusted-publishers)로 등록하고 장기 토큰(`NPM_TOKEN`)을 제거할 수 있습니다.
 
 ## 웹사이트·Storybook·프레임워크 데모 배포 (GitHub Pages)
 
-- [blueheart0.github.io/elastic-timetable](https://blueheart0.github.io/elastic-timetable/) 웹사이트(`apps/site`, Astryx 기반)는 랜딩 페이지와 `docs/*.md`를 한·영으로 제공하며, `/storybook/`에 정적 Storybook, `/demos/vue/`와 `/demos/svelte/`에 각 프레임워크 데모 앱을 함께 포함합니다.
+- [blueheartsworkshop.github.io/elastic-timetable](https://blueheartsworkshop.github.io/elastic-timetable/) 웹사이트(`apps/site`, Astryx 기반)는 랜딩 페이지와 `docs/*.md`를 한·영으로 제공하며, `/storybook/`에 정적 Storybook, `/demos/vue/`와 `/demos/svelte/`에 각 프레임워크 데모 앱을 함께 포함합니다.
 - **Pages** 워크플로([`.github/workflows/pages.yml`](../.github/workflows/pages.yml))는 `apps/site/**`, `apps/storybook/**`, `apps/demo-vue/**`, `apps/demo-svelte/**`, `docs/**`, `packages/**`, `pnpm-lock.yaml`을 수정하는 `main` push 또는 수동 실행 시 자동으로 빌드·배포합니다.
 - 최초 1회 **Settings → Pages → Build and deployment → Source: GitHub Actions** 설정이 필요하며, 무료 플랜에서는 공개 저장소여야 합니다.
 - 패키지 README(`packages/{react,vue,svelte,wc}/README*.md`)의 이미지는 npm 페이지에서도 표시되도록 `raw.githubusercontent.com` 절대 URL을 사용합니다.

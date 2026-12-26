@@ -2,7 +2,7 @@
 
 [English](./behavior.md)
 
-`@blueheart0/elastic-timetable`의 배치 규칙입니다. 각 규칙에는 테스트와 Storybook이 함께 참조하는 ID(`R1`–`V18`)가 붙으며, 이를 어기는 변경은 호환성을 깨는 변경으로 취급합니다.
+`@blueheartsworkshop/elastic-timetable`의 배치 규칙입니다. 각 규칙에는 테스트와 Storybook이 함께 참조하는 ID(`R1`–`V18`)가 붙으며, 이를 어기는 변경은 호환성을 깨는 변경으로 취급합니다.
 
 > **핵심 원리 세 가지**
 > - **탄력적 행 높이:** 한 행의 높이는 가장 바쁜 셀의 카드 수에 맞춰 모든 열이 함께 늘어나므로 시각선이 유지됩니다.

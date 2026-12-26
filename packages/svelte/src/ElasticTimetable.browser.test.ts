@@ -5,7 +5,7 @@ import {
   type TimeInput,
   type TimetableItem,
   toMinutes,
-} from "@blueheart0/elastic-timetable";
+} from "@blueheartsworkshop/elastic-timetable";
 import axe from "axe-core";
 import { tick } from "svelte";
 import { afterEach, describe, expect, it, vi } from "vitest";

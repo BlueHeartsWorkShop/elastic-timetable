@@ -9,7 +9,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@blueheart0/elastic-timetable-svelte": "workspace:*",
+    "@blueheartsworkshop/elastic-timetable-svelte": "workspace:*",
     "svelte": "^5.61.0"
   },
   "devDependencies": {

@@ -1,4 +1,8 @@
-import { type ElasticTimetableHandle, formatMinutes, type ItemChangeEvent } from "@blueheart0/elastic-timetable-react";
+import {
+  type ElasticTimetableHandle,
+  formatMinutes,
+  type ItemChangeEvent,
+} from "@blueheartsworkshop/elastic-timetable-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useRef, useState } from "react";
 import { fn } from "storybook/test";

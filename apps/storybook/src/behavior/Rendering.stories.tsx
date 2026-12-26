@@ -11,7 +11,7 @@ import {
   splitMinutes,
   type TimeAdapter,
   type TimetableMessages,
-} from "@blueheart0/elastic-timetable-react";
+} from "@blueheartsworkshop/elastic-timetable-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { Example, item, plainColumns, type TitledItem } from "../helpers";
@@ -25,8 +25,8 @@ const meta: Meta = {
     docs: {
       description: {
         component: bi(
-          "Every column in a row gets the row's line count, so times stay aligned. Table roles are always used; buttons only appear with click handlers, and then the arrow keys move between them. Rules V1–V10 in [docs/behavior.md](https://blueheart0.github.io/elastic-timetable/docs/behavior#rendering-contract-v1-v10).",
-          "한 행의 모든 열이 같은 줄 수를 공유해 시각선이 맞습니다. 표 역할(role)은 항상 유지하고, 버튼은 클릭 핸들러가 있을 때만 생성되며 방향키로 이동합니다. 규칙 V1–V10은 [docs/behavior.ko.md](https://blueheart0.github.io/elastic-timetable/ko/docs/behavior#렌더링-계약-v1-v10)에 있습니다.",
+          "Every column in a row gets the row's line count, so times stay aligned. Table roles are always used; buttons only appear with click handlers, and then the arrow keys move between them. Rules V1–V10 in [docs/behavior.md](https://blueheartsworkshop.github.io/elastic-timetable/docs/behavior#rendering-contract-v1-v10).",
+          "한 행의 모든 열이 같은 줄 수를 공유해 시각선이 맞습니다. 표 역할(role)은 항상 유지하고, 버튼은 클릭 핸들러가 있을 때만 생성되며 방향키로 이동합니다. 규칙 V1–V10은 [docs/behavior.ko.md](https://blueheartsworkshop.github.io/elastic-timetable/ko/docs/behavior#렌더링-계약-v1-v10)에 있습니다.",
         ),
       },
     },

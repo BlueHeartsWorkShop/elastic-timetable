@@ -1,15 +1,15 @@
-# @blueheart0/elastic-timetable-vue
+# @blueheartsworkshop/elastic-timetable-vue
 
 [English](./README.md)
 
 **탄력적 시간표**용 Vue 3.5+ 컴포넌트입니다. 같은 시간대에 예약이 몰리면 해당 행이 모든 열에서 함께 늘어나며 카드가 순서대로 쌓입니다.
 
-전체 문서: [프레임워크 가이드](https://blueheart0.github.io/elastic-timetable/ko/docs/frameworks) · [Vue 3 라이브 데모](https://blueheart0.github.io/elastic-timetable/demos/vue/)
+전체 문서: [프레임워크 가이드](https://blueheartsworkshop.github.io/elastic-timetable/ko/docs/frameworks) · [Vue 3 라이브 데모](https://blueheartsworkshop.github.io/elastic-timetable/demos/vue/)
 
 ## 설치
 
 ```bash
-npm install @blueheart0/elastic-timetable-vue
+npm install @blueheartsworkshop/elastic-timetable-vue
 ```
 
 Vue `^3.5.0`, ESM 전용이며 TypeScript 타입 선언을 포함합니다.
@@ -18,13 +18,13 @@ Vue `^3.5.0`, ESM 전용이며 TypeScript 타입 선언을 포함합니다.
 
 ```vue
 <script setup lang="ts">
-import "@blueheart0/elastic-timetable-vue/styles.css";
+import "@blueheartsworkshop/elastic-timetable-vue/styles.css";
 import {
   ElasticTimetable,
   type ElasticTimetableHandle,
   type ItemChangeEvent,
   type TimetableItem,
-} from "@blueheart0/elastic-timetable-vue";
+} from "@blueheartsworkshop/elastic-timetable-vue";
 import { ref, useTemplateRef } from "vue";
 
 interface Booking extends TimetableItem {
@@ -68,7 +68,7 @@ function onMove(event: ItemChangeEvent<TimetableItem>) {
 
 ## 지원 기능
 
-`@blueheart0/elastic-timetable-react`와 동일한 풀 스펙을 지원합니다.
+`@blueheartsworkshop/elastic-timetable-react`와 동일한 풀 스펙을 지원합니다.
 
 - `start`(카드 + `maxBarLanes` 제한 기간 막대) / `repeat` 모드
 - 다단 중첩 열 sticky 헤더 및 열별 `width` / `minWidth`

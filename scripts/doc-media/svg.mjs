@@ -342,7 +342,7 @@ function apiCoreFlow(lang) {
 
   <!-- Core -->
   <rect x="212" y="56" width="204" height="164" rx="8" fill="#ddf4ff" stroke="#54aeff" stroke-width="1.4"/>
-  <text x="314" y="80" text-anchor="middle" class="mono">@blueheart0/elastic-timetable</text>
+  <text x="314" y="80" text-anchor="middle" class="mono">@blueheartsworkshop/elastic-timetable</text>
   <rect x="228" y="92" width="172" height="34" rx="5" fill="#ffffff" stroke="#80ccff"/>
   <text x="314" y="113" text-anchor="middle" class="bt" style="fill:#0550ae;">computeLayout()</text>
   <rect x="228" y="134" width="172" height="34" rx="5" fill="#f6fbff" stroke="#80ccff"/>

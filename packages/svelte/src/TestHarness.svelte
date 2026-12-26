@@ -31,7 +31,7 @@
     type ScheduleFromPinnedTopEvent,
     type SelectionChangeEvent,
     type TimetableItem,
-  } from "@blueheart0/elastic-timetable";
+  } from "@blueheartsworkshop/elastic-timetable";
   import ElasticTimetable from "./ElasticTimetable.svelte";
   import type { ElasticTimetableProps } from "./types.js";
 

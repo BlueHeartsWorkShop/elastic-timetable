@@ -1,4 +1,4 @@
-import { ElasticTimetable } from "@blueheart0/elastic-timetable-react";
+import { ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import "./recipes.css";
 import { bi } from "./i18n";

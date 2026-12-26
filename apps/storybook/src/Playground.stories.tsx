@@ -7,7 +7,7 @@ import {
   type PinnedTopItem,
   type PinnedTopMoveEvent,
   type ScheduleFromPinnedTopEvent,
-} from "@blueheart0/elastic-timetable-react";
+} from "@blueheartsworkshop/elastic-timetable-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useMemo, useState } from "react";
 import { dayRoomColumns, leafIds, makeBookings, roomColumns } from "./data";

@@ -1,15 +1,15 @@
-# @blueheart0/elastic-timetable-svelte
+# @blueheartsworkshop/elastic-timetable-svelte
 
 [English](./README.md)
 
 **탄력적 시간표**용 Svelte 5(Runes & Snippets) 컴포넌트입니다. 같은 시간대에 예약이 몰리면 해당 행이 모든 열에서 함께 늘어나며 카드가 순서대로 쌓입니다.
 
-전체 문서: [프레임워크 가이드](https://blueheart0.github.io/elastic-timetable/ko/docs/frameworks) · [Svelte 5 라이브 데모](https://blueheart0.github.io/elastic-timetable/demos/svelte/)
+전체 문서: [프레임워크 가이드](https://blueheartsworkshop.github.io/elastic-timetable/ko/docs/frameworks) · [Svelte 5 라이브 데모](https://blueheartsworkshop.github.io/elastic-timetable/demos/svelte/)
 
 ## 설치
 
 ```bash
-npm install @blueheart0/elastic-timetable-svelte
+npm install @blueheartsworkshop/elastic-timetable-svelte
 ```
 
 Svelte `^5.20.0`, ESM 전용이며 TypeScript 타입 선언을 포함합니다. 배포되는 `.svelte` 파일은 순수 JS `<script>`로 변환되어 TS 전처리기가 없는 앱에서도 그대로 동작합니다.
@@ -18,13 +18,13 @@ Svelte `^5.20.0`, ESM 전용이며 TypeScript 타입 선언을 포함합니다. 
 
 ```svelte
 <script lang="ts">
-  import "@blueheart0/elastic-timetable-svelte/styles.css";
+  import "@blueheartsworkshop/elastic-timetable-svelte/styles.css";
   import {
     ElasticTimetable,
     type ElasticTimetableHandle,
     type ItemChangeEvent,
     type TimetableItem,
-  } from "@blueheart0/elastic-timetable-svelte";
+  } from "@blueheartsworkshop/elastic-timetable-svelte";
 
   interface Booking extends TimetableItem {
     readonly title: string;
@@ -65,7 +65,7 @@ Svelte `^5.20.0`, ESM 전용이며 TypeScript 타입 선언을 포함합니다. 
 
 ## 지원 기능
 
-`@blueheart0/elastic-timetable-react`와 동일한 풀 스펙을 지원합니다.
+`@blueheartsworkshop/elastic-timetable-react`와 동일한 풀 스펙을 지원합니다.
 
 - `start`(카드 + `maxBarLanes` 제한 기간 막대) / `repeat` 모드
 - 다단 중첩 열 sticky 헤더 및 열별 `width` / `minWidth`

@@ -66,4 +66,4 @@ fs.writeFileSync(
 fs.copyFileSync(path.join(pkgDir, "../core/src/styles.css"), path.join(distDir, "styles.css"));
 fs.cpSync(path.join(pkgDir, "../core/src/themes"), path.join(distDir, "themes"), { recursive: true });
 
-console.log("Built @blueheart0/elastic-timetable-svelte");
+console.log("Built @blueheartsworkshop/elastic-timetable-svelte");

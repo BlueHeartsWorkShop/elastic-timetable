@@ -12,19 +12,19 @@
 
 ## CSS 불러오기
 
-스타일시트는 런타임이 없는 일반 CSS입니다. 직접 작성한 CSS보다 먼저 한 번만 불러오세요. `-react` 대신 `-vue`, `-svelte`, 또는 코어 패키지(`@blueheart0/elastic-timetable`) 경로를 써도 동일한 CSS가 로드됩니다.
+스타일시트는 런타임이 없는 일반 CSS입니다. 직접 작성한 CSS보다 먼저 한 번만 불러오세요. `-react` 대신 `-vue`, `-svelte`, 또는 코어 패키지(`@blueheartsworkshop/elastic-timetable`) 경로를 써도 동일한 CSS가 로드됩니다.
 
 ```ts
 // 번들러 (Vite, webpack, Next.js 등)
-import "@blueheart0/elastic-timetable-react/styles.css";
-import "@blueheart0/elastic-timetable-react/themes/astryx-neutral.css"; // 선택: 독립 프리셋
+import "@blueheartsworkshop/elastic-timetable-react/styles.css";
+import "@blueheartsworkshop/elastic-timetable-react/themes/astryx-neutral.css"; // 선택: 독립 프리셋
 import "./my-timetable.css"; // 사용자 변수 및 덮어쓰기
 ```
 
 ```css
 /* 또는 CSS에서 불러오기 */
-@import "@blueheart0/elastic-timetable-react/styles.css";
-@import "@blueheart0/elastic-timetable-react/themes/astryx-neutral.css";
+@import "@blueheartsworkshop/elastic-timetable-react/styles.css";
+@import "@blueheartsworkshop/elastic-timetable-react/themes/astryx-neutral.css";
 ```
 
 `dist/` 파일을 `<link rel="stylesheet">`로 연결해도 동일합니다. 일반 CSS이므로 SSR 환경에서도 첫 페인트부터 스타일과 색상 모드가 적용되어 테마 깜빡임이 없습니다.
@@ -215,7 +215,7 @@ const kindClass = (item) => `kind-${item.kind}`; // 리렌더마다 새로 만�
 
 ```css
 @layer elastic-timetable, base, components, utilities;
-@import "@blueheart0/elastic-timetable-react/styles.css" layer(elastic-timetable);
+@import "@blueheartsworkshop/elastic-timetable-react/styles.css" layer(elastic-timetable);
 ```
 
 커스텀 속성(`--et-*`)은 레이어 영향을 받지 않으므로 Tailwind의 임의 속성(arbitrary property) 문법으로 바로 지정할 수 있습니다.

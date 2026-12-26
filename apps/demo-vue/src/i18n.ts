@@ -4,7 +4,7 @@ import {
   enMessages,
   koMessages,
   resolveTimeAdapter,
-} from "@blueheart0/elastic-timetable-vue";
+} from "@blueheartsworkshop/elastic-timetable-vue";
 
 export type Lang = "ko" | "en";
 export type LocalizedText = Readonly<Record<Lang, string>>;

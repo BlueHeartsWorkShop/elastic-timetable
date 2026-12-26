@@ -1,4 +1,4 @@
-import type { ColumnDef, TimetableItem } from "@blueheart0/elastic-timetable";
+import type { ColumnDef, TimetableItem } from "@blueheartsworkshop/elastic-timetable";
 import { render } from "svelte/server";
 import { describe, expect, it } from "vitest";
 import { ElasticTimetable } from "./index.js";

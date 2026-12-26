@@ -11,7 +11,7 @@ import {
   type ItemReorderEvent,
   type ScheduleHistory,
   type TimetableItem,
-} from "@blueheart0/elastic-timetable";
+} from "@blueheartsworkshop/elastic-timetable";
 import axe from "axe-core";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";

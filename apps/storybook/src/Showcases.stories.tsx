@@ -5,8 +5,8 @@ import type {
   ItemChangeEvent,
   LeafColumn,
   TimetableItem,
-} from "@blueheart0/elastic-timetable-react";
-import { ElasticTimetable, formatMinutes, toMinutes } from "@blueheart0/elastic-timetable-react";
+} from "@blueheartsworkshop/elastic-timetable-react";
+import { ElasticTimetable, formatMinutes, toMinutes } from "@blueheartsworkshop/elastic-timetable-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useEffect, useRef, useState } from "react";
 import { Bi, bi } from "./i18n";

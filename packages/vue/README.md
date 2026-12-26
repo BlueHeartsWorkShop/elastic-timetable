@@ -1,15 +1,15 @@
-# @blueheart0/elastic-timetable-vue
+# @blueheartsworkshop/elastic-timetable-vue
 
 [한국어](./README.ko.md)
 
 Vue 3.5+ component for **elastic timetables** — booking grids where concurrent items stack inside a shared row that grows across every column in sync.
 
-Full documentation: [Elastic Timetable Docs](https://blueheart0.github.io/elastic-timetable/docs/frameworks) · [Live Vue 3 Demo](https://blueheart0.github.io/elastic-timetable/demos/vue/)
+Full documentation: [Elastic Timetable Docs](https://blueheartsworkshop.github.io/elastic-timetable/docs/frameworks) · [Live Vue 3 Demo](https://blueheartsworkshop.github.io/elastic-timetable/demos/vue/)
 
 ## Install
 
 ```bash
-npm install @blueheart0/elastic-timetable-vue
+npm install @blueheartsworkshop/elastic-timetable-vue
 ```
 
 Requires Vue `^3.5.0`, ESM only, with TypeScript definitions included.
@@ -18,13 +18,13 @@ Requires Vue `^3.5.0`, ESM only, with TypeScript definitions included.
 
 ```vue
 <script setup lang="ts">
-import "@blueheart0/elastic-timetable-vue/styles.css";
+import "@blueheartsworkshop/elastic-timetable-vue/styles.css";
 import {
   ElasticTimetable,
   type ElasticTimetableHandle,
   type ItemChangeEvent,
   type TimetableItem,
-} from "@blueheart0/elastic-timetable-vue";
+} from "@blueheartsworkshop/elastic-timetable-vue";
 import { ref, useTemplateRef } from "vue";
 
 interface Booking extends TimetableItem {
@@ -68,7 +68,7 @@ function onMove(event: ItemChangeEvent<TimetableItem>) {
 
 ## Features
 
-Full parity with `@blueheart0/elastic-timetable-react`:
+Full parity with `@blueheartsworkshop/elastic-timetable-react`:
 
 - `start` (card + duration bar with `maxBarLanes`) and `repeat` modes
 - Nested multi-level column headers with sticky offsets and per-column `width` / `minWidth`
@@ -77,7 +77,7 @@ Full parity with `@blueheart0/elastic-timetable-react`:
 - 2D CSS Grid virtualization with scroll anchoring and `hidden="until-found"` Ctrl+F support
 - Scoped slots (`#item`, `#time`, `#column-header`) plus render function prop fallbacks
 - Imperative handle (`useTemplateRef`): `focusItem`, `scrollToTime`, `scrollToNow`, `scrollToColumn`
-- Light/dark mode, RTL layout, print styles, and opt-in Astryx themes (`@blueheart0/elastic-timetable-vue/themes/astryx-neutral.css`, `-matcha.css`, `-y2k.css`)
+- Light/dark mode, RTL layout, print styles, and opt-in Astryx themes (`@blueheartsworkshop/elastic-timetable-vue/themes/astryx-neutral.css`, `-matcha.css`, `-y2k.css`)
 
 ## License
 

@@ -4,12 +4,12 @@ import type {
   LeafColumn,
   RangeSelectEvent,
   TimetableLayout,
-} from "@blueheart0/elastic-timetable";
+} from "@blueheartsworkshop/elastic-timetable";
 import {
   createRangeSelectController,
   type RangeSelectOptions as DomRangeSelectOptions,
   type RangeSelectSession,
-} from "@blueheart0/elastic-timetable/dom";
+} from "@blueheartsworkshop/elastic-timetable/dom";
 import { type KeyboardEvent, type PointerEvent, useCallback, useEffect, useRef, useState } from "react";
 
 export type { RangeSelectEvent, RangeSelectSession };

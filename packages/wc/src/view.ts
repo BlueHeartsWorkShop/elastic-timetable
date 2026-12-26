@@ -20,7 +20,7 @@ import {
   resolveMessages,
   resolveTimeAdapter,
   type TimetableItem,
-} from "@blueheart0/elastic-timetable";
+} from "@blueheartsworkshop/elastic-timetable";
 import {
   bodyRowTracks,
   buildFindRowEntries,
@@ -49,7 +49,7 @@ import {
   targetCount,
   timeRange,
   type VirtualWindowSnapshot,
-} from "@blueheart0/elastic-timetable/dom";
+} from "@blueheartsworkshop/elastic-timetable/dom";
 import type { Options } from "./options.js";
 
 export function createModel(props: Options, expandedKeys: ReadonlySet<string>) {

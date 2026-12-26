@@ -29,7 +29,7 @@
     type SpanMode,
     type TimetableItem,
     toMinutes,
-  } from "@blueheart0/elastic-timetable-svelte";
+  } from "@blueheartsworkshop/elastic-timetable-svelte";
   import { untrack } from "svelte";
   import {
     type Booking,
