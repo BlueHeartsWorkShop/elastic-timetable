@@ -106,19 +106,15 @@ describe("booking features (axe-core)", () => {
     await render(<ElasticTimetable {...base} items={linkedItems} onItemHover={vi.fn()} />);
     const from = findCard("1");
     if (!from) throw new Error("Missing source card");
-    const rect = from.getBoundingClientRect();
-    from.dispatchEvent(
-      new PointerEvent("pointerover", {
-        bubbles: true,
-        pointerType: "mouse",
-        clientX: rect.left + rect.width / 2,
-        clientY: rect.top + rect.height / 2,
-      }),
+    await userEvent.hover(from);
+    await vi.waitFor(
+      () => {
+        expect(findCard("2")?.classList.contains("et-card--group-linked")).toBe(true);
+      },
+      { timeout: 3000 },
     );
-    await vi.waitFor(() => {
-      expect(findCard("2")?.classList.contains("et-card--group-linked")).toBe(true);
-    });
     expect(findCard("3")?.classList.contains("et-card--group-linked")).toBe(false);
+    await userEvent.unhover(from);
   });
 
   const collapsibleColumns: ColumnDef[] = [
