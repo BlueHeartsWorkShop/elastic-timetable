@@ -6,8 +6,10 @@
     type ColumnHeaderMeta,
     collapsedRangeKey,
     composeCellDisabled,
+    computeAgenda,
     computeCollapsedRanges,
     computeLayout,
+    computeMonthGrid,
     computeNowIndicator,
     DEFAULT_COLUMN_RESIZE_MIN,
     DEFAULT_VIRTUALIZE_THRESHOLD,
@@ -16,7 +18,9 @@
     getGroupId,
     groupPinnedTopItems,
     type HeaderCell,
+    type ItemActionInfo,
     type ItemChangeEvent,
+    type MonthGridDay,
     type PinnedTopItem,
     type RangeSelectEvent,
     resolveBackgroundRanges,
@@ -93,6 +97,10 @@
   let {
     items,
     columns,
+    view,
+    includeEmptyColumns,
+    monthOptions,
+    onMonthDayClick,
     selectedIds,
     onSelectionChange,
     onItemsMove,
@@ -1287,8 +1295,323 @@
       el.focus();
     }
   });
+
+  let mvHoveredGroupId = $state<string | undefined>(undefined);
+  let mvExpandedDates = $state<ReadonlySet<string>>(new Set());
+  const mvInteractive = $derived(onItemClick !== undefined || onItemDoubleClick !== undefined);
+  const mvLabel = $derived(ariaLabelProp ?? ariaLabel ?? resolvedMessages.tableLabel);
+  const mvStyle = $derived(
+    typeof styleProp === "string" ? styleProp : styleProp ? serializeStyleObject(styleProp) : undefined,
+  );
+
+  const mvAgenda = $derived.by(() => {
+    if (view !== "agenda" && view !== "board") return null;
+    return computeAgenda(items, columns, {
+      start,
+      end,
+      ...(nextDayColumn === undefined ? {} : { nextDayColumn }),
+      ...(effectiveCollapsedGroupIds === undefined ? {} : { collapsedGroupIds: effectiveCollapsedGroupIds }),
+      ...(timeAdapter === undefined ? {} : { timeAdapter }),
+      includeEmptyColumns: includeEmptyColumns ?? view === "board",
+    });
+  });
+
+  const mvMonth = $derived.by(() => {
+    if (view !== "month") return null;
+    const opts = monthOptions ?? {};
+    return computeMonthGrid(items, columns, {
+      ...(opts.year === undefined ? {} : { year: opts.year }),
+      ...(opts.month === undefined ? {} : { month: opts.month }),
+      ...(opts.weekStartsOn === undefined ? {} : { weekStartsOn: opts.weekStartsOn }),
+      ...(opts.today === undefined ? {} : { today: opts.today }),
+      ...(opts.getItemDate === undefined ? {} : { getItemDate: opts.getItemDate }),
+      start,
+      end,
+      ...(timeAdapter === undefined ? {} : { timeAdapter }),
+    });
+  });
+
+  function mvActionInfo(el: HTMLElement, via: "pointer" | "keyboard", event?: MouseEvent): ItemActionInfo {
+    return {
+      anchor: el,
+      point: via === "pointer" && event ? { x: event.clientX, y: event.clientY } : null,
+      via,
+    };
+  }
+
+  function mvSyntheticPlacement(itemId: string, column: string, carriedOver = false): CardPlacement {
+    return {
+      kind: "card",
+      itemId,
+      column,
+      columnIndex: 0,
+      row: 0,
+      rowSpan: 1,
+      line: 0,
+      isFirst: true,
+      isLast: true,
+      clippedStart: false,
+      clippedEnd: false,
+      carriedOver,
+    };
+  }
+
+  function mvItemClasses(base: string, item: TimetableItem): string {
+    const classes = [base];
+    if (mvInteractive) classes.push(`${base}--interactive`);
+    if (selectedIdSet.has(item.id)) classes.push("et-card--selected");
+    const gid = getGroupId(item);
+    if (gid !== undefined && gid === mvHoveredGroupId) classes.push("et-card--group-linked");
+    const custom = itemClassName?.(item);
+    if (custom) classes.push(custom);
+    return classes.join(" ");
+  }
+
+  function mvClickItem(item: TimetableItem, columnId: string, carriedOver: boolean, event: MouseEvent) {
+    onItemClick?.(
+      item,
+      mvSyntheticPlacement(item.id, columnId, carriedOver),
+      mvActionInfo(event.currentTarget as HTMLElement, "pointer", event),
+    );
+  }
+
+  function mvDblClickItem(item: TimetableItem, columnId: string, carriedOver: boolean, event: MouseEvent) {
+    onItemDoubleClick?.(
+      item,
+      mvSyntheticPlacement(item.id, columnId, carriedOver),
+      mvActionInfo(event.currentTarget as HTMLElement, "pointer", event),
+    );
+  }
+
+  function mvKeydownItem(item: TimetableItem, columnId: string, carriedOver: boolean, event: KeyboardEvent) {
+    if (!onItemClick) return;
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      onItemClick(
+        item,
+        mvSyntheticPlacement(item.id, columnId, carriedOver),
+        mvActionInfo(event.currentTarget as HTMLElement, "keyboard"),
+      );
+    }
+  }
+
+  function mvEnterGroup(item: TimetableItem) {
+    const gid = getGroupId(item);
+    if (gid !== undefined) mvHoveredGroupId = gid;
+  }
+
+  function mvLeaveGroup(item: TimetableItem) {
+    const gid = getGroupId(item);
+    if (gid !== undefined && mvHoveredGroupId === gid) mvHoveredGroupId = undefined;
+  }
+
+  function mvToggleDate(date: string) {
+    const next = new Set(mvExpandedDates);
+    if (next.has(date)) next.delete(date);
+    else next.add(date);
+    mvExpandedDates = next;
+  }
+
+  function mvClickDay(day: MonthGridDay<TimetableItem>, event: MouseEvent) {
+    onMonthDayClick?.(day, mvActionInfo(event.currentTarget as HTMLElement, "pointer", event));
+  }
 </script>
 
+{#if view === "month" && mvMonth}
+  {@const maxVisible = monthOptions?.maxVisibleItems ?? 3}
+  {@const weekdayLabels = monthOptions?.weekdayLabels ?? resolvedMessages.monthWeekdays}
+  <section
+    class={["et", "et--month", className].filter(Boolean).join(" ")}
+    style={mvStyle}
+    {dir}
+    aria-label={mvLabel}
+    data-view="month"
+    data-year={mvMonth.year}
+    data-month={mvMonth.month}
+  >
+    <div class="et-month-weekdays">
+      {#each mvMonth.weekdays as dow (dow)}
+        <div class="et-month-weekday">{weekdayLabels[dow] ?? ""}</div>
+      {/each}
+    </div>
+    <div class="et-month-grid">
+      {#each mvMonth.weeks as week (week.weekIndex)}
+        {#each week.days as day (day.date)}
+          {@const isExpanded = mvExpandedDates.has(day.date)}
+          {@const visibleEntries =
+            !isExpanded && maxVisible > 0 && day.entries.length > maxVisible
+              ? day.entries.slice(0, maxVisible)
+              : day.entries}
+          {@const hiddenCount = day.entries.length - visibleEntries.length}
+          <div
+            class={[
+              "et-month-day",
+              !day.isCurrentMonth && "et-month-day--outside",
+              day.isToday && "et-month-day--today",
+            ]
+              .filter(Boolean)
+              .join(" ")}
+            data-date={day.date}
+          >
+            <div class="et-month-day-header">
+              {#if onMonthDayClick}
+                <button
+                  type="button"
+                  class="et-month-day-num"
+                  aria-label={`${day.day} (${day.date})`}
+                  onclick={(e) => mvClickDay(day, e)}
+                >
+                  {day.day}
+                </button>
+              {:else}
+                <span class="et-month-day-num">{day.day}</span>
+              {/if}
+            </div>
+            {#if visibleEntries.length > 0}
+              <ul class="et-month-day-list">
+                {#each visibleEntries as entry (entry.item.id)}
+                  <li>
+                    <!-- svelte-ignore a11y_no_static_element_interactions, a11y_no_noninteractive_tabindex -->
+                    <div
+                      class={mvItemClasses("et-month-item", entry.item)}
+                      data-item-id={entry.item.id}
+                      data-group-id={getGroupId(entry.item)}
+                      role={mvInteractive ? "button" : undefined}
+                      tabindex={mvInteractive ? 0 : undefined}
+                      onclick={onItemClick ? (e) => mvClickItem(entry.item, entry.date, false, e) : undefined}
+                      ondblclick={onItemDoubleClick ? (e) => mvDblClickItem(entry.item, entry.date, false, e) : undefined}
+                      onkeydown={onItemClick ? (e) => mvKeydownItem(entry.item, entry.date, false, e) : undefined}
+                      onmouseenter={() => mvEnterGroup(entry.item)}
+                      onmouseleave={() => mvLeaveGroup(entry.item)}
+                      onfocus={() => mvEnterGroup(entry.item)}
+                      onblur={() => mvLeaveGroup(entry.item)}
+                    >
+                      <span class="et-month-item-time">{entry.timeLabel}</span>
+                      <span class="et-month-item-title">{getItemText(entry.item)}</span>
+                    </div>
+                  </li>
+                {/each}
+              </ul>
+            {/if}
+            {#if hiddenCount > 0}
+              <button type="button" class="et-month-more" onclick={() => mvToggleDate(day.date)}>
+                {resolvedMessages.moreItemsLabel(hiddenCount)}
+              </button>
+            {/if}
+          </div>
+        {/each}
+      {/each}
+    </div>
+  </section>
+{:else if view === "board" && mvAgenda}
+  <section
+    class={["et", "et--board", className].filter(Boolean).join(" ")}
+    style={mvStyle}
+    {dir}
+    aria-label={mvLabel}
+    data-view="board"
+  >
+    {#if mvAgenda.groups.length === 0}
+      <div class="et-board-empty">{resolvedMessages.emptyState}</div>
+    {:else}
+      {#each mvAgenda.groups as group (group.column.id)}
+        <div class="et-board-column" data-column={group.column.id}>
+          <div class="et-board-header">
+            <span>{group.column.label}</span>
+            <span class="et-board-count">{group.entries.length}</span>
+          </div>
+          {#if group.entries.length === 0}
+            <div class="et-board-empty">{resolvedMessages.emptyState}</div>
+          {:else}
+            <ul class="et-board-list">
+              {#each group.entries as entry (`${entry.item.id}:${entry.carriedOver ? "c" : "p"}`)}
+                <li>
+                  <!-- svelte-ignore a11y_no_static_element_interactions, a11y_no_noninteractive_tabindex -->
+                  <div
+                    class={mvItemClasses("et-board-card", entry.item)}
+                    data-item-id={entry.item.id}
+                    data-group-id={getGroupId(entry.item)}
+                    data-carried-over={entry.carriedOver ? "true" : undefined}
+                    role={mvInteractive ? "button" : undefined}
+                    tabindex={mvInteractive ? 0 : undefined}
+                    onclick={onItemClick ? (e) => mvClickItem(entry.item, entry.columnId, entry.carriedOver, e) : undefined}
+                    ondblclick={onItemDoubleClick ? (e) => mvDblClickItem(entry.item, entry.columnId, entry.carriedOver, e) : undefined}
+                    onkeydown={onItemClick ? (e) => mvKeydownItem(entry.item, entry.columnId, entry.carriedOver, e) : undefined}
+                    onmouseenter={() => mvEnterGroup(entry.item)}
+                    onmouseleave={() => mvLeaveGroup(entry.item)}
+                    onfocus={() => mvEnterGroup(entry.item)}
+                    onblur={() => mvLeaveGroup(entry.item)}
+                  >
+                    <div class="et-board-time">
+                      <span>{entry.timeLabel}</span>
+                      {#if entry.carriedOver}
+                        <span class="et-agenda-badge">{resolvedMessages.carriedOverLabel}</span>
+                      {/if}
+                    </div>
+                    <div class="et-board-title">{getItemText(entry.item)}</div>
+                  </div>
+                </li>
+              {/each}
+            </ul>
+          {/if}
+        </div>
+      {/each}
+    {/if}
+  </section>
+{:else if view === "agenda" && mvAgenda}
+  <section
+    class={["et", "et--agenda", className].filter(Boolean).join(" ")}
+    style={mvStyle}
+    {dir}
+    aria-label={mvLabel}
+    data-view="agenda"
+  >
+    {#if mvAgenda.groups.length === 0}
+      <div class="et-agenda-empty">{resolvedMessages.emptyState}</div>
+    {:else}
+      {#each mvAgenda.groups as group (group.column.id)}
+        <div class="et-agenda-group" data-column={group.column.id}>
+          <div class="et-agenda-header">
+            <span>{group.column.label}</span>
+            <span class="et-agenda-count">{group.entries.length}</span>
+          </div>
+          {#if group.entries.length === 0}
+            <div class="et-agenda-empty">{resolvedMessages.emptyState}</div>
+          {:else}
+            <ul class="et-agenda-list">
+              {#each group.entries as entry (`${entry.item.id}:${entry.carriedOver ? "c" : "p"}`)}
+                <li>
+                  <!-- svelte-ignore a11y_no_static_element_interactions, a11y_no_noninteractive_tabindex -->
+                  <div
+                    class={mvItemClasses("et-agenda-item", entry.item)}
+                    data-item-id={entry.item.id}
+                    data-group-id={getGroupId(entry.item)}
+                    data-carried-over={entry.carriedOver ? "true" : undefined}
+                    role={mvInteractive ? "button" : undefined}
+                    tabindex={mvInteractive ? 0 : undefined}
+                    onclick={onItemClick ? (e) => mvClickItem(entry.item, entry.columnId, entry.carriedOver, e) : undefined}
+                    ondblclick={onItemDoubleClick ? (e) => mvDblClickItem(entry.item, entry.columnId, entry.carriedOver, e) : undefined}
+                    onkeydown={onItemClick ? (e) => mvKeydownItem(entry.item, entry.columnId, entry.carriedOver, e) : undefined}
+                    onmouseenter={() => mvEnterGroup(entry.item)}
+                    onmouseleave={() => mvLeaveGroup(entry.item)}
+                    onfocus={() => mvEnterGroup(entry.item)}
+                    onblur={() => mvLeaveGroup(entry.item)}
+                  >
+                    <span class="et-agenda-time">{entry.timeLabel}</span>
+                    <span class="et-agenda-title">{getItemText(entry.item)}</span>
+                    {#if entry.carriedOver}
+                      <span class="et-agenda-badge">{resolvedMessages.carriedOverLabel}</span>
+                    {/if}
+                  </div>
+                </li>
+              {/each}
+            </ul>
+          {/if}
+        </div>
+      {/each}
+    {/if}
+  </section>
+{:else}
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div
   bind:this={rootEl}
@@ -1968,4 +2291,5 @@
       <div id={describedById}>{instructions}</div>
     {/if}
   </div>
+{/if}
 {/if}

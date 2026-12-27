@@ -55,6 +55,20 @@ Feed the output into React 18, Angular, Solid, plain DOM/Canvas, or any other re
 
 See the [layout behavior specification](https://blueheartsworkshop.github.io/elastic-timetable/docs/behavior) for every numbered rule (`R1`–`V12`).
 
+## Multi-view
+
+`computeMonthGrid(items, columns?, options?)` returns seven-column calendar `weeks` and skipped items for your renderer. Dates come from `item.column` (`YYYY-MM-DD`) by default and can be resolved with `getItemDate`.
+
+```ts
+import { computeMonthGrid } from "@blueheartsworkshop/elastic-timetable";
+
+const { weeks } = computeMonthGrid([{ id: "session", column: "2026-12-10", start: "09:00", end: "09:30" }], [], {
+  year: 2026,
+  month: 12,
+  weekStartsOn: 1,
+});
+```
+
 ## Links
 
 - [Project README](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/README.md) ([한국어](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/README.ko.md))

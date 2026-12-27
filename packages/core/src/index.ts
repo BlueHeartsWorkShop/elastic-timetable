@@ -69,6 +69,14 @@ export {
   type TimetableMessages,
 } from "./messages.js";
 export {
+  type ComputeMonthGridOptions,
+  computeMonthGrid,
+  type MonthGridDay,
+  type MonthGridEntry,
+  type MonthGridResult,
+  type MonthGridWeek,
+} from "./month.js";
+export {
   applyPinnedTopMove,
   buildMoveToPinnedTop,
   buildPinnedTopMove,
@@ -160,8 +168,10 @@ export type {
   ElasticTimetableHandle,
   ExternalDropEvent,
   HeaderActionInfo,
+  MonthViewOptions,
   RangeSelectEvent,
   RenderItemContext,
   ScrollToOptions,
+  TimetableView,
 } from "./view.js";
 export { DEFAULT_VIRTUALIZE_THRESHOLD, type VirtualizeOption } from "./virtual.js";

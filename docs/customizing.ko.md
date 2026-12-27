@@ -122,6 +122,92 @@ import "./my-timetable.css"; // 사용자 변수 및 덮어쓰기
 
 내부 전용 이름(`.et-row`, `.et-gap`, `.et-probe`, `.et-find`, `.et-sr-only`, `--_et-*`)은 예고 없이 바뀔 수 있으므로 선택자로 사용하지 마세요.
 
+## 멀티뷰 선택자
+
+`view="agenda"`, `"board"`, `"month"`의 클래스 계약입니다. 루트 요소에는 `.et`와 뷰 변형 클래스가 함께 붙습니다. 색과 모서리는 `--et-*` 변수로 바꾸는 방법을 먼저 검토하세요([멀티뷰 테마](./theming.ko.md#멀티뷰-테마)).
+
+| 선택자                         | 대상 요소 및 상태                                                |
+| ------------------------------ | ---------------------------------------------------------------- |
+| `.et--agenda`                  | 아젠다 루트: 세로 flex 목록                                      |
+| `.et-agenda-group`             | 리프 열 하나의 구역                                              |
+| `.et-agenda-header`            | 그룹 헤더: 열 이름과 개수                                        |
+| `.et-agenda-count`             | 헤더의 일정 개수                                                 |
+| `.et-agenda-list`              | 일정 `<ul>`                                                      |
+| `.et-agenda-item`              | 일정 행                                                          |
+| `.et-agenda-item--interactive` | 클릭·더블클릭 핸들러가 있는 일정                                 |
+| `.et-agenda-time`              | 시간 범위 라벨                                                   |
+| `.et-agenda-title`             | 한 줄 말줄임 제목                                                |
+| `.et-agenda-badge`             | 야간 이월 배지(아젠다·보드 공용)                                 |
+| `.et-agenda-empty`             | 빈 뷰 또는 빈 열 메시지                                          |
+| `.et--board`                   | 보드 루트: auto-fit 그리드                                       |
+| `.et-board-column`             | 리프 열 하나                                                     |
+| `.et-board-header`             | 열 이름과 개수                                                   |
+| `.et-board-count`              | 헤더의 일정 개수                                                 |
+| `.et-board-list`               | 카드 `<ul>`                                                      |
+| `.et-board-card`               | 일정 카드                                                        |
+| `.et-board-card--interactive`  | 클릭·더블클릭 핸들러가 있는 카드                                 |
+| `.et-board-time`               | 시간 범위 행(배지 포함)                                          |
+| `.et-board-title`              | 줄바꿈되는 제목                                                  |
+| `.et-board-empty`              | 빈 뷰 또는 빈 열 메시지                                          |
+| `.et--month`                   | 월간 루트                                                        |
+| `.et-month-weekdays`           | 7열 요일 행                                                      |
+| `.et-month-weekday`            | 요일 라벨 하나                                                   |
+| `.et-month-grid`               | 7열 날짜 그리드                                                  |
+| `.et-month-day`                | 날짜 칸 (`min-height: 6.25rem`)                                  |
+| `.et-month-day--outside`       | 앞뒤 다른 달의 날짜                                              |
+| `.et-month-day--today`         | `monthOptions.today`와 같은 날짜                                 |
+| `.et-month-day-header`         | 날짜 칸의 윗줄                                                   |
+| `.et-month-day-num`            | 날짜 숫자: 날짜 클릭 핸들러가 있으면 `<button>`, 없으면 `<span>` |
+| `.et-month-day-list`           | 하루 일정 `<ul>`                                                 |
+| `.et-month-item`               | 작은 일정 항목                                                   |
+| `.et-month-item--interactive`  | 클릭·더블클릭 핸들러가 있는 일정                                 |
+| `.et-month-item-time`          | 시간 범위 라벨                                                   |
+| `.et-month-item-title`         | 한 줄 말줄임 제목                                                |
+| `.et-month-more`               | `+N개 더보기` 버튼                                               |
+| `.et-card--selected`           | `selectedIds`에 든 일정에 추가                                   |
+| `.et-card--group-linked`       | 호버·포커스된 `groupId`를 공유하는 일정에 추가                   |
+
+| 속성                                     | 부여 위치                                        |
+| ---------------------------------------- | ------------------------------------------------ |
+| `[data-view="agenda"\|"board"\|"month"]` | 뷰 루트                                          |
+| `[data-year]`, `[data-month]`            | 월간 루트                                        |
+| `[data-column="<id>"]`                   | 아젠다 그룹, 보드 열                             |
+| `[data-date="YYYY-MM-DD"]`               | 월간 날짜 칸                                     |
+| `[data-item-id="<id>"]`                  | 멀티뷰 일정 (시간표 카드는 `[data-item]`을 사용) |
+| `[data-group-id="<id>"]`                 | `groupId`가 있는 일정                            |
+| `[data-carried-over="true"]`             | 아젠다·보드의 야간 이월 일정                     |
+
+### 멀티뷰 레시피
+
+```css
+/* <div class="my-schedule"><ElasticTimetable view="board" … /></div> */
+
+/* 1. 보드를 항상 3열로 배치 */
+.my-schedule .et--board {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* 2. 모든 멀티뷰의 유형별 강조 띠 (itemClassName이 "kind-vip" 반환) */
+.my-schedule :is(.et-agenda-item, .et-board-card, .et-month-item).kind-vip {
+  border-inline-start-color: #7048e8;
+}
+
+/* 3. 야간 이월 일정 표시 */
+.my-schedule [data-carried-over="true"] {
+  border-inline-start-style: dashed;
+}
+
+/* 4. 더 높은 월간 칸과 줄바꿈 제목 */
+.my-schedule .et-month-day {
+  min-height: 8rem;
+}
+.my-schedule .et-month-item-title {
+  white-space: normal;
+}
+```
+
+React·Vue·Svelte의 컴포넌트 클래스는 루트 `.et`에 직접 붙으므로, 위 선택자에는 상위 래퍼에 `my-schedule`을 지정하세요. Web Component는 `<elastic-timetable class="my-schedule">`도 동작합니다. `.my-schedule .et-month-day`에 `background`를 지정하면 `--outside`·`--today` 배경까지 덮어쓰므로 대신 `--et-bg`, `--et-disabled-bg`, `--et-now`를 바꾸세요.
+
 ## 선택자 덮어쓰기 원칙
 
 기본 스타일시트는 단일 클래스 선택자만 사용합니다. 상위 래퍼 클래스를 하나 덧붙이면 import 순서와 무관하게 우선 적용됩니다.

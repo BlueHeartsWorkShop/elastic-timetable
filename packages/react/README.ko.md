@@ -100,6 +100,23 @@ const columns = [
 
 전체 props, 키보드 단축키, 접근성, RTL, 인쇄, 코어 API는 [React 컴포넌트 API](https://blueheartsworkshop.github.io/elastic-timetable/ko/docs/api)를 참고하세요.
 
+### 멀티뷰
+
+`view`는 `timetable`(기본값), `agenda`, `board`, `month`를 지원합니다. 월간 뷰는 `monthOptions`로 설정하며, 기본적으로 `item.column`의 ISO 날짜(`YYYY-MM-DD`)로 일정을 묶습니다. 날짜 번호를 버튼으로 표시하려면 콜백 `onMonthDayClick(day, info)`를 전달합니다.
+
+```tsx
+<ElasticTimetable
+  view="month"
+  items={[{ id: "session", column: "2026-12-10", start: "09:00", end: "09:30" }]}
+  columns={[]}
+  start="00:00"
+  end="24:00"
+  step={60}
+  monthOptions={{ year: 2026, month: 12, weekStartsOn: 1 }}
+  onMonthDayClick={(day) => console.log(day.date)}
+/>;
+```
+
 ### 테마
 
 순수 CSS이며 `--et-*` 변수를 `.et` 또는 상위 요소에 설정합니다. 다크 모드는 기본적으로 OS 설정을 따르며 `et--light` / `et--dark` 클래스나 `--et-color-scheme: light | dark`로 제어합니다.

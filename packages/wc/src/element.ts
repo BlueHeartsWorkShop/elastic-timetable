@@ -36,6 +36,7 @@ import {
   scrollToRow,
   type VirtualWindowRefs,
 } from "@blueheartsworkshop/elastic-timetable/dom";
+import { renderWcMultiView } from "./multiView.js";
 import {
   attributes,
   type Callbacks,
@@ -232,6 +233,8 @@ export class ElasticTimetableElement extends BaseElement implements ElasticTimet
   #listeners = new Map<string, Listener[]>();
   #expanded = new Set<string>();
   #view: TimetableView | null = null;
+  #multiViewEl: HTMLElement | null = null;
+  #mvExpandedDates = new Set<string>();
   #model!: Model;
   #controllers!: ReturnType<typeof controllers>;
   #virtual!: ReturnType<typeof createVirtualWindowController>;
@@ -440,6 +443,8 @@ export class ElasticTimetableElement extends BaseElement implements ElasticTimet
 
   #unmount() {
     this.#updatePending = false;
+    this.#multiViewEl?.remove();
+    this.#multiViewEl = null;
     const view = this.#view;
     if (!view) return;
     this.#view = null;
@@ -544,6 +549,27 @@ export class ElasticTimetableElement extends BaseElement implements ElasticTimet
   #commitStructure(model: Model) {
     const view = this.#view as TimetableView;
     this.#stopSticky?.();
+    if (model.props.view && model.props.view !== "timetable") {
+      this.#stopVirtual?.();
+      view.root.hidden = true;
+      this.#multiViewEl?.remove();
+      const mvEl = renderWcMultiView(
+        this.ownerDocument,
+        model.props.view,
+        model.props,
+        model.messages,
+        this.getAttribute("aria-label"),
+        this.getAttribute("dir"),
+        this.#mvExpandedDates,
+        () => this.#commitStructure(this.#model),
+      );
+      this.#multiViewEl = mvEl;
+      this.prepend(mvEl);
+      return;
+    }
+    this.#multiViewEl?.remove();
+    this.#multiViewEl = null;
+    view.root.hidden = false;
     const editable = this.#controllers.editable(model);
     const instructions =
       this.#controllers.item.getInstructions() ||

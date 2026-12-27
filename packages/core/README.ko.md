@@ -55,6 +55,20 @@ layout.skipped; // 범위 밖이거나 존재하지 않는 열의 일정
 
 정확한 규칙(`R1`–`V12`)은 [레이아웃 동작 명세](https://blueheartsworkshop.github.io/elastic-timetable/ko/docs/behavior)를 참고하세요.
 
+## 멀티뷰
+
+`computeMonthGrid(items, columns?, options?)`는 렌더러에서 사용할 7열 달력의 `weeks`와 배치에서 제외된 항목을 반환합니다. 기본 날짜는 `item.column`의 ISO 날짜(`YYYY-MM-DD`)이며 `getItemDate`로 바꿀 수 있습니다.
+
+```ts
+import { computeMonthGrid } from "@blueheartsworkshop/elastic-timetable";
+
+const { weeks } = computeMonthGrid([{ id: "session", column: "2026-12-10", start: "09:00", end: "09:30" }], [], {
+  year: 2026,
+  month: 12,
+  weekStartsOn: 1,
+});
+```
+
 ## 링크
 
 - [프로젝트 README](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/README.ko.md)

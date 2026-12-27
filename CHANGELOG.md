@@ -12,6 +12,14 @@ changes; they are listed under **Breaking**.
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-27
+
+### Added
+
+- **Multi-view rendering (`view` prop)** across all four framework adapters (`react`, `vue`, `svelte`, `wc`): `"timetable"` (default), `"agenda"` (grouped chronological list), `"board"` (compact column card lanes), and `"month"` (7-column month calendar grid). Includes `includeEmptyColumns`, `monthOptions`, `onMonthDayClick` (`et-month-day-click` in Web Component), `+N more` overflow expansion, `groupId` hover/focus highlighting, selection, and theme token inheritance.
+- `computeMonthGrid(items, columns?, options?)`: zero-dependency month calendar grid model (`MonthGridResult`, `MonthGridWeek`, `MonthGridDay`, `MonthGridEntry`, `ComputeMonthGridOptions`, `MonthViewOptions`, `TimetableView`).
+- Localized multi-view message fields (`emptyState`, `carriedOverLabel`, `moreItemsLabel`, `monthWeekdays`) in `enMessages`, `koMessages`, `jaMessages`, and `arMessages`.
+
 ## [0.9.1] - 2026-12-27
 
 ### Changed
@@ -252,7 +260,8 @@ First public release.
   by CSS Grid, with the scrollbar corrected from measured row heights.
 - Find in page (Ctrl+F) keeps finding items that are not rendered (`findInPage`, `getItemText`).
 
-[Unreleased]: https://github.com/BlueHeartsWorkShop/elastic-timetable/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/BlueHeartsWorkShop/elastic-timetable/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/BlueHeartsWorkShop/elastic-timetable/compare/v0.9.1...v0.10.0
 [0.9.0]: https://github.com/BlueHeartsWorkShop/elastic-timetable/compare/v0.8.1...v0.9.0
 [0.8.1]: https://github.com/BlueHeartsWorkShop/elastic-timetable/compare/v0.8.0...v0.8.1
 [0.8.0]: https://github.com/BlueHeartsWorkShop/elastic-timetable/releases/tag/v0.8.0

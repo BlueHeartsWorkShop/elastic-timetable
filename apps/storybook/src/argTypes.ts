@@ -26,6 +26,40 @@ export const timetableArgTypes = {
     type: { name: "other", value: "ColumnDef[]", required: true },
     control: "object",
   },
+  view: {
+    description: bi(
+      "Switch between the timetable grid, agenda list, column board, and month calendar.",
+      "시간표 그리드, 아젠다 목록, 열별 보드, 월간 달력 중 하나를 선택합니다.",
+    ),
+    table: { category: "Multi-view", type: { summary: "TimetableView" }, defaultValue: { summary: "timetable" } },
+    control: "select",
+    options: ["timetable", "agenda", "board", "month"],
+  },
+  includeEmptyColumns: {
+    description: bi(
+      "Show empty columns in agenda and board views. Defaults to false in agenda and true in board.",
+      "아젠다와 보드에서 빈 열을 표시합니다. 기본값은 아젠다에서 false, 보드에서 true입니다.",
+    ),
+    table: { category: "Multi-view", type: { summary: "boolean" } },
+    control: "boolean",
+  },
+  monthOptions: {
+    description: bi(
+      "Configure the month, week start, today marker, weekday labels, visible item limit, and item date resolver.",
+      "월간 뷰의 표시 월, 주 시작 요일, 오늘 표시, 요일 라벨, 일정 표시 개수, 날짜 결정 함수를 설정합니다.",
+    ),
+    table: { category: "Multi-view", type: { summary: "MonthViewOptions<T>" } },
+    control: "object",
+  },
+  onMonthDayClick: {
+    description: bi(
+      "Makes month day numbers interactive and runs when a day button is activated.",
+      "월간 뷰의 날짜 번호를 버튼으로 표시하고 버튼을 누르면 호출됩니다.",
+    ),
+    type: { name: "function" },
+    table: { category: "Multi-view", type: { summary: "(day: MonthGridDay<T>, info: ItemActionInfo) => void" } },
+    control: false,
+  },
   backgroundRanges: {
     description: bi(
       "Declarative `business` / `break` / `blocked` / `custom` background time bands. `blocked` disables matching cells unless `disabled: false`.",

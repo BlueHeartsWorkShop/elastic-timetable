@@ -244,6 +244,59 @@ Inside a `data-astryx-theme` container, adding `et-theme-astryx` reads live Astr
 
 All bridge and preset themes pass light/dark axe contrast checks (4.5:1+ text contrast) and maintain 3:1+ contrast for the current-time accent, focus ring, and duration bars even on the `now` row (`theme.browser.test.tsx`).
 
+## Multi-view theming
+
+The roots of `view="agenda"`, `"board"`, and `"month"` are `.et` elements (`.et--agenda`, `.et--board`, `.et--month`), so the `.et-agenda*`, `.et-board*`, and `.et-month*` elements read the same `--et-*` variables as the timetable. No extra stylesheet is needed.
+
+| Variable                                           | Where it applies in multi-view                                                  |
+| -------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `--et-bg`, `--et-fg`                               | View surfaces, text, badges, empty states                                       |
+| `--et-border`                                      | Outer frames, group headers, board columns, month grid lines                    |
+| `--et-header-bg`, `--et-header-fg`                 | Agenda headers, board columns and headers, weekday row, counts                  |
+| `--et-header-font-weight`                          | Agenda headers, board headers, weekday labels                                   |
+| `--et-card-bg`, `--et-card-fg`, `--et-card-border` | Agenda items, board cards, month items                                          |
+| `--et-bar`                                         | 3px leading stripe of every item                                                |
+| `--et-card-radius`                                 | Items and headers; view frames use 1.5×, board columns 1.25×                    |
+| `--et-active-bg`, `--et-active-border`             | Hover on interactive items; `groupId` linked highlight (border only)            |
+| `--et-selected-bg`, `--et-selected-border`         | `selectedIds` items                                                             |
+| `--et-focus`                                       | Focus outline, `+N more` text                                                   |
+| `--et-hover`                                       | Hover on day-number and `+N more` buttons                                       |
+| `--et-disabled-bg`                                 | Days outside the current month                                                  |
+| `--et-now`, `--et-now-fg`                          | Today's cell and its day-number badge                                           |
+| `--et-column-min-width`                            | Board column minimum (never below `12rem`)                                      |
+| `--et-font`, `--et-font-size`                      | View text; counts, times, badges, and month items use fixed smaller `rem` sizes |
+| `--et-motion-fast`, `--et-motion-easing`           | Hover and selection transitions of agenda items and board cards                 |
+
+`--et-line-height`, `--et-line-gap`, `--et-cell-padding`, `--et-time-width`, `--et-header-align`, `--et-card-font-weight`, and `--et-card-shadow` affect only the timetable view.
+
+### Astryx themes in multi-view
+
+Import a preset as usual and put its class on the timetable or any parent. A parent is the simplest choice and works in all four adapters.
+
+```html
+<div class="et-theme-astryx-matcha">
+  <elastic-timetable view="board"></elastic-timetable>
+</div>
+```
+
+| Theme   | Result in multi-view                                                                                |
+| ------- | --------------------------------------------------------------------------------------------------- |
+| Neutral | Filled items with a matching border, a high-contrast leading stripe, 6px corners                    |
+| Matcha  | Theme colors and 12px corners; the raised card shadow is not applied                                |
+| Y2K     | Theme colors and square corners; the card-shadow accent stripe is not applied, the 3px stripe stays |
+
+The `et-theme-astryx` bridge maps live Astryx tokens to the same variables, so it applies too.
+
+### Dark mode in multi-view
+
+Multi-view follows `--et-color-scheme` like the timetable: the OS by default, or `light` / `dark` set on the view or any parent. In React, Vue, and Svelte you can also add `et--light` / `et--dark` to the component's class. The Web Component does not copy host classes to the view root, so set the variable instead:
+
+```css
+elastic-timetable.night {
+  --et-color-scheme: dark;
+}
+```
+
 ## Layout-only variables (do not override)
 
 The renderer sets these values per cell and bar to drive CSS Grid placement. Do not override them manually.

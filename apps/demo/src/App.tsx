@@ -17,6 +17,7 @@ import {
   type PinnedTopMoveEvent,
   type ScheduleFromPinnedTopEvent,
   type SpanMode,
+  type TimetableView,
   toMinutes,
 } from "@blueheartsworkshop/elastic-timetable-react";
 import { useMemo, useState } from "react";
@@ -36,8 +37,12 @@ function leafIds(defs: readonly ColumnDef[]): string[] {
 const params = new URLSearchParams(window.location.search);
 const initialMode: SpanMode = params.get("mode") === "repeat" ? "repeat" : "start";
 const initialColumns: ColumnLayout = params.get("columns") === "days" ? "days" : "rooms";
+const paramView = params.get("view");
+const initialView: TimetableView =
+  paramView === "agenda" || paramView === "board" || paramView === "month" ? paramView : "timetable";
 
 export function App() {
+  const [view, setView] = useState<TimetableView>(initialView);
   const [mode, setMode] = useState<SpanMode>(initialMode);
   const [columnLayout, setColumnLayout] = useState<ColumnLayout>(initialColumns);
   const [step, setStep] = useState(10);
@@ -234,6 +239,15 @@ export function App() {
           </label>
         </fieldset>
         <label>
+          View
+          <select value={view} onChange={(e) => setView(e.target.value as TimetableView)}>
+            <option value="timetable">Timetable</option>
+            <option value="agenda">Agenda</option>
+            <option value="board">Board</option>
+            <option value="month">Month</option>
+          </select>
+        </label>
+        <label>
           Step
           <select value={step} onChange={(e) => setStep(Number(e.target.value))}>
             {[10, 15, 30].map((s) => (
@@ -296,6 +310,19 @@ export function App() {
 
       <div className="demo-scroll">
         <ElasticTimetable<Booking, QueueItem>
+          view={view}
+          monthOptions={{
+            year: 2026,
+            month: 12,
+            today: "2026-12-10",
+            maxVisibleItems: 3,
+            getItemDate: (item) => {
+              const colIdx = Math.max(0, colIds.indexOf(item.column));
+              const day = ((colIdx * 3 + (Number.parseInt(item.id.replace(/\D/g, ""), 10) || 1)) % 28) + 1;
+              return `2026-12-${String(day).padStart(2, "0")}`;
+            },
+          }}
+          onMonthDayClick={(day) => setStatusNote(`Selected ${day.date} (${day.entries.length} bookings).`)}
           items={items}
           columns={columns}
           backgroundRanges={backgroundRanges}

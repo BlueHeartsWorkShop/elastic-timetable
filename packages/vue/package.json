@@ -1,6 +1,6 @@
 {
   "name": "@blueheartsworkshop/elastic-timetable-vue",
-  "version": "0.9.1",
+  "version": "0.10.0",
   "description": "Vue 3 timetable whose rows grow to stack concurrent items instead of squeezing them.",
   "license": "MIT",
   "author": "blueheart0 (https://github.com/blueheart0)",

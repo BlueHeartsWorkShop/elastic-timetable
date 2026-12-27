@@ -66,6 +66,34 @@ function onMove(event: ItemChangeEvent<TimetableItem>) {
 </template>
 ```
 
+## 멀티뷰
+
+`view`는 `timetable`(기본값), `agenda`, `board`, `month`를 지원합니다. 월간 뷰는 `monthOptions`로 설정하며, 기본적으로 `item.column`의 ISO 날짜(`YYYY-MM-DD`)로 일정을 묶습니다. 날짜 번호를 버튼으로 표시하려면 콜백 `onMonthDayClick(day, info)`를 전달합니다.
+
+```vue
+<script setup lang="ts">
+import { ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-vue";
+import "@blueheartsworkshop/elastic-timetable-vue/styles.css";
+
+function logDate(day: { date: string }) {
+  console.log(day.date);
+}
+</script>
+
+<template>
+  <ElasticTimetable
+    view="month"
+    :items="[{ id: 'session', column: '2026-12-10', start: '09:00', end: '09:30' }]"
+    :columns="[]"
+    start="00:00"
+    end="24:00"
+    :step="60"
+    :month-options="{ year: 2026, month: 12, weekStartsOn: 1 }"
+    :on-month-day-click="logDate"
+  />
+</template>
+```
+
 ## 지원 기능
 
 `@blueheartsworkshop/elastic-timetable-react`와 동일한 풀 스펙을 지원합니다.

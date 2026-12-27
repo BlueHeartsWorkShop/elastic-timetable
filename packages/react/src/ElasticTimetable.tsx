@@ -33,6 +33,8 @@ import {
   type ItemReorderEvent,
   type LayoutOptions,
   type LeafColumn,
+  type MonthGridDay,
+  type MonthViewOptions,
   type MoveToPinnedTopEvent,
   type NowIndicatorMode,
   type PinnedTopItem,
@@ -54,6 +56,7 @@ import {
   type TimetableItem,
   type TimetableLayout,
   type TimetableMessages,
+  type TimetableView,
   type VirtualizeOption,
 } from "@blueheartsworkshop/elastic-timetable";
 import {
@@ -120,6 +123,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { MultiViewRenderer } from "./MultiView.js";
 import { useColumnEdit } from "./useColumnEdit.js";
 import { useItemEdit } from "./useItemEdit.js";
 import { usePinnedEdit } from "./usePinnedEdit.js";
@@ -147,6 +151,14 @@ export interface ElasticTimetableProps<T extends TimetableItem, P extends Pinned
   extends LayoutOptions {
   readonly items: readonly T[];
   readonly columns: readonly ColumnDef[];
+  /** Visual presentation mode: `"timetable"` (default), `"agenda"`, `"board"`, or `"month"`. */
+  readonly view?: TimetableView;
+  /** Whether empty columns are shown in `"agenda"` (default `false`) or `"board"` (default `true`) views. */
+  readonly includeEmptyColumns?: boolean;
+  /** Configuration for `view="month"` (year, month, weekStartsOn, today, maxVisibleItems, weekdayLabels, getItemDate). */
+  readonly monthOptions?: MonthViewOptions<T>;
+  /** Fired when a day number button is clicked in `view="month"`. */
+  readonly onMonthDayClick?: (day: MonthGridDay<T>, info: ItemActionInfo) => void;
   /** Controlled list or set of selected item ids. */
   readonly selectedIds?: readonly string[] | ReadonlySet<string>;
   /** Fired when selection changes via click, modifier click, range select, Ctrl/Cmd+A, Escape, or empty-cell click. */
@@ -285,6 +297,15 @@ const EMPTY_EXPANDED_KEYS = new Set<string>();
 const useIsomorphicLayoutEffect = typeof document === "undefined" ? () => {} : useLayoutEffect;
 
 export function ElasticTimetable<T extends TimetableItem, P extends PinnedTopItem = PinnedTopItem>(
+  props: ElasticTimetableProps<T, P>,
+) {
+  if (props.view && props.view !== "timetable") {
+    return <MultiViewRenderer {...props} view={props.view} />;
+  }
+  return <ElasticTimetableGrid {...props} />;
+}
+
+function ElasticTimetableGrid<T extends TimetableItem, P extends PinnedTopItem = PinnedTopItem>(
   props: ElasticTimetableProps<T, P>,
 ) {
   const {

@@ -35,6 +35,7 @@ Stories import the packages' TypeScript sources directly, so no build step is re
 | `Large tables/Find in page`                  | Off-screen `Ctrl+F`/`Cmd+F`, `getItemText`, `findInPage={false}`                                                                                                                                                                   |
 | `Playground`                                 | All options combined                                                                                                                                                                                                               |
 | `Showcases`                                  | `Clinic reception` and 390px `Mobile touch` examples                                                                                                                                                                               |
+| `Features/Multi-View`                        | `View Switcher` (all four views, item and day clicks), `Agenda View` (overnight carry-over), `Board View`, `Month View` ([`MultiView.stories.tsx`](../apps/storybook/src/MultiView.stories.tsx))                                   |
 
 ## Bilingual authoring and props table
 

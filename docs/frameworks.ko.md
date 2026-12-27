@@ -48,6 +48,294 @@
 
 API와 코드 예시는 [실행 취소·다시 실행](./api.ko.md#실행-취소다시-실행-createschedulehistory)을 참고하세요.
 
+## 멀티뷰 (아젠다·보드·월간)
+
+네 어댑터 모두 같은 `items`와 `columns`를 `"timetable"`(기본), `"agenda"`, `"board"`, `"month"`로 렌더링합니다. `view`를 바꾸는 데 추가 import나 스타일시트는 필요 없습니다.
+
+| 뷰          | 레이아웃                            | 빈 열      | 주요 옵션                                                                              |
+| ----------- | ----------------------------------- | ---------- | -------------------------------------------------------------------------------------- |
+| `timetable` | 탄력 시간 그리드                    | 표시       | 시간표의 모든 옵션                                                                     |
+| `agenda`    | 리프 열별로 묶고 시간순 정렬한 목록 | 숨김       | `columns`, `start`, `end`, `nextDayColumn`, `collapsedGroupIds`, `includeEmptyColumns` |
+| `board`     | 리프 열마다 카드 열 하나            | 표시       | `agenda`와 동일                                                                        |
+| `month`     | 7열 달력, 4~6주                     | 사용 안 함 | `monthOptions`, `start`, `end`, 월간 날짜 클릭                                         |
+
+### prop·속성·이벤트 이름
+
+| React                 | Vue 3.5+                                         | Svelte 5              | Web Component                                                                       |
+| --------------------- | ------------------------------------------------ | --------------------- | ----------------------------------------------------------------------------------- |
+| `view`                | `view`                                           | `view`                | `view` 속성 / 프로퍼티                                                              |
+| `includeEmptyColumns` | `includeEmptyColumns` (`:include-empty-columns`) | `includeEmptyColumns` | `include-empty-columns` 속성 / `includeEmptyColumns` 프로퍼티                       |
+| `monthOptions`        | `monthOptions` (`:month-options`)                | `monthOptions`        | `monthOptions` 프로퍼티                                                             |
+| `onMonthDayClick`     | `@month-day-click`                               | `onMonthDayClick`     | `et-month-day-click` `CustomEvent` (`detail: { day, info }`) 또는 `onMonthDayClick` |
+| `onItemClick`         | `@item-click`                                    | `onItemClick`         | `et-item-click` 또는 `onItemClick`                                                  |
+| `onItemDoubleClick`   | `@item-double-click`                             | `onItemDoubleClick`   | `et-item-double-click` 또는 `onItemDoubleClick`                                     |
+
+`include-empty-columns` 속성은 있으면 켜지며, 끄려면 `"false"`를 지정합니다. 알 수 없는 `view` 속성 값은 시간표로 표시됩니다.
+
+### `monthOptions`
+
+| 필드              | 기본값                   | 설명                                                                     |
+| ----------------- | ------------------------ | ------------------------------------------------------------------------ |
+| `year`, `month`   | 추론                     | `month`는 1~12. `today`, ISO 열 ID, ISO 일정 날짜, 현재 날짜 순으로 추론 |
+| `weekStartsOn`    | `0`                      | `0` = 일요일, `1` = 월요일                                               |
+| `today`           | 없음                     | 강조할 `YYYY-MM-DD`. 자동으로 감지하지 않습니다                          |
+| `maxVisibleItems` | `3`                      | `+N개 더보기` 버튼 전까지 하루에 보이는 일정 수. `0`이면 모두 표시       |
+| `weekdayLabels`   | `messages.monthWeekdays` | 라벨 7개. `weekStartsOn`과 관계없이 일요일부터 나열                      |
+| `getItemDate`     | `item.column`            | 일정의 `YYYY-MM-DD` 날짜를 반환                                          |
+
+보이는 달력 범위 안의 날짜가 없는 일정은 월간 뷰에 표시되지 않습니다. `+N개 더보기`는 해당 날짜를 그 자리에서 펼칩니다.
+
+### 모든 어댑터의 공통 동작
+
+- **상호작용:** 일정 클릭·더블클릭 핸들러가 있으면 일정이 포커스 가능한 버튼이 되며, `Enter`와 `Space`는 클릭 핸들러를 호출합니다. placement 인자는 합성 값(`row`, `columnIndex`, `line`은 `0`)이므로 `column`과 `carriedOver`를 사용하세요. 월간 뷰의 `column`에는 해당 날짜의 ISO 문자열이 들어갑니다.
+- **날짜 숫자:** 월간 날짜 클릭 핸들러(또는 `et-month-day-click` 리스너)가 있을 때만 버튼이 됩니다.
+- **표시 옵션:** `selectedIds` 강조, `groupId` 연동 강조, `itemClassName`, `getItemText`, `timeAdapter`, `messages`(`emptyState`, `carriedOverLabel`, `moreItemsLabel`, `monthWeekdays`)가 적용됩니다.
+- **야간 일정:** `nextDayColumn`을 지정하면 아젠다·보드는 이월 구간을 다음 열에도 배지와 함께 표시합니다.
+- **접힌 그룹:** 아젠다·보드는 `collapsedGroupIds`를 따릅니다. Vue·Svelte·Web Component는 `defaultCollapsedGroupIds`도 반영하지만, React는 이 뷰들에서 제어형 `collapsedGroupIds`만 읽습니다.
+- **시간표 전용:** 드래그, 리사이즈, 범위 선택, 선택 변경, 커스텀 렌더러(`render*`, slot, snippet), 상단 고정 항목, 배경 시간대, 가상화, `responsive`, 명령형 스크롤·포커스 메서드.
+
+### React
+
+```tsx
+import "@blueheartsworkshop/elastic-timetable-react/styles.css";
+import {
+  ElasticTimetable,
+  type MonthViewOptions,
+  type TimetableItem,
+  type TimetableView,
+} from "@blueheartsworkshop/elastic-timetable-react";
+import { useState } from "react";
+
+interface Booking extends TimetableItem {
+  readonly title: string;
+  readonly date: string;
+}
+
+const views: TimetableView[] = ["timetable", "agenda", "board", "month"];
+const columns = [
+  { id: "a", label: "A 스튜디오" },
+  { id: "b", label: "B 스튜디오" },
+];
+const items: Booking[] = [
+  { id: "1", column: "a", date: "2026-12-10", start: "09:00", end: "09:40", title: "김 · 프로필", groupId: "vip" },
+  { id: "2", column: "b", date: "2026-12-10", start: "09:30", end: "10:10", title: "박 · 가족", groupId: "vip" },
+  { id: "3", column: "a", date: "2026-12-18", start: "10:00", end: "10:30", title: "최 · 가봉" },
+];
+const monthOptions: MonthViewOptions<Booking> = {
+  year: 2026,
+  month: 12,
+  today: "2026-12-10",
+  getItemDate: (item) => item.date,
+};
+
+export default function Schedule() {
+  const [view, setView] = useState<TimetableView>("agenda");
+  const [note, setNote] = useState("");
+
+  return (
+    <>
+      {views.map((v) => (
+        <button key={v} type="button" aria-pressed={v === view} onClick={() => setView(v)}>
+          {v}
+        </button>
+      ))}
+      <output>{note}</output>
+      <ElasticTimetable
+        view={view}
+        items={items}
+        columns={columns}
+        start="09:00"
+        end="18:00"
+        step={30}
+        monthOptions={monthOptions}
+        onItemClick={(item) => setNote(item.title)}
+        onMonthDayClick={(day) => setNote(`${day.date}: ${day.entries.length}`)}
+      />
+    </>
+  );
+}
+```
+
+### Vue
+
+```vue
+<script setup lang="ts">
+import "@blueheartsworkshop/elastic-timetable-vue/styles.css";
+import {
+  ElasticTimetable,
+  type MonthGridDay,
+  type MonthViewOptions,
+  type TimetableItem,
+  type TimetableView,
+} from "@blueheartsworkshop/elastic-timetable-vue";
+import { ref } from "vue";
+
+interface Booking extends TimetableItem {
+  readonly title: string;
+  readonly date: string;
+}
+
+const views: TimetableView[] = ["timetable", "agenda", "board", "month"];
+const columns = [
+  { id: "a", label: "A 스튜디오" },
+  { id: "b", label: "B 스튜디오" },
+];
+const items: Booking[] = [
+  { id: "1", column: "a", date: "2026-12-10", start: "09:00", end: "09:40", title: "김 · 프로필", groupId: "vip" },
+  { id: "2", column: "b", date: "2026-12-10", start: "09:30", end: "10:10", title: "박 · 가족", groupId: "vip" },
+  { id: "3", column: "a", date: "2026-12-18", start: "10:00", end: "10:30", title: "최 · 가봉" },
+];
+const monthOptions: MonthViewOptions = {
+  year: 2026,
+  month: 12,
+  today: "2026-12-10",
+  getItemDate: (item) => (item as Booking).date,
+};
+
+const view = ref<TimetableView>("agenda");
+const note = ref("");
+const onItemClick = (item: TimetableItem) => (note.value = (item as Booking).title);
+const onDayClick = (day: MonthGridDay) => (note.value = `${day.date}: ${day.entries.length}`);
+</script>
+
+<template>
+  <button v-for="v in views" :key="v" type="button" :aria-pressed="v === view" @click="view = v">
+    {{ v }}
+  </button>
+  <output>{{ note }}</output>
+  <ElasticTimetable
+    :view="view"
+    :items="items"
+    :columns="columns"
+    start="09:00"
+    end="18:00"
+    :step="30"
+    :month-options="monthOptions"
+    @item-click="onItemClick"
+    @month-day-click="onDayClick"
+  />
+</template>
+```
+
+### Svelte
+
+```svelte
+<script lang="ts">
+  import "@blueheartsworkshop/elastic-timetable-svelte/styles.css";
+  import {
+    ElasticTimetable,
+    type MonthViewOptions,
+    type TimetableItem,
+    type TimetableView,
+  } from "@blueheartsworkshop/elastic-timetable-svelte";
+
+  interface Booking extends TimetableItem {
+    readonly title: string;
+    readonly date: string;
+  }
+
+  const views: TimetableView[] = ["timetable", "agenda", "board", "month"];
+  const columns = [
+    { id: "a", label: "A 스튜디오" },
+    { id: "b", label: "B 스튜디오" },
+  ];
+  const items: Booking[] = [
+    { id: "1", column: "a", date: "2026-12-10", start: "09:00", end: "09:40", title: "김 · 프로필", groupId: "vip" },
+    { id: "2", column: "b", date: "2026-12-10", start: "09:30", end: "10:10", title: "박 · 가족", groupId: "vip" },
+    { id: "3", column: "a", date: "2026-12-18", start: "10:00", end: "10:30", title: "최 · 가봉" },
+  ];
+  const monthOptions: MonthViewOptions<Booking> = {
+    year: 2026,
+    month: 12,
+    today: "2026-12-10",
+    getItemDate: (item) => item.date,
+  };
+
+  let view = $state<TimetableView>("agenda");
+  let note = $state("");
+</script>
+
+{#each views as v (v)}
+  <button type="button" aria-pressed={v === view} onclick={() => (view = v)}>{v}</button>
+{/each}
+<output>{note}</output>
+<ElasticTimetable
+  {view}
+  {items}
+  {columns}
+  start="09:00"
+  end="18:00"
+  step={30}
+  {monthOptions}
+  onItemClick={(item) => (note = (item as Booking).title)}
+  onMonthDayClick={(day) => (note = `${day.date}: ${day.entries.length}`)}
+/>
+```
+
+### Web Component
+
+```html
+<div id="views">
+  <button type="button" data-view="timetable">timetable</button>
+  <button type="button" data-view="agenda">agenda</button>
+  <button type="button" data-view="board">board</button>
+  <button type="button" data-view="month">month</button>
+</div>
+<output id="note"></output>
+<elastic-timetable view="agenda" start="09:00" end="18:00" step="30"></elastic-timetable>
+```
+
+```ts
+import "@blueheartsworkshop/elastic-timetable-wc/styles.css";
+import {
+  defineElasticTimetableElement,
+  type ElasticTimetableElement,
+  type TimetableItem,
+} from "@blueheartsworkshop/elastic-timetable-wc";
+
+interface Booking extends TimetableItem {
+  readonly title: string;
+  readonly date: string;
+}
+
+defineElasticTimetableElement();
+
+const table = document.querySelector<ElasticTimetableElement>("elastic-timetable")!;
+const note = document.querySelector<HTMLOutputElement>("#note")!;
+const items: Booking[] = [
+  { id: "1", column: "a", date: "2026-12-10", start: "09:00", end: "09:40", title: "김 · 프로필", groupId: "vip" },
+  { id: "2", column: "b", date: "2026-12-10", start: "09:30", end: "10:10", title: "박 · 가족", groupId: "vip" },
+  { id: "3", column: "a", date: "2026-12-18", start: "10:00", end: "10:30", title: "최 · 가봉" },
+];
+
+table.columns = [
+  { id: "a", label: "A 스튜디오" },
+  { id: "b", label: "B 스튜디오" },
+];
+table.items = items;
+table.monthOptions = {
+  year: 2026,
+  month: 12,
+  today: "2026-12-10",
+  getItemDate: (item) => (item as Booking).date,
+};
+
+table.addEventListener("et-item-click", (event) => {
+  note.textContent = (event.detail.item as Booking).title;
+});
+table.addEventListener("et-month-day-click", (event) => {
+  const { day } = event.detail;
+  note.textContent = `${day.date}: ${day.entries.length}`;
+});
+
+document.querySelector("#views")!.addEventListener("click", (event) => {
+  const view = (event.target as HTMLElement).dataset.view;
+  if (view) table.setAttribute("view", view);
+});
+```
+
+Web Component는 각 뷰를 내부 요소에 렌더링하므로 `<elastic-timetable>`에 붙인 클래스가 뷰 루트에 복사되지 않습니다. 테마 클래스는 호스트에 붙여도 동작합니다. [멀티뷰 테마](./theming.ko.md#멀티뷰-테마)를 참고하세요.
+
 ## Vue 3.5+
 
 ### 설치

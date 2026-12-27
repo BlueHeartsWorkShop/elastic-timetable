@@ -100,6 +100,23 @@ const columns = [
 
 Full props, keyboard shortcuts, accessibility, RTL, print, and core API: [React component API](https://blueheartsworkshop.github.io/elastic-timetable/docs/api).
 
+### Multi-view
+
+Set `view` to `timetable` (default), `agenda`, `board`, or `month`. Configure the calendar with `monthOptions`. By default, month view groups items by the ISO date (`YYYY-MM-DD`) in `item.column`. Pass the `onMonthDayClick(day, info)` callback to make day numbers interactive.
+
+```tsx
+<ElasticTimetable
+  view="month"
+  items={[{ id: "session", column: "2026-12-10", start: "09:00", end: "09:30" }]}
+  columns={[]}
+  start="00:00"
+  end="24:00"
+  step={60}
+  monthOptions={{ year: 2026, month: 12, weekStartsOn: 1 }}
+  onMonthDayClick={(day) => console.log(day.date)}
+/>;
+```
+
 ### Theming
 
 Plain CSS customized with `--et-*` variables on `.et` or any ancestor. Follows the OS color scheme by default; override with `et--light` / `et--dark` or `--et-color-scheme: light | dark`.

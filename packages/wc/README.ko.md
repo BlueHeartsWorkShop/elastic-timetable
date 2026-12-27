@@ -38,6 +38,21 @@ HTML 속성으로 지정할 수 있는 옵션은 다음과 같습니다.
 이벤트 기반 기능을 활성화하려면 해당 콜백 프로퍼티를 설정하거나 `<elastic-timetable>`에 리스너를 직접 등록하세요.
 상위 요소에서 이벤트를 위임받으려면 먼저 이 방식으로 기능을 활성화해야 합니다. 활성화된 기능의 커스텀 이벤트는 버블링을 통해 상위 요소에도 전달됩니다.
 
+## 멀티뷰
+
+`view`는 `timetable`(기본값), `agenda`, `board`, `month`를 지원합니다. 월간 뷰는 `monthOptions`로 설정하며, 기본적으로 `item.column`의 ISO 날짜(`YYYY-MM-DD`)로 일정을 묶습니다. 날짜 버튼을 사용하려면 기존 `timetable` 요소에 `onMonthDayClick(day, info)`를 설정하거나 `et-month-day-click`을 직접 수신합니다. 이벤트의 `detail`은 `{ day, info }`입니다.
+
+```js
+Object.assign(timetable, {
+  view: "month",
+  items: [{ id: "session", column: "2026-12-10", start: "09:00", end: "09:30" }],
+  monthOptions: { year: 2026, month: 12, weekStartsOn: 1 },
+});
+timetable.addEventListener("et-month-day-click", ({ detail }) => {
+  console.log(detail.day.date);
+});
+```
+
 ## 상단 고정 항목 옵션
 
 - `pinnedTopItemClassName(item)`은 상단 고정 카드에 추가할 CSS 클래스를 반환합니다.

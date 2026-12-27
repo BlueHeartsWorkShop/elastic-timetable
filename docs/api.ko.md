@@ -65,19 +65,23 @@ const columns = [
 
 ### 데이터와 시간 축
 
-| Prop            | 타입                  | 기본값               | 설명                                                               |
-| --------------- | --------------------- | -------------------- | ------------------------------------------------------------------ |
-| `items`         | `TimetableItem[]`     | —                    | `{ id, column, start, end, order? }` 및 사용자 필드                |
-| `columns`       | `ColumnDef[]`         | —                    | `{ id, label?, width?, minWidth?, pinned?: ColumnPin, children? }` |
-| `start` / `end` | `TimeInput`           | —                    | 표시 시간 범위 (`end` 미포함)                                      |
-| `step`          | `number`              | —                    | 한 행의 간격(분)                                                   |
-| `mode`          | `"start" \| "repeat"` | `"start"`            | 여러 행에 걸친 일정 표시 방식                                      |
-| `minLines`      | `number`              | `1`                  | 행별 최소 줄 수                                                    |
-| `maxBarLanes`   | `number`              | `Infinity`           | `"start"` 모드 열당 최대 막대 레인 수 (`0`이면 숨김)               |
-| `nextDayColumn` | `NextDayColumnOption` | 다음 그룹 같은 위치  | 밤샘 일정이 이어질 열을 지정하는 함수. `false`는 이월을 끕니다.    |
-| `now`           | `TimeInput \| null`   | —                    | 현재 시각이 포함된 행 강조                                         |
-| `nowIndicator`  | `"row" \| "line"`     | `"row"`              | 행 배경 강조(`"row"`) 또는 비례 가로선(`"line"`) 표시              |
-| `timeAdapter`   | `TimeAdapter`         | `defaultTimeAdapter` | 시간 입력을 파싱하고 기본 시간 라벨과 범위를 포맷합니다.           |
+| Prop                  | 타입                                                              | 기본값                           | 설명                                                               |
+| --------------------- | ----------------------------------------------------------------- | -------------------------------- | ------------------------------------------------------------------ |
+| `items`               | `TimetableItem[]`                                                 | —                                | `{ id, column, start, end, order? }` 및 사용자 필드                |
+| `columns`             | `ColumnDef[]`                                                     | —                                | `{ id, label?, width?, minWidth?, pinned?: ColumnPin, children? }` |
+| `view`                | `TimetableView` (`"timetable" \| "agenda" \| "board" \| "month"`) | `"timetable"`                    | 표시 방식을 선택합니다.                                            |
+| `includeEmptyColumns` | `boolean`                                                         | 아젠다 `false`, 보드 `true`      | 아젠다 또는 보드에 항목이 0개인 열을 포함합니다.                   |
+| `monthOptions`        | `MonthViewOptions<T>`                                             | `undefined` (필드별 기본값 적용) | 월간 뷰를 설정합니다.                                              |
+| `onMonthDayClick`     | `(day: MonthGridDay<T>, info: ItemActionInfo) => void`            | `undefined`                      | 월간 뷰의 날짜 숫자를 실행할 수 있게 합니다.                       |
+| `start` / `end`       | `TimeInput`                                                       | —                                | 표시 시간 범위 (`end` 미포함)                                      |
+| `step`                | `number`                                                          | —                                | 한 행의 간격(분)                                                   |
+| `mode`                | `"start" \| "repeat"`                                             | `"start"`                        | 여러 행에 걸친 일정 표시 방식                                      |
+| `minLines`            | `number`                                                          | `1`                              | 행별 최소 줄 수                                                    |
+| `maxBarLanes`         | `number`                                                          | `Infinity`                       | `"start"` 모드 열당 최대 막대 레인 수 (`0`이면 숨김)               |
+| `nextDayColumn`       | `NextDayColumnOption`                                             | 다음 그룹 같은 위치              | 밤샘 일정이 이어질 열을 지정하는 함수. `false`는 이월을 끕니다.    |
+| `now`                 | `TimeInput \| null`                                               | —                                | 현재 시각이 포함된 행 강조                                         |
+| `nowIndicator`        | `"row" \| "line"`                                                 | `"row"`                          | 행 배경 강조(`"row"`) 또는 비례 가로선(`"line"`) 표시              |
+| `timeAdapter`         | `TimeAdapter`                                                     | `defaultTimeAdapter`             | 시간 입력을 파싱하고 기본 시간 라벨과 범위를 포맷합니다.           |
 
 멤버와 레시피는 [시간 표기와 `TimeAdapter`](#시간-표기와-timeadapter)를 참고하세요.
 
@@ -102,7 +106,7 @@ const columns = [
 | `renderColumnFooter`        | `(column: LeafColumn, meta: ColumnHeaderMeta) => ReactNode` | —                            | 리프 열별 하단 고정 요약 푸터 셀 렌더러                                                 |
 | `columnFooterLabel`         | `string`                                                    | `"Summary"` (sr-only)        | `.et-row--footer` 행 머리글 텍스트                                                      |
 
-> **주의:** 상호작용 모드(`onItemClick`, `onItemMove` 등)에서는 카드 자체가 `<button>`으로 렌더링됩니다. `renderItem` 안에 `<button>`이나 `<a href>` 같은 대화형 요소를 중첩하지 말고, 보조 액션이나 메뉴는 `onItemClick`과 `onItemContextMenu`로 여세요.
+> **주의:** `view="timetable"`의 상호작용 모드(`onItemClick`, `onItemMove` 등)에서는 카드 자체가 `<button>`으로 렌더링됩니다. `renderItem` 안에 `<button>`이나 `<a href>` 같은 대화형 요소를 중첩하지 말고, 보조 액션이나 메뉴는 `onItemClick`과 `onItemContextMenu`로 여세요.
 
 ### 상호작용과 편집
 
@@ -152,9 +156,78 @@ const columns = [
 | `timeColumnLabel`     | `string`                     | `messages.timeColumnLabel`  | 좌상단 코너 헤더의 스크린리더 텍스트                                                  |
 | `aria-label`          | `string`                     | `messages.tableLabel`       | 표 전체의 접근 가능한 이름                                                            |
 
+### 멀티뷰 다국어 메시지
+
+네 키는 영어(`enMessages`), 한국어(`koMessages`), 일본어(`jaMessages`), 아랍어(`arMessages`) 번들에 모두 있습니다. 일부 키만 덮어쓰면 나머지는 영어 기본값을 사용합니다. 방향과 시간 표기는 [아랍어와 RTL](#아랍어와-rtl)을 참고하세요.
+
+| `TimetableMessages` 키 | 타입                                                                | 영어 기본값                                         | 용도                                                                                            |
+| ---------------------- | ------------------------------------------------------------------- | --------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `emptyState`           | `string`                                                            | `"No scheduled items"`                              | 아젠다와 보드에서 그룹이 없거나 표시되는 그룹에 항목이 없을 때의 문구입니다.                    |
+| `carriedOverLabel`     | `string`                                                            | `"Continued"`                                       | 아젠다와 보드에서 자정을 넘어 이어진 항목에 붙는 배지입니다.                                    |
+| `moreItemsLabel`       | `(count: number) => string`                                         | `"+N more"`                                         | 월간 뷰의 더보기 버튼 문구입니다. 현재 숨겨진 항목 수를 인자로 받습니다.                        |
+| `monthWeekdays`        | `readonly [string, string, string, string, string, string, string]` | `["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]` | 일요일부터 토요일까지 인덱싱한 월간 요일 헤더입니다. `monthOptions.weekdayLabels`가 우선합니다. |
+
+## 멀티뷰 (아젠다, 보드, 월간)
+
+`view`로 표시 방식을 선택합니다. 네 가지 값은 모두 같은 일정 데이터 형태를 사용합니다. React에서는 `start`, `end`, `step`이 필수 prop입니다. 대체 뷰 세 가지는 시간 정규화에 `start`와 `end`를 사용하며 `step` 단위로 행을 나누지 않습니다.
+
+| 뷰            | 렌더링                                                                                                                                                                                          |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `"timetable"` | 표준 렌더링·편집·키보드 탐색 규칙을 적용하는 기본 탄력 시간표입니다.                                                                                                                            |
+| `"agenda"`    | [`computeAgenda`](#computeagenda-api)로 열별로 묶은 세로 목록입니다. 각 헤더에 열 이름과 항목 수를 표시합니다. 기본적으로 빈 열은 생략합니다.                                                   |
+| `"board"`     | 같은 그룹, 정렬 순서, 항목 수를 사용하며 열을 가로로 나란히 배치하고 공간에 맞춰 줄바꿈합니다. 기본적으로 빈 열을 표시합니다.                                                                   |
+| `"month"`     | [`computeMonthGrid`](#computemonthgrid-api)로 구성한 7열, 4~6주 달력입니다. 첫 주와 마지막 주의 빈자리는 대상 월 바깥 날짜로 채웁니다. 표시되는 각 항목에는 시간 범위와 일정 텍스트가 나옵니다. |
+
+아젠다와 보드는 `nextDayColumn`과 `collapsedGroupIds`를 적용합니다. 자정을 넘어 이어진 항목은 표시되는 열의 항목 수에 포함되며 `messages.carriedOverLabel` 배지가 붙습니다. 그룹이 없으면 `messages.emptyState`를 한 번 표시하고, 빈 그룹이 표시되는 경우에는 각 빈 그룹 안에 표시합니다. 월간 뷰에서는 날짜 해석 함수가 일정이 속할 셀을 결정하며, 자정을 넘긴 일정도 해당 날짜에 남습니다.
+
+React의 대체 뷰는 `getItemText`(문자열인 `item.title`이 있으면 해당 값, 아니면 `item.id`), `itemClassName`, 선택 스타일용 `selectedIds`, 호버·포커스 연동용 `groupId`를 사용합니다. `onItemClick`과 `onItemDoubleClick`을 지원합니다. 두 콜백은 표시된 열 ID(월간 뷰에서는 ISO 날짜), 자정 넘김 플래그(월간 뷰에서는 `false`), 자리표시자 격자 좌표(`columnIndex: 0`, `row: 0`, `rowSpan: 1`, `line: 0`)를 담은 합성 `CardPlacement`를 받습니다. 팝오버 위치를 지정할 때는 `info.anchor`를 사용하세요. 시간표의 `renderItem`과 격자 편집 훅은 `"timetable"`에 적용됩니다. 마크업과 키보드 동작은 [멀티뷰 렌더링 규칙](./behavior.ko.md#멀티뷰-렌더링-v22v26)을 참고하세요.
+
+### `MonthViewOptions<T>`
+
+모든 필드는 선택 사항이며 읽기 전용입니다. 내보내는 타입의 `T`는 `TimetableItem`을 확장하며 기본 타입도 `TimetableItem`입니다.
+
+| 필드              | 타입                               | 기본값                   | 동작                                                                                                                                                                                                                      |
+| ----------------- | ---------------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `year`            | `number`                           | 추론                     | 대상 연도입니다. `1`부터 `9999`까지의 정수로 검증합니다. [추론과 날짜 처리](#computemonthgrid-api)를 참고하세요.                                                                                                          |
+| `month`           | `number`                           | 추론                     | 대상 월입니다. `1`(1월)부터 `12`(12월)까지의 정수로 검증합니다.                                                                                                                                                           |
+| `weekStartsOn`    | `0 \| 1`                           | `0`                      | 논리적 첫 열에 일요일(`0`) 또는 월요일(`1`)을 배치합니다.                                                                                                                                                                 |
+| `today`           | `string`                           | `undefined`              | 정확히 일치할 때 오늘로 표시할 ISO 날짜입니다. 화면에 표시되는 대상 월 바깥 날짜에도 적용됩니다. 생략하면 오늘 표시가 붙는 셀이 없습니다.                                                                                 |
+| `maxVisibleItems` | `number`                           | `3`                      | 날짜별 초기 표시 항목 수입니다. 양의 정수로 개수를 제한하고 `0`으로 모든 항목을 표시할 수 있습니다. 값이 0보다 크고 항목 수보다 작을 때 제한을 적용합니다. 렌더러는 값을 `slice(0, maxVisibleItems)`에 그대로 전달합니다. |
+| `weekdayLabels`   | `readonly string[]`                | `messages.monthWeekdays` | 월요일 시작 주에도 일요일(`0`)부터 토요일(`6`) 순으로 라벨 일곱 개를 지정합니다. 배열에 없는 인덱스는 빈 문자열로 렌더링합니다.                                                                                           |
+| `getItemDate`     | `(item: T) => string \| undefined` | `item.column`            | ISO 날짜를 구합니다. 함수를 지정하면 매핑되지 않은 일정을 나타내는 `undefined`도 그대로 사용합니다.                                                                                                                       |
+
+**날짜 선택과 초과 항목.** `onMonthDayClick`을 지정하면 빈 날짜와 대상 월 바깥 날짜를 포함한 모든 셀의 날짜 숫자가 버튼이 됩니다. 콜백은 숨겨진 일정까지 모두 담은 `MonthGridDay<T>`와 날짜 숫자 버튼의 `ItemActionInfo`를 받습니다. React에서는 키보드로 버튼을 실행해도 네이티브 클릭이 `via: "pointer"`와 뷰포트 좌표를 전달합니다. 콜백을 생략하면 날짜 숫자는 정적 텍스트입니다. 별도의 `+N more` 버튼은 숨긴 개수로 `messages.moreItemsLabel(N)`을 호출해 라벨을 만들고 해당 날짜의 셀 안에서 항목을 펼칩니다. `onMonthDayClick` 지정 여부와 관계없이 동작하며 전체 항목이 표시되면 버튼이 사라집니다. 날짜 숫자 콜백과 내장 펼치기 기능은 서로 독립적입니다.
+
+이 예에서 12월 10일에는 처음에 일정 하나가 표시됩니다. 더보기 버튼을 누르면 두 번째 일정이 표시됩니다. 날짜 숫자를 누르면 날짜, 전체 일정 수, 버튼 요소가 콘솔에 출력됩니다.
+
+```tsx
+import { ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-react";
+import "@blueheartsworkshop/elastic-timetable-react/styles.css";
+
+const items = [
+  { id: "1", column: "2026-12-10", start: "09:00", end: "10:00", title: "Studio setup" },
+  { id: "2", column: "2026-12-10", start: "10:00", end: "11:00", title: "Portrait session" },
+];
+
+export default function BookingCalendar() {
+  return (
+    <ElasticTimetable
+      view="month"
+      items={items}
+      columns={[]}
+      start="00:00"
+      end="24:00"
+      step={60}
+      monthOptions={{ year: 2026, month: 12, weekStartsOn: 1, today: "2026-12-10", maxVisibleItems: 1 }}
+      onMonthDayClick={(day, info) => console.log(day.date, day.entries.length, info.anchor)}
+    />
+  );
+}
+```
+
 ## 키보드와 스크린리더
 
-클릭·편집 핸들러가 없으면 `role="table"`로 렌더링됩니다. `onItemClick`, `onItemMove`, `onCellClick` 등 상호작용 핸들러가 있으면 단일 탭 정지 `role="grid"`(roving tabindex)로 전환됩니다.
+`view="timetable"`에서 클릭·편집 핸들러가 없으면 `role="table"`로 렌더링됩니다. `onItemClick`, `onItemMove`, `onCellClick` 등 상호작용 핸들러가 있으면 단일 탭 정지 `role="grid"`(roving tabindex)로 전환됩니다.
 
 ### 단축키
 
@@ -573,7 +646,7 @@ for (const p of layout.placements) {
 - **실행 취소 헬퍼 (`@blueheartsworkshop/elastic-timetable`)**: `createScheduleHistory`, `historyKeyAction`, `applyItemChange`.
 - **시간·메시지 헬퍼 (`@blueheartsworkshop/elastic-timetable`)**: `createIntlTimeAdapter`, `createTemporalTimeAdapter`, `temporalToMinutes`, `TemporalTimeLike`, `TemporalTimeAdapterOptions`, `resolveTimeAdapter`, `defaultTimeAdapter`, `enMessages`, `koMessages`, `jaMessages`, `arMessages`.
 - **열 리사이즈·순서 변경 헬퍼 (`@blueheartsworkshop/elastic-timetable`)**: `DEFAULT_COLUMN_RESIZE_MIN`, `DEFAULT_COLUMN_RESIZE_STEP`, `DEFAULT_COLUMN_RESIZE_LARGE_STEP`, `clampColumnWidth`, `computeResizedWidth`, `applyColumnResize`, `findReorderableSiblings`, `computeColumnReorderTarget`, `buildColumnReorder`, `applyColumnReorder`, `resolveColumnDropResult`.
-- **인덱스·아젠다 헬퍼 (`@blueheartsworkshop/elastic-timetable`)**: `createIntervalIndex`, `IntervalIndex`, `IntervalIndexEntry`, `IntervalIndexOptions`, `computeAgenda`, `AgendaEntry`, `AgendaGroup`, `AgendaResult`, `ComputeAgendaOptions`.
+- **인덱스·아젠다·월간 뷰 헬퍼 (`@blueheartsworkshop/elastic-timetable`)**: `createIntervalIndex`, `IntervalIndex`, `IntervalIndexEntry`, `IntervalIndexOptions`, `computeAgenda`, `AgendaEntry`, `AgendaGroup`, `AgendaResult`, `ComputeAgendaOptions`, `computeMonthGrid`, `MonthGridEntry`, `MonthGridDay`, `MonthGridWeek`, `MonthGridResult`, `ComputeMonthGridOptions`, `MonthViewOptions`, `TimetableView`.
 - **선택·일괄 이동·겹침 탐지 헬퍼 (`@blueheartsworkshop/elastic-timetable`)**: `findOverlappingItems`, `normalizeSelectedIds`, `orderedItemIds`, `computeNextSelection`, `collectBatchMembers`, `clampBatchTarget`, `buildBatchMove`, `applyItemsMove`, `computeGuardedCanDropBatch`.
 - **범위·접기·현재선 헬퍼 (`@blueheartsworkshop/elastic-timetable`)**: `collapsedRangeKey`, `resolveBackgroundRanges`, `composeCellDisabled`, `computeCollapsedRanges`, `defaultCollapsedRangeLabel`, `computeNowIndicator`.
 - **React (`@blueheartsworkshop/elastic-timetable-react`)**: `ElasticTimetableProps`, `ElasticTimetableHandle`, `ScrollToOptions`, `ItemChangeEvent`, `ResizeEdges` (`"end" | "start" | "both"`), `DropResult` (`boolean | string`), `DragMessage`, `RangeSelectEvent`, `ExternalDropEvent`, `CellInfo`, `RenderItemContext`, `ItemActionInfo`.
@@ -852,6 +925,97 @@ for (const { column, entries } of groups) {
   console.log(column.label);
   for (const entry of entries) console.log(`${entry.timeLabel} ${entry.item.id}`);
 }
+```
+
+## `computeMonthGrid` API
+
+`computeMonthGrid(items, columns = [], options = {})`는 의존성 없는 월간 달력 뷰 모델입니다. 앞뒤 날짜를 포함해 7열, 4~6주의 온전한 주를 만들고 일정을 날짜별로 묶습니다. 함수와 아래 타입 다섯 개는 모두 `@blueheartsworkshop/elastic-timetable`에서 가져옵니다.
+
+```ts
+export function computeMonthGrid<T extends TimetableItem = TimetableItem>(
+  items: readonly T[],
+  columns?: readonly ColumnDef[],
+  options?: ComputeMonthGridOptions<T>,
+): MonthGridResult<T>;
+
+export interface ComputeMonthGridOptions<T extends TimetableItem = TimetableItem> {
+  readonly year?: number;
+  readonly month?: number;
+  readonly weekStartsOn?: 0 | 1;
+  readonly today?: string;
+  readonly start?: TimeInput;
+  readonly end?: TimeInput;
+  readonly timeAdapter?: TimeAdapter;
+  readonly getItemDate?: (item: T) => string | undefined;
+}
+
+export interface MonthGridResult<T extends TimetableItem = TimetableItem> {
+  readonly year: number;
+  readonly month: number;
+  readonly weekStartsOn: 0 | 1;
+  readonly weekdays: readonly number[];
+  readonly weeks: readonly MonthGridWeek<T>[];
+  readonly skipped: readonly SkippedItem[];
+}
+
+export interface MonthGridWeek<T extends TimetableItem = TimetableItem> {
+  readonly weekIndex: number;
+  readonly days: readonly MonthGridDay<T>[];
+}
+
+export interface MonthGridDay<T extends TimetableItem = TimetableItem> {
+  readonly date: string;
+  readonly year: number;
+  readonly month: number;
+  readonly day: number;
+  readonly dayOfWeek: number;
+  readonly isCurrentMonth: boolean;
+  readonly isToday: boolean;
+  readonly entries: readonly MonthGridEntry<T>[];
+}
+
+export interface MonthGridEntry<T extends TimetableItem = TimetableItem> {
+  readonly item: T;
+  readonly date: string;
+  readonly start: number;
+  readonly end: number;
+  readonly timeLabel: string;
+}
+```
+
+### 옵션과 날짜 추론
+
+명시한 `year`와 `month`는 각각 우선합니다. 둘 중 하나라도 생략하면 아래 순서에서 처음 발견한 유효한 날짜로 생략된 필드만 채웁니다.
+
+1. `options.today`.
+2. 입력 순서대로 확인한 열 ID. 각 최상위 열에서 자체 ID를 먼저 확인한 뒤 바로 아래 자식의 ID를 순서대로 확인합니다. 탐색은 그 깊이에서 끝납니다.
+3. 입력 순서대로 확인한 일정 날짜. `getItemDate(item)`을 지정하면 그 결과를 사용하고, 생략하면 `item.column`을 사용합니다.
+4. 실행 환경의 현재 로컬 연도와 월.
+
+`weekStartsOn`의 기본값은 일요일(`0`)입니다. 월요일부터 시작하려면 `1`을 지정합니다. 런타임에서 `1` 이외의 값은 모두 `0`으로 처리합니다. `today`의 기본값은 `undefined`입니다. 셀 날짜와 정확히 일치할 때만 오늘로 표시합니다. 현재 월을 추론의 마지막 기본값으로 사용하더라도 오늘 표시는 설정되지 않습니다.
+
+`start`와 `end`의 기본값은 분 단위로 각각 `0`과 `1440`입니다. 해석된 `timeAdapter`는 지정된 시간을 파싱하고 `timeLabel`을 포맷합니다. 기본 어댑터는 `defaultTimeAdapter`입니다. 파싱한 축 종료 시각이 시작 시각보다 이르고 지정한 `end`가 숫자 타입이 아니면 종료 시각에 `1440`을 더한 다음 범위를 검증합니다.
+
+### 매핑, 정렬, 검증
+
+- 일정 날짜는 `"2026-12-03"`처럼 0으로 자릿수를 채운 `YYYY-MM-DD` 형식의 유효한 날짜여야 합니다. 지정한 해석 함수에서 `undefined`를 반환하면 `item.column`이 유효한 날짜여도 그 일정을 건너뜁니다. 열 ID는 추론에 쓰이며 일정 날짜가 `columns`에 들어 있을 필요는 없습니다.
+- 격자의 날짜 계산은 UTC 기준입니다. 연도를 `1`~`99`로 명시하면 JavaScript의 `Date.UTC`가 셀을 만들 때 `1901`~`1999`로 해석하며, 결과의 `year`는 지정한 값을 유지합니다. 날짜 파서는 UTC 변환 후 연도가 달라지는 `0000`~`0099` 연도의 문자열을 거부합니다.
+- 유효한 날짜에는 인접 월 날짜를 포함해 격자가 생성한 어느 셀에든 일정을 넣을 수 있습니다. 날짜가 없거나 형식이 틀리거나 실제 달력에 없는 날짜이면 `{ itemId, reason: "unknown-column" }`을 반환 목록에 추가합니다. 유효한 날짜가 생성한 주 범위 밖이면 `{ itemId, reason: "out-of-range" }`를 추가합니다. `skipped`는 입력 순서를 유지합니다.
+- 축 범위는 자정을 넘긴 시간의 정규화에 쓰입니다. 축 시작보다 이른 일정 시작에 하루를 더한 값이 축 종료보다 이르면 시작과 종료를 모두 하루씩 옮깁니다. 종료가 정규화된 시작보다 이르면 종료를 하루 옮깁니다. 일정은 매핑된 날짜에 그대로 있고, 시간이 축 범위 밖이어도 정규화된 시간 범위 전체를 유지합니다.
+- 날짜별로 정규화된 시작 시각, 정규화된 종료 시각, 유한한 `order` 순서로 오름차순 정렬합니다. 시간이 같으면 `order`를 생략한 일정은 `order`를 지정한 모든 일정 뒤에 옵니다. 그다음에는 입력 순서로 동률을 해소합니다.
+- 연도가 `1`~`9999` 범위의 정수가 아니거나, 월이 `1`~`12` 범위의 정수가 아니거나, 축 범위 값이 유한하지 않거나, 정규화한 축 종료가 시작 이하면 `RangeError`가 발생합니다. 중복 일정 ID는 `Error`, 지정한 `order`가 유한하지 않으면 `RangeError`가 발생하며, 날짜 때문에 건너뛸 일정에도 적용됩니다. 축 범위와 셀에 매핑된 일정의 시간 파싱 오류는 호출자에게 전파됩니다.
+
+`MonthGridResult`는 대상 연도와 월, 표시 순서에 따른 요일 인덱스(일요일 `0`부터 토요일 `6`)를 반환합니다. 주는 날짜 순이며 `weekIndex`는 0부터 시작하고 각 주에는 날짜가 일곱 개 있습니다. 각 `MonthGridDay`는 1부터 시작하는 월과 일, 일요일부터 세는 `dayOfWeek`, 대상 월 소속 여부와 오늘 일치 여부, 정렬된 일정을 담습니다. 각 `MonthGridEntry`는 원래 일정, 셀 날짜, 정규화한 분 값, 포맷한 시간 범위를 담습니다.
+
+```ts
+import { computeMonthGrid } from "@blueheartsworkshop/elastic-timetable";
+
+const grid = computeMonthGrid([{ id: "1", column: "2026-12-01", start: "22:00", end: "02:00" }], [], {
+  weekStartsOn: 1,
+  today: "2026-12-10",
+});
+const day = grid.weeks.flatMap((week) => week.days).find(({ date }) => date === "2026-12-01");
+console.log(day?.entries[0]?.timeLabel);
 ```
 
 ## iCalendar 내보내기 (`exportToIcs`)

@@ -33,6 +33,22 @@ import type {
   TimetableLayout,
 } from "./types.js";
 
+export type TimetableView = "timetable" | "agenda" | "board" | "month";
+
+/** Display options for `view="month"` across all framework adapters. */
+export interface MonthViewOptions<T extends TimetableItem = TimetableItem> {
+  readonly year?: number;
+  readonly month?: number;
+  readonly weekStartsOn?: 0 | 1;
+  readonly today?: string;
+  /** Maximum items shown per day cell before collapsing into a `+N more` button. Defaults to `3`. */
+  readonly maxVisibleItems?: number;
+  /** Custom 7-element weekday headers ordered Sunday (`0`) through Saturday (`6`). */
+  readonly weekdayLabels?: readonly string[];
+  /** Custom ISO date (`YYYY-MM-DD`) resolver per item; defaults to `item.column`. */
+  readonly getItemDate?: (item: T) => string | undefined;
+}
+
 export interface CellInfo {
   readonly column: string;
   readonly row: number;
