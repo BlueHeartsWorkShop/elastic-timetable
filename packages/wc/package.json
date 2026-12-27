@@ -1,7 +1,7 @@
 {
   "name": "@blueheartsworkshop/elastic-timetable-wc",
   "version": "0.10.0",
-  "description": "A framework-free timetable custom element whose rows grow to stack concurrent items.",
+  "description": "Framework-free Web Component calendar and resource scheduler with a zero-dependency core. Multi-view timetable, agenda, board, and month layouts with elastic rows that expand to stack concurrent bookings and built-in WCAG accessibility support.",
   "license": "MIT",
   "author": "blueheart0 (https://github.com/blueheart0)",
   "homepage": "https://blueheartsworkshop.github.io/elastic-timetable/",
@@ -67,7 +67,19 @@
     "resource-scheduler",
     "timeline",
     "typescript",
-    "zero-dependency"
+    "zero-dependency",
+    "agenda",
+    "board",
+    "kanban",
+    "month-view",
+    "multi-view",
+    "time-grid",
+    "calendar-component",
+    "accessible",
+    "wcag",
+    "css-grid",
+    "web-component-calendar",
+    "vanilla-js"
   ],
   "repository": {
     "type": "git",

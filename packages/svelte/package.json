@@ -1,7 +1,7 @@
 {
   "name": "@blueheartsworkshop/elastic-timetable-svelte",
   "version": "0.10.0",
-  "description": "Svelte 5 timetable whose rows grow to stack concurrent items instead of squeezing them.",
+  "description": "Svelte 5 calendar component and resource scheduler. Multi-view timetable, agenda, board, and month layouts with elastic rows that expand to stack concurrent bookings and built-in WCAG accessibility support.",
   "license": "MIT",
   "author": "blueheart0 (https://github.com/blueheart0)",
   "homepage": "https://blueheartsworkshop.github.io/elastic-timetable/",
@@ -71,7 +71,20 @@
     "resource-scheduler",
     "timeline",
     "typescript",
-    "zero-dependency"
+    "zero-dependency",
+    "agenda",
+    "board",
+    "kanban",
+    "month-view",
+    "multi-view",
+    "time-grid",
+    "calendar-component",
+    "accessible",
+    "wcag",
+    "css-grid",
+    "svelte-calendar",
+    "svelte-scheduler",
+    "svelte-timetable"
   ],
   "repository": {
     "type": "git",

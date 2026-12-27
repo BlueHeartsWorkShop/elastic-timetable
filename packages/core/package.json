@@ -1,7 +1,7 @@
 {
   "name": "@blueheartsworkshop/elastic-timetable",
   "version": "0.10.0",
-  "description": "Framework-agnostic layout engine, DOM controllers, and stylesheets for elastic timetables.",
+  "description": "Zero-dependency calendar and resource scheduling engine. Multi-view timetable, agenda, board, and month layouts with elastic rows that expand to stack concurrent bookings and built-in WCAG accessibility support.",
   "license": "MIT",
   "author": "blueheart0 (https://github.com/blueheart0)",
   "homepage": "https://blueheartsworkshop.github.io/elastic-timetable/",
@@ -76,7 +76,19 @@
     "gantt",
     "typescript",
     "zero-dependency",
-    "drag-and-drop"
+    "drag-and-drop",
+    "agenda",
+    "board",
+    "kanban",
+    "month-view",
+    "multi-view",
+    "time-grid",
+    "calendar-component",
+    "accessible",
+    "wcag",
+    "css-grid",
+    "calendar-engine",
+    "headless-calendar"
   ],
   "repository": {
     "type": "git",
