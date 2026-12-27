@@ -19,6 +19,8 @@ import type {
   ItemReorderEvent,
   LayoutOptions,
   LeafColumn,
+  MonthGridDay,
+  MonthViewOptions,
   MoveToPinnedTopEvent,
   NowIndicatorMode,
   PinnedTopItem,
@@ -35,6 +37,7 @@ import type {
   TimeInput,
   TimetableItem,
   TimetableMessages,
+  TimetableView,
   VirtualizeOption,
 } from "@blueheartsworkshop/elastic-timetable";
 import { DEFAULT_VIRTUALIZE_THRESHOLD } from "@blueheartsworkshop/elastic-timetable";
@@ -70,6 +73,7 @@ export interface Callbacks {
   onPinnedTopItemMove: (event: PinnedTopMoveEvent<PinnedTopItem>) => void;
   onCollapsedRangeToggle: (range: CollapsedRangeSummary, expanded: boolean) => void;
   onCollapsedGroupIdsChange: (ids: string[]) => void;
+  onMonthDayClick: (day: MonthGridDay<TimetableItem>, info: ItemActionInfo) => void;
 }
 
 const itemDetail = (item: TimetableItem, placement: CardPlacement, info: ItemActionInfo) => ({ item, placement, info });
@@ -110,6 +114,7 @@ export const events = {
     (range: CollapsedRangeSummary, expanded: boolean) => ({ range, expanded }),
   ],
   onCollapsedGroupIdsChange: ["et-collapsed-group-ids-change", (ids: string[]) => ({ ids })],
+  onMonthDayClick: ["et-month-day-click", (day: MonthGridDay<TimetableItem>, info: ItemActionInfo) => ({ day, info })],
 } as const satisfies { [K in keyof Callbacks]: readonly [string, (...args: Parameters<Callbacks[K]>) => unknown] };
 
 export type ElasticTimetableEventMap = {
@@ -119,6 +124,9 @@ export type ElasticTimetableEventMap = {
 export interface Options extends Partial<Callbacks> {
   items: readonly TimetableItem[];
   columns: readonly ColumnDef[];
+  view?: TimetableView;
+  includeEmptyColumns?: boolean;
+  monthOptions?: MonthViewOptions<TimetableItem>;
   start: TimeInput;
   end: TimeInput;
   step: number;
@@ -251,6 +259,12 @@ export const attributes = {
     "responsive",
     (value: string) => (value === "none" || value === "snap" || value === "compact" ? value : undefined),
   ],
+  view: [
+    "view",
+    (value: string) =>
+      value === "timetable" || value === "agenda" || value === "board" || value === "month" ? value : undefined,
+  ],
+  "include-empty-columns": ["includeEmptyColumns", booleanAttribute],
 } as const;
 
 export const optionKeys = [
@@ -288,4 +302,5 @@ export const optionKeys = [
   "renderColumnFooter",
   "renderPinnedTopItem",
   "renderCollapsedRange",
+  "monthOptions",
 ] as (keyof Options)[];

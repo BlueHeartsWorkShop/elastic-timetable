@@ -65,19 +65,23 @@ const columns = [
 
 ### Data and time axis
 
-| Prop            | Type                  | Default                   | Description                                                                              |
-| --------------- | --------------------- | ------------------------- | ---------------------------------------------------------------------------------------- |
-| `items`         | `TimetableItem[]`     | —                         | `{ id, column, start, end, order? }` plus custom fields                                  |
-| `columns`       | `ColumnDef[]`         | —                         | `{ id, label?, width?, minWidth?, pinned?: ColumnPin, children? }`                       |
-| `start` / `end` | `TimeInput`           | —                         | Visible axis range (`end` exclusive)                                                     |
-| `step`          | `number`              | —                         | Row duration in minutes                                                                  |
-| `mode`          | `"start" \| "repeat"` | `"start"`                 | Multi-row item display mode                                                              |
-| `minLines`      | `number`              | `1`                       | Minimum stacked lines per row                                                            |
-| `maxBarLanes`   | `number`              | `Infinity`                | Max duration-bar lanes per column in `"start"` mode (`0` hides bars)                     |
-| `nextDayColumn` | `NextDayColumnOption` | Next group, same position | Function that maps overnight carry-over to a target column. `false` disables carry-over. |
-| `now`           | `TimeInput \| null`   | —                         | Highlights the row containing this time                                                  |
-| `nowIndicator`  | `"row" \| "line"`     | `"row"`                   | Highlights row background (`"row"`) or draws proportional line (`"line"`)                |
-| `timeAdapter`   | `TimeAdapter`         | `defaultTimeAdapter`      | Parses time inputs and formats built-in time labels and ranges.                          |
+| Prop                  | Type                                                              | Default                            | Description                                                                              |
+| --------------------- | ----------------------------------------------------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------- |
+| `items`               | `TimetableItem[]`                                                 | —                                  | `{ id, column, start, end, order? }` plus custom fields                                  |
+| `columns`             | `ColumnDef[]`                                                     | —                                  | `{ id, label?, width?, minWidth?, pinned?: ColumnPin, children? }`                       |
+| `view`                | `TimetableView` (`"timetable" \| "agenda" \| "board" \| "month"`) | `"timetable"`                      | Selects the presentation.                                                                |
+| `includeEmptyColumns` | `boolean`                                                         | `false` in agenda, `true` in board | Includes columns with zero entries in agenda or board.                                   |
+| `monthOptions`        | `MonthViewOptions<T>`                                             | `undefined` (uses field defaults)  | Configures the month view.                                                               |
+| `onMonthDayClick`     | `(day: MonthGridDay<T>, info: ItemActionInfo) => void`            | `undefined`                        | Makes month day numbers actionable.                                                      |
+| `start` / `end`       | `TimeInput`                                                       | —                                  | Visible axis range (`end` exclusive)                                                     |
+| `step`                | `number`                                                          | —                                  | Row duration in minutes                                                                  |
+| `mode`                | `"start" \| "repeat"`                                             | `"start"`                          | Multi-row item display mode                                                              |
+| `minLines`            | `number`                                                          | `1`                                | Minimum stacked lines per row                                                            |
+| `maxBarLanes`         | `number`                                                          | `Infinity`                         | Max duration-bar lanes per column in `"start"` mode (`0` hides bars)                     |
+| `nextDayColumn`       | `NextDayColumnOption`                                             | Next group, same position          | Function that maps overnight carry-over to a target column. `false` disables carry-over. |
+| `now`                 | `TimeInput \| null`                                               | —                                  | Highlights the row containing this time                                                  |
+| `nowIndicator`        | `"row" \| "line"`                                                 | `"row"`                            | Highlights row background (`"row"`) or draws proportional line (`"line"`)                |
+| `timeAdapter`         | `TimeAdapter`                                                     | `defaultTimeAdapter`               | Parses time inputs and formats built-in time labels and ranges.                          |
 
 For members and recipes, see [Time formatting and `TimeAdapter`](#time-formatting-and-timeadapter).
 
@@ -102,7 +106,7 @@ For members and recipes, see [Time formatting and `TimeAdapter`](#time-formattin
 | `renderColumnFooter`        | `(column: LeafColumn, meta: ColumnHeaderMeta) => ReactNode` | —                            | Sticky summary footer cell renderer per leaf column                                        |
 | `columnFooterLabel`         | `string`                                                    | `"Summary"` (sr-only)        | Row header text for `.et-row--footer`                                                      |
 
-> **Note:** In interactive tables (`onItemClick`, `onItemMove`, etc.), each card renders as a `<button>`. Do not nest `<button>` or `<a href>` inside `renderItem`; open menus or secondary actions via `onItemClick` and `onItemContextMenu` instead.
+> **Note:** In interactive `view="timetable"` tables (`onItemClick`, `onItemMove`, etc.), each card renders as a `<button>`. Do not nest `<button>` or `<a href>` inside `renderItem`; open menus or secondary actions via `onItemClick` and `onItemContextMenu` instead.
 
 ### Interaction and editing
 
@@ -152,9 +156,78 @@ For members and recipes, see [Time formatting and `TimeAdapter`](#time-formattin
 | `timeColumnLabel`     | `string`                     | `messages.timeColumnLabel` | Screen-reader label for the top-left corner header                                               |
 | `aria-label`          | `string`                     | `messages.tableLabel`      | Accessible name of the table                                                                     |
 
+### Multi-view localization messages
+
+All four keys are available in English (`enMessages`), Korean (`koMessages`), Japanese (`jaMessages`), and Arabic (`arMessages`). Partial overrides merge onto English. See [Arabic and RTL](#arabic-and-rtl) for direction and time formatting.
+
+| `TimetableMessages` key | Type                                                                | English default                                     | Use                                                                                                   |
+| ----------------------- | ------------------------------------------------------------------- | --------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `emptyState`            | `string`                                                            | `"No scheduled items"`                              | Agenda and board empty state for a view with no groups or a displayed group with no entries.          |
+| `carriedOverLabel`      | `string`                                                            | `"Continued"`                                       | Agenda and board badge for a carried-over entry.                                                      |
+| `moreItemsLabel`        | `(count: number) => string`                                         | `"+N more"`                                         | Month overflow button text. The argument is the number of currently hidden entries.                   |
+| `monthWeekdays`         | `readonly [string, string, string, string, string, string, string]` | `["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]` | Month weekday headers indexed Sunday through Saturday. `monthOptions.weekdayLabels` takes precedence. |
+
+## Multi-view (agenda, board, month)
+
+`view` selects the presentation. All four values use the same item shape. `start`, `end`, and `step` remain required React props. The three alternate views use `start` and `end` for time normalization and have no step-based rows.
+
+| View          | Rendering                                                                                                                                                                                                                   |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `"timetable"` | Default elastic time grid with the standard timetable rendering, editing, and keyboard navigation rules.                                                                                                                    |
+| `"agenda"`    | Vertical lists grouped by column via [`computeAgenda`](#computeagenda-api). Each header shows the column label and entry count. Empty columns are omitted by default.                                                       |
+| `"board"`     | The same groups, order, and entry counts in side-by-side columns that wrap as space requires. Empty columns are shown by default.                                                                                           |
+| `"month"`     | Calendar with seven day columns and four to six weeks via [`computeMonthGrid`](#computemonthgrid-api). Dates outside the target month fill the first and last weeks. Each visible entry shows its time range and item text. |
+
+Agenda and board honor `nextDayColumn` and `collapsedGroupIds`. A carried-over entry is counted in the column where it appears and has a `messages.carriedOverLabel` badge. `messages.emptyState` appears once if there are no groups, or inside each empty group that is shown. In month view, the date resolver determines the day cell and overnight entries stay on that date.
+
+React's alternate views use `getItemText` (a string `item.title` if present, otherwise `item.id`), `itemClassName`, `selectedIds` for styling, and `groupId` for linked hover and focus. They support `onItemClick` and `onItemDoubleClick`. These callbacks receive a synthetic `CardPlacement` with the rendered column ID (the ISO date in month view), the entry's carry-over flag (`false` in month view), and placeholder grid coordinates (`columnIndex: 0`, `row: 0`, `rowSpan: 1`, `line: 0`). Use `info.anchor` to position a popover. The timetable's `renderItem` and grid editing hooks apply to `"timetable"`. See the [multi-view rendering rules](./behavior.md#multi-view-rendering-v22v26) for markup and keyboard behavior.
+
+### `MonthViewOptions<T>`
+
+All fields are optional and readonly. `T` extends `TimetableItem` and defaults to `TimetableItem` on the exported type.
+
+| Field             | Type                               | Default                  | Effect                                                                                                                                                                                                                                                            |
+| ----------------- | ---------------------------------- | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `year`            | `number`                           | Inferred                 | Target year, validated as an integer from `1` through `9999`. See [inference and date handling](#computemonthgrid-api).                                                                                                                                           |
+| `month`           | `number`                           | Inferred                 | Target month, validated as an integer from `1` (January) through `12` (December).                                                                                                                                                                                 |
+| `weekStartsOn`    | `0 \| 1`                           | `0`                      | Sunday (`0`) or Monday (`1`) in the first logical column.                                                                                                                                                                                                         |
+| `today`           | `string`                           | `undefined`              | ISO date to mark as today by exact match, including a displayed date outside the target month. Omission leaves every cell unmarked.                                                                                                                               |
+| `maxVisibleItems` | `number`                           | `3`                      | Initial number of visible entries per date. Use a positive integer for a cutoff or `0` to show all entries. The cutoff applies when the value is greater than zero and less than the entry count. The renderer passes it directly to `slice(0, maxVisibleItems)`. |
+| `weekdayLabels`   | `readonly string[]`                | `messages.monthWeekdays` | Supply seven labels indexed Sunday (`0`) through Saturday (`6`), even for a Monday-first week. Missing indices in a supplied array render as empty strings.                                                                                                       |
+| `getItemDate`     | `(item: T) => string \| undefined` | `item.column`            | Resolves an ISO date. When supplied, its return value is used directly, including `undefined` for an unmapped item.                                                                                                                                               |
+
+**Date actions and overflow.** With `onMonthDayClick`, the day number is a button in every cell, including empty and outside-month cells. Its callback gets the full `MonthGridDay<T>` with all entries, including hidden entries, plus `ItemActionInfo` for the day-number button. In React this native click reports `via: "pointer"` and viewport coordinates even when a keyboard activates the button. Without the callback, the number is static text. The separate `+N more` button uses `messages.moreItemsLabel(N)` for the hidden count and expands that date inline. It works with or without `onMonthDayClick` and disappears once all entries are visible. The date-number callback and the built-in expansion are independent.
+
+In this example, December 10 initially shows one item. The overflow button reveals the second item. Activating the day number logs the date, the full count, and the button element.
+
+```tsx
+import { ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-react";
+import "@blueheartsworkshop/elastic-timetable-react/styles.css";
+
+const items = [
+  { id: "1", column: "2026-12-10", start: "09:00", end: "10:00", title: "Studio setup" },
+  { id: "2", column: "2026-12-10", start: "10:00", end: "11:00", title: "Portrait session" },
+];
+
+export default function BookingCalendar() {
+  return (
+    <ElasticTimetable
+      view="month"
+      items={items}
+      columns={[]}
+      start="00:00"
+      end="24:00"
+      step={60}
+      monthOptions={{ year: 2026, month: 12, weekStartsOn: 1, today: "2026-12-10", maxVisibleItems: 1 }}
+      onMonthDayClick={(day, info) => console.log(day.date, day.entries.length, info.anchor)}
+    />
+  );
+}
+```
+
 ## Keyboard and screen readers
 
-Without click or edit handlers the table renders as `role="table"`. Passing `onItemClick`, `onItemMove`, `onCellClick`, or other handlers upgrades it to a single Tab-stop `role="grid"` (roving tabindex).
+In `view="timetable"`, without click or edit handlers the table renders as `role="table"`. Passing `onItemClick`, `onItemMove`, `onCellClick`, or other handlers upgrades it to a single Tab-stop `role="grid"` (roving tabindex).
 
 ### Keyboard shortcuts
 
@@ -573,7 +646,7 @@ for (const p of layout.placements) {
 - **History helpers (`@blueheartsworkshop/elastic-timetable`)**: `createScheduleHistory`, `historyKeyAction`, `applyItemChange`.
 - **Time and message helpers (`@blueheartsworkshop/elastic-timetable`)**: `createIntlTimeAdapter`, `createTemporalTimeAdapter`, `temporalToMinutes`, `TemporalTimeLike`, `TemporalTimeAdapterOptions`, `resolveTimeAdapter`, `defaultTimeAdapter`, `enMessages`, `koMessages`, `jaMessages`, `arMessages`.
 - **Column resize & reorder helpers (`@blueheartsworkshop/elastic-timetable`)**: `DEFAULT_COLUMN_RESIZE_MIN`, `DEFAULT_COLUMN_RESIZE_STEP`, `DEFAULT_COLUMN_RESIZE_LARGE_STEP`, `clampColumnWidth`, `computeResizedWidth`, `applyColumnResize`, `findReorderableSiblings`, `computeColumnReorderTarget`, `buildColumnReorder`, `applyColumnReorder`, `resolveColumnDropResult`.
-- **Index & agenda helpers (`@blueheartsworkshop/elastic-timetable`)**: `createIntervalIndex`, `IntervalIndex`, `IntervalIndexEntry`, `IntervalIndexOptions`, `computeAgenda`, `AgendaEntry`, `AgendaGroup`, `AgendaResult`, `ComputeAgendaOptions`.
+- **Index, agenda & month helpers (`@blueheartsworkshop/elastic-timetable`)**: `createIntervalIndex`, `IntervalIndex`, `IntervalIndexEntry`, `IntervalIndexOptions`, `computeAgenda`, `AgendaEntry`, `AgendaGroup`, `AgendaResult`, `ComputeAgendaOptions`, `computeMonthGrid`, `MonthGridEntry`, `MonthGridDay`, `MonthGridWeek`, `MonthGridResult`, `ComputeMonthGridOptions`, `MonthViewOptions`, `TimetableView`.
 - **Selection, batch & overlap helpers (`@blueheartsworkshop/elastic-timetable`)**: `findOverlappingItems`, `normalizeSelectedIds`, `orderedItemIds`, `computeNextSelection`, `collectBatchMembers`, `clampBatchTarget`, `buildBatchMove`, `applyItemsMove`, `computeGuardedCanDropBatch`.
 - **Range helpers (`@blueheartsworkshop/elastic-timetable`)**: `collapsedRangeKey`, `resolveBackgroundRanges`, `composeCellDisabled`, `computeCollapsedRanges`, `defaultCollapsedRangeLabel`, `computeNowIndicator`.
 - **React (`@blueheartsworkshop/elastic-timetable-react`)**: `ElasticTimetableProps`, `ElasticTimetableHandle`, `ScrollToOptions`, `ItemChangeEvent`, `ResizeEdges` (`"end" | "start" | "both"`), `DropResult` (`boolean | string`), `DragMessage`, `RangeSelectEvent`, `ExternalDropEvent`, `CellInfo`, `RenderItemContext`, `ItemActionInfo`.
@@ -852,6 +925,97 @@ for (const { column, entries } of groups) {
   console.log(column.label);
   for (const entry of entries) console.log(`${entry.timeLabel} ${entry.item.id}`);
 }
+```
+
+## `computeMonthGrid` API
+
+`computeMonthGrid(items, columns = [], options = {})` is a zero-dependency view model for a month calendar. It generates seven columns and four to six complete weeks, including leading and trailing dates, and groups items by date. Import the function and all five types below from `@blueheartsworkshop/elastic-timetable`.
+
+```ts
+export function computeMonthGrid<T extends TimetableItem = TimetableItem>(
+  items: readonly T[],
+  columns?: readonly ColumnDef[],
+  options?: ComputeMonthGridOptions<T>,
+): MonthGridResult<T>;
+
+export interface ComputeMonthGridOptions<T extends TimetableItem = TimetableItem> {
+  readonly year?: number;
+  readonly month?: number;
+  readonly weekStartsOn?: 0 | 1;
+  readonly today?: string;
+  readonly start?: TimeInput;
+  readonly end?: TimeInput;
+  readonly timeAdapter?: TimeAdapter;
+  readonly getItemDate?: (item: T) => string | undefined;
+}
+
+export interface MonthGridResult<T extends TimetableItem = TimetableItem> {
+  readonly year: number;
+  readonly month: number;
+  readonly weekStartsOn: 0 | 1;
+  readonly weekdays: readonly number[];
+  readonly weeks: readonly MonthGridWeek<T>[];
+  readonly skipped: readonly SkippedItem[];
+}
+
+export interface MonthGridWeek<T extends TimetableItem = TimetableItem> {
+  readonly weekIndex: number;
+  readonly days: readonly MonthGridDay<T>[];
+}
+
+export interface MonthGridDay<T extends TimetableItem = TimetableItem> {
+  readonly date: string;
+  readonly year: number;
+  readonly month: number;
+  readonly day: number;
+  readonly dayOfWeek: number;
+  readonly isCurrentMonth: boolean;
+  readonly isToday: boolean;
+  readonly entries: readonly MonthGridEntry<T>[];
+}
+
+export interface MonthGridEntry<T extends TimetableItem = TimetableItem> {
+  readonly item: T;
+  readonly date: string;
+  readonly start: number;
+  readonly end: number;
+  readonly timeLabel: string;
+}
+```
+
+### Options and date inference
+
+Each explicit `year` or `month` takes precedence independently. If either is omitted, the first source below that yields a valid date supplies the missing field or fields.
+
+1. `options.today`.
+2. Column IDs in input order. For each top-level column, check its own ID first, then the IDs of its immediate children in order. The scan stops at that depth.
+3. Item dates in input order, using `getItemDate(item)` when supplied and `item.column` otherwise.
+4. The host's current local year and month.
+
+`weekStartsOn` defaults to `0` (Sunday). `1` starts on Monday. At runtime all values other than `1` resolve to `0`. `today` defaults to `undefined`. It marks a cell only when it exactly matches that cell's date. Falling back to the current month for inference leaves the today marker unset.
+
+`start` and `end` default to `0` and `1440` minutes. The resolved `timeAdapter` parses supplied times and formats `timeLabel`. It defaults to `defaultTimeAdapter`. If the parsed axis end is earlier than the start and the supplied `end` is nonnumeric, the function adds `1440` to the end before checking the bounds.
+
+### Mapping, ordering, and validation
+
+- An item date must be a zero-padded calendar date in `YYYY-MM-DD` form, such as `"2026-12-03"`. The resolver result is authoritative, so `undefined` from a supplied resolver skips the item even if `item.column` is a valid date. Column IDs are an inference source and an item date does not have to appear in `columns`.
+- The grid uses UTC calendar arithmetic. JavaScript's `Date.UTC` maps explicit years `1`–`99` to `1901`–`1999` when building cells, while the result's `year` retains the supplied value. The date parser rejects strings with years `0000`–`0099` because the UTC round trip changes the year.
+- A valid date can receive items in any generated cell, including an adjacent-month date. A missing, malformed, or invalid date yields `{ itemId, reason: "unknown-column" }`. A valid date outside the generated weeks yields `{ itemId, reason: "out-of-range" }`. `skipped` preserves input order.
+- The axis bounds drive overnight normalization. If an item starts before the axis start and adding one day would put it before the axis end, both its start and end shift forward one day. An end earlier than the normalized start shifts forward a day. The entry stays on its resolved date and retains the full normalized interval even if the times fall outside the axis.
+- Within a day, sort keys are normalized start, normalized end, and finite `order`, all ascending. Omitted `order` sorts after any supplied `order` at equal times. Input order breaks ties.
+- The function throws `RangeError` for a year outside the integer range `1`–`9999`, a month outside the integer range `1`–`12`, a non-finite axis bound, or a normalized axis end at or before the start. A duplicate item ID throws `Error` and a supplied non-finite `order` throws `RangeError`, even for items whose dates would be skipped. Time parsing errors propagate for the axis bounds and for entries that map to a cell.
+
+`MonthGridResult` reports the target year and month and the display order of weekday indices (`0` Sunday through `6` Saturday). Its weeks run in chronological order with zero-based `weekIndex` and seven days per week. Each `MonthGridDay` has a one-based month and day, a Sunday-based `dayOfWeek`, flags for the target month and exact today match, and sorted entries. Each `MonthGridEntry` holds the original item, the cell's date, normalized minute values, and the formatted range.
+
+```ts
+import { computeMonthGrid } from "@blueheartsworkshop/elastic-timetable";
+
+const grid = computeMonthGrid([{ id: "1", column: "2026-12-01", start: "22:00", end: "02:00" }], [], {
+  weekStartsOn: 1,
+  today: "2026-12-10",
+});
+const day = grid.weeks.flatMap((week) => week.days).find(({ date }) => date === "2026-12-01");
+console.log(day?.entries[0]?.timeLabel);
 ```
 
 ## Export to iCalendar (`exportToIcs`)

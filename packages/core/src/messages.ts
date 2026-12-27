@@ -63,6 +63,14 @@ export interface TimetableMessages {
   readonly dragMessage: <T extends TimetableItem>(message: DragMessage<T>) => string;
   /** Live-region announcements for pinned-top item keyboard drag / reorder / scheduling. */
   readonly pinnedMoveMessage: (event: PinnedAnnouncement) => string;
+  /** Empty-state text shown when an agenda or board view has no scheduled items. */
+  readonly emptyState: string;
+  /** Short badge text on overnight carried-over entries in agenda and board views. */
+  readonly carriedOverLabel: string;
+  /** Button label when a month day cell has more items than `maxVisibleItems`. */
+  readonly moreItemsLabel: (count: number) => string;
+  /** Weekday header labels ordered Sunday (`0`) through Saturday (`6`) for month view. */
+  readonly monthWeekdays: readonly [string, string, string, string, string, string, string];
 }
 
 const rangeText = (
@@ -129,6 +137,10 @@ export const enMessages: TimetableMessages = {
   batchItemsCount: (count) => `${count} items`,
   dragMessage: defaultDragMessage,
   pinnedMoveMessage: formatEnPinned,
+  emptyState: "No scheduled items",
+  carriedOverLabel: "Continued",
+  moreItemsLabel: (count) => `+${count} more`,
+  monthWeekdays: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
 };
 
 function formatKoDragMessage<T extends TimetableItem>(m: DragMessage<T>): string {
@@ -243,6 +255,10 @@ export const koMessages: TimetableMessages = {
   batchItemsCount: (count) => `${count}개 항목`,
   dragMessage: formatKoDragMessage,
   pinnedMoveMessage: formatKoPinned,
+  emptyState: "예정된 일정이 없습니다",
+  carriedOverLabel: "이어짐",
+  moreItemsLabel: (count) => `+${count}개 더보기`,
+  monthWeekdays: ["일", "월", "화", "수", "목", "금", "토"],
 };
 
 function formatJaDragMessage<T extends TimetableItem>(m: DragMessage<T>): string {
@@ -356,6 +372,10 @@ export const jaMessages: TimetableMessages = {
   batchItemsCount: (count) => `${count}件`,
   dragMessage: formatJaDragMessage,
   pinnedMoveMessage: formatJaPinned,
+  emptyState: "予定はありません",
+  carriedOverLabel: "継続",
+  moreItemsLabel: (count) => `+${count}件`,
+  monthWeekdays: ["日", "月", "火", "水", "木", "金", "土"],
 };
 
 function formatArDragMessage<T extends TimetableItem>(m: DragMessage<T>): string {
@@ -474,6 +494,10 @@ export const arMessages: TimetableMessages = {
   batchItemsCount: (count) => `عدد العناصر: ${count}`,
   dragMessage: formatArDragMessage,
   pinnedMoveMessage: formatArPinned,
+  emptyState: "لا توجد عناصر مجدولة",
+  carriedOverLabel: "مستمر",
+  moreItemsLabel: (count) => `+${count} المزيد`,
+  monthWeekdays: ["أحد", "إثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"],
 };
 
 /** Merges partial overrides onto {@link enMessages}. */

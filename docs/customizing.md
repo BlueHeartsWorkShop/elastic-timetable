@@ -122,6 +122,92 @@ The class names and `data-*` attributes below are part of the public API and rem
 
 Internal names (`.et-row`, `.et-gap`, `.et-probe`, `.et-find`, `.et-sr-only`, `--_et-*`) may change in any version—do not target them.
 
+## Multi-view selectors
+
+The class contract of `view="agenda"`, `"board"`, and `"month"`. Each root carries `.et` plus its view modifier. Prefer `--et-*` variables for colors and corners ([Multi-view theming](./theming.md#multi-view-theming)).
+
+| Selector                       | Element / state                                                     |
+| ------------------------------ | ------------------------------------------------------------------- |
+| `.et--agenda`                  | Agenda root: vertical flex list                                     |
+| `.et-agenda-group`             | One leaf column's section                                           |
+| `.et-agenda-header`            | Group header: column label and count                                |
+| `.et-agenda-count`             | Entry count in the header                                           |
+| `.et-agenda-list`              | `<ul>` of entries                                                   |
+| `.et-agenda-item`              | Item row                                                            |
+| `.et-agenda-item--interactive` | Item with a click or double-click handler                           |
+| `.et-agenda-time`              | Time range label                                                    |
+| `.et-agenda-title`             | Single-line title with ellipsis                                     |
+| `.et-agenda-badge`             | Overnight carry-over badge (agenda and board)                       |
+| `.et-agenda-empty`             | Empty view or empty column message                                  |
+| `.et--board`                   | Board root: auto-fit grid                                           |
+| `.et-board-column`             | One leaf column                                                     |
+| `.et-board-header`             | Column label and count                                              |
+| `.et-board-count`              | Entry count in the header                                           |
+| `.et-board-list`               | `<ul>` of cards                                                     |
+| `.et-board-card`               | Item card                                                           |
+| `.et-board-card--interactive`  | Card with a click or double-click handler                           |
+| `.et-board-time`               | Time range row, including the badge                                 |
+| `.et-board-title`              | Wrapping title                                                      |
+| `.et-board-empty`              | Empty view or empty column message                                  |
+| `.et--month`                   | Month root                                                          |
+| `.et-month-weekdays`           | 7-column weekday row                                                |
+| `.et-month-weekday`            | One weekday label                                                   |
+| `.et-month-grid`               | 7-column day grid                                                   |
+| `.et-month-day`                | Day cell (`min-height: 6.25rem`)                                    |
+| `.et-month-day--outside`       | Leading or trailing day of another month                            |
+| `.et-month-day--today`         | Day equal to `monthOptions.today`                                   |
+| `.et-month-day-header`         | Top row of a day cell                                               |
+| `.et-month-day-num`            | Day number: `<button>` with a day click handler, otherwise `<span>` |
+| `.et-month-day-list`           | `<ul>` of a day's items                                             |
+| `.et-month-item`               | Compact item                                                        |
+| `.et-month-item--interactive`  | Item with a click or double-click handler                           |
+| `.et-month-item-time`          | Time range label                                                    |
+| `.et-month-item-title`         | Single-line title with ellipsis                                     |
+| `.et-month-more`               | `+N more` button                                                    |
+| `.et-card--selected`           | Added to items in `selectedIds`                                     |
+| `.et-card--group-linked`       | Added to items sharing the hovered or focused `groupId`             |
+
+| Attribute                                | Placement                                                    |
+| ---------------------------------------- | ------------------------------------------------------------ |
+| `[data-view="agenda"\|"board"\|"month"]` | View root                                                    |
+| `[data-year]`, `[data-month]`            | Month root                                                   |
+| `[data-column="<id>"]`                   | Agenda groups and board columns                              |
+| `[data-date="YYYY-MM-DD"]`               | Month day cells                                              |
+| `[data-item-id="<id>"]`                  | Multi-view items (timetable cards use `[data-item]` instead) |
+| `[data-group-id="<id>"]`                 | Items with a `groupId`                                       |
+| `[data-carried-over="true"]`             | Carried-over overnight entries in agenda and board           |
+
+### Multi-view recipe
+
+```css
+/* <div class="my-schedule"><ElasticTimetable view="board" … /></div> */
+
+/* 1. Always three board columns */
+.my-schedule .et--board {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* 2. Per-kind stripe in every multi-view (itemClassName returns "kind-vip") */
+.my-schedule :is(.et-agenda-item, .et-board-card, .et-month-item).kind-vip {
+  border-inline-start-color: #7048e8;
+}
+
+/* 3. Mark overnight carry-overs */
+.my-schedule [data-carried-over="true"] {
+  border-inline-start-style: dashed;
+}
+
+/* 4. Taller month cells with wrapping titles */
+.my-schedule .et-month-day {
+  min-height: 8rem;
+}
+.my-schedule .et-month-item-title {
+  white-space: normal;
+}
+```
+
+In React, Vue, and Svelte, the component's class lands on the `.et` root itself, so put `my-schedule` on a wrapper for these selectors. With the Web Component, `<elastic-timetable class="my-schedule">` also works. Setting `background` on `.my-schedule .et-month-day` would also override the `--outside` and `--today` backgrounds; change `--et-bg`, `--et-disabled-bg`, or `--et-now` instead.
+
 ## Override guidelines
 
 The default stylesheet uses single-class selectors. Scoping rules under one wrapper class overrides them regardless of import order.

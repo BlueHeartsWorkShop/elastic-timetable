@@ -20,6 +20,8 @@ import type {
   ItemReorderEvent,
   LayoutOptions,
   LeafColumn,
+  MonthGridDay,
+  MonthViewOptions,
   MoveToPinnedTopEvent,
   NowIndicatorMode,
   PinnedTopItem,
@@ -35,6 +37,7 @@ import type {
   TimeInput,
   TimetableItem,
   TimetableMessages,
+  TimetableView,
   VirtualizeOption,
 } from "@blueheartsworkshop/elastic-timetable";
 import type { Component, Snippet } from "svelte";
@@ -43,6 +46,14 @@ export interface ElasticTimetableProps<T extends TimetableItem = TimetableItem, 
   extends LayoutOptions {
   readonly items: readonly T[];
   readonly columns: readonly ColumnDef[];
+  /** Visual presentation mode: `"timetable"` (default), `"agenda"`, `"board"`, or `"month"`. */
+  readonly view?: TimetableView;
+  /** Whether empty columns are shown in `"agenda"` (default `false`) or `"board"` (default `true`) views. */
+  readonly includeEmptyColumns?: boolean;
+  /** Configuration for `view="month"`. */
+  readonly monthOptions?: MonthViewOptions<T>;
+  /** Fired when a day number button is clicked in `view="month"`. */
+  readonly onMonthDayClick?: (day: MonthGridDay<T>, info: ItemActionInfo) => void;
   /** Controlled list or set of selected item ids. */
   readonly selectedIds?: readonly string[] | ReadonlySet<string>;
   /** Fired when selection changes via click, modifier click, range select, Ctrl/Cmd+A, Escape, or empty-cell click. */

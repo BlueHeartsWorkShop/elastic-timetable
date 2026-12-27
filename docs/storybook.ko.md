@@ -35,6 +35,7 @@ pnpm build-storybook    # 정적 빌드: apps/storybook/storybook-static
 | `Large tables/Find in page`                  | 미렌더링 일정 `Ctrl+F`/`Cmd+F`, `getItemText`, `findInPage={false}`                                                                                                                   |
 | `Playground`                                 | 모든 옵션 조합 테스트                                                                                                                                                                 |
 | `Showcases`                                  | 병원 접수 데스크(`Clinic reception`), 390px 모바일 터치(`Mobile touch`)                                                                                                               |
+| `Features/Multi-View`                        | `View Switcher`(네 가지 뷰 전환, 일정·날짜 클릭), `Agenda View`(야간 이월), `Board View`, `Month View` ([`MultiView.stories.tsx`](../apps/storybook/src/MultiView.stories.tsx))       |
 
 ## 다국어와 Props 표 관리
 

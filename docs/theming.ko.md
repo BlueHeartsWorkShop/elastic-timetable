@@ -244,6 +244,59 @@ Meta의 오픈소스 디자인 시스템 [Astryx](https://github.com/facebook/as
 
 브리지와 프리셋 모두 라이트/다크 axe 명도 대비 검사(텍스트 4.5:1 이상)를 통과하며, `now` 행 위에서도 강조선·포커스 외곽선·기간 막대가 3:1 이상 대비를 유지합니다(`theme.browser.test.tsx`).
 
+## 멀티뷰 테마
+
+`view="agenda"`, `"board"`, `"month"`의 루트는 `.et` 요소(`.et--agenda`, `.et--board`, `.et--month`)이므로 `.et-agenda*`, `.et-board*`, `.et-month*` 요소는 시간표와 같은 `--et-*` 변수를 읽습니다. 추가 스타일시트는 필요 없습니다.
+
+| 변수                                               | 멀티뷰에서 적용되는 곳                                          |
+| -------------------------------------------------- | --------------------------------------------------------------- |
+| `--et-bg`, `--et-fg`                               | 뷰 배경, 글자, 배지, 빈 상태                                    |
+| `--et-border`                                      | 바깥 테두리, 그룹 헤더, 보드 열, 월간 격자선                    |
+| `--et-header-bg`, `--et-header-fg`                 | 아젠다 헤더, 보드 열과 헤더, 요일 행, 개수                      |
+| `--et-header-font-weight`                          | 아젠다 헤더, 보드 헤더, 요일 라벨                               |
+| `--et-card-bg`, `--et-card-fg`, `--et-card-border` | 아젠다 항목, 보드 카드, 월간 항목                               |
+| `--et-bar`                                         | 모든 일정의 시작 쪽 3px 띠                                      |
+| `--et-card-radius`                                 | 일정과 헤더. 뷰 테두리는 1.5배, 보드 열은 1.25배                |
+| `--et-active-bg`, `--et-active-border`             | 상호작용 일정의 호버, `groupId` 연동 강조(테두리만)             |
+| `--et-selected-bg`, `--et-selected-border`         | `selectedIds` 일정                                              |
+| `--et-focus`                                       | 포커스 외곽선, `+N개 더보기` 글자                               |
+| `--et-hover`                                       | 날짜 숫자·`+N개 더보기` 버튼 호버                               |
+| `--et-disabled-bg`                                 | 이번 달이 아닌 날짜                                             |
+| `--et-now`, `--et-now-fg`                          | 오늘 칸과 날짜 숫자 배지                                        |
+| `--et-column-min-width`                            | 보드 열 최소 너비 (`12rem` 아래로는 줄지 않음)                  |
+| `--et-font`, `--et-font-size`                      | 뷰 글자. 개수·시각·배지·월간 항목은 고정된 작은 `rem` 크기 사용 |
+| `--et-motion-fast`, `--et-motion-easing`           | 아젠다 항목·보드 카드의 호버·선택 전환                          |
+
+`--et-line-height`, `--et-line-gap`, `--et-cell-padding`, `--et-time-width`, `--et-header-align`, `--et-card-font-weight`, `--et-card-shadow`는 시간표 뷰에만 영향을 줍니다.
+
+### 멀티뷰의 Astryx 테마
+
+프리셋을 평소처럼 import하고 클래스를 시간표 또는 상위 요소에 붙이세요. 상위 요소에 붙이는 방법이 가장 간단하며 네 어댑터에서 모두 동작합니다.
+
+```html
+<div class="et-theme-astryx-matcha">
+  <elastic-timetable view="board"></elastic-timetable>
+</div>
+```
+
+| 테마    | 멀티뷰 결과                                                                     |
+| ------- | ------------------------------------------------------------------------------- |
+| Neutral | 같은 색 테두리의 채워진 일정, 대비가 높은 시작 띠, 6px 모서리                   |
+| Matcha  | 테마 색과 12px 모서리. 떠 있는 카드 그림자는 적용되지 않음                      |
+| Y2K     | 테마 색과 직각 모서리. 카드 그림자로 그린 강조 띠는 적용되지 않고 3px 띠는 유지 |
+
+`et-theme-astryx` 브리지는 실시간 Astryx 토큰을 같은 변수에 연결하므로 멀티뷰에도 적용됩니다.
+
+### 멀티뷰의 다크 모드
+
+멀티뷰는 시간표처럼 `--et-color-scheme`을 따릅니다. 기본은 OS 설정이며, 뷰나 상위 요소에 `light` / `dark`를 지정할 수 있습니다. React·Vue·Svelte에서는 컴포넌트 클래스에 `et--light` / `et--dark`를 추가해도 됩니다. Web Component는 호스트 클래스를 뷰 루트에 복사하지 않으므로 변수를 지정하세요.
+
+```css
+elastic-timetable.night {
+  --et-color-scheme: dark;
+}
+```
+
 ## 레이아웃 전용 변수 (직접 설정 금지)
 
 아래 변수는 렌더러가 CSS Grid 배치를 위해 셀·막대마다 지정하므로 직접 덮어쓰지 마세요.

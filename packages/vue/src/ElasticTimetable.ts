@@ -30,6 +30,8 @@ import {
   type ItemReorderEvent,
   type LayoutOptions,
   type LeafColumn,
+  type MonthGridDay,
+  type MonthViewOptions,
   type MoveToPinnedTopEvent,
   type NowIndicatorMode,
   type PinnedTopItem,
@@ -50,6 +52,7 @@ import {
   type TimeInput,
   type TimetableItem,
   type TimetableMessages,
+  type TimetableView,
   type VirtualizeOption,
 } from "@blueheartsworkshop/elastic-timetable";
 import {
@@ -123,11 +126,20 @@ import {
   type VNodeChild,
   watch,
 } from "vue";
+import { renderVueMultiView } from "./multiView.js";
 
 export interface ElasticTimetableProps<T extends TimetableItem = TimetableItem, P extends PinnedTopItem = PinnedTopItem>
   extends LayoutOptions {
   readonly items: readonly T[];
   readonly columns: readonly ColumnDef[];
+  /** Visual presentation mode: `"timetable"` (default), `"agenda"`, `"board"`, or `"month"`. */
+  readonly view?: TimetableView;
+  /** Whether empty columns are shown in `"agenda"` (default `false`) or `"board"` (default `true`) views. */
+  readonly includeEmptyColumns?: boolean;
+  /** Configuration for `view="month"`. */
+  readonly monthOptions?: MonthViewOptions<T>;
+  /** Fired when a day number button is clicked in `view="month"`. */
+  readonly onMonthDayClick?: (day: MonthGridDay<T>, info: ItemActionInfo) => void;
   /** Controlled list or set of selected item ids. */
   readonly selectedIds?: readonly string[] | ReadonlySet<string>;
   /** Fired when selection changes via click, modifier click, range select, Ctrl/Cmd+A, Escape, or empty-cell click. */
@@ -409,6 +421,13 @@ const ElasticTimetableImpl = defineComponent({
       default: undefined,
     },
     responsive: { type: String as PropType<"none" | "snap" | "compact">, default: undefined },
+    view: { type: String as PropType<TimetableView>, default: undefined },
+    includeEmptyColumns: { type: Boolean, default: undefined },
+    monthOptions: { type: Object as PropType<MonthViewOptions<TimetableItem>>, default: undefined },
+    onMonthDayClick: {
+      type: Function as PropType<(day: MonthGridDay<TimetableItem>, info: ItemActionInfo) => void>,
+      default: undefined,
+    },
     pinnedTopItems: { type: Array as PropType<readonly PinnedTopItem[]>, default: undefined },
     pinnedTopLabel: { type: String, default: undefined },
     pinnedTopDropDuration: {
@@ -1213,8 +1232,34 @@ const ElasticTimetableImpl = defineComponent({
     };
 
     const preventDefault = (event: Event) => event.preventDefault();
+    const multiViewHoveredGroupId = shallowRef<string | undefined>(undefined);
+    const multiViewExpandedDates = shallowRef<Set<string>>(new Set());
 
     return () => {
+      if (props.view && props.view !== "timetable") {
+        return renderVueMultiView({
+          view: props.view,
+          items: props.items,
+          columns: props.columns,
+          start: props.start,
+          end: props.end,
+          nextDayColumn: props.nextDayColumn,
+          collapsedGroupIds: effectiveCollapsedGroupIds.value,
+          timeAdapter: props.timeAdapter,
+          includeEmptyColumns: props.includeEmptyColumns,
+          monthOptions: props.monthOptions,
+          onMonthDayClick: props.onMonthDayClick,
+          getItemText: props.getItemText,
+          itemClassName: props.itemClassName,
+          onItemClick: props.onItemClick,
+          onItemDoubleClick: props.onItemDoubleClick,
+          attrs,
+          resolvedMessages: resolvedMessages.value,
+          selectedSet: selectedIdSet.value,
+          hoveredGroupId: multiViewHoveredGroupId,
+          expandedDates: multiViewExpandedDates,
+        });
+      }
       editController.updateOptions(buildEditOptions());
       pinnedController.updateOptions(buildPinnedOptions());
       rangeController.updateOptions(buildRangeOptions());

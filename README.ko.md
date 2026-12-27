@@ -4,7 +4,7 @@
 [![CI](https://github.com/BlueHeartsWorkShop/elastic-timetable/actions/workflows/ci.yml/badge.svg)](https://github.com/BlueHeartsWorkShop/elastic-timetable/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 
-**v0.9.0** — 무의존성 `createIntervalIndex`(열별 겹침 고속 조회), `createTemporalTimeAdapter` / `temporalToMinutes`(Temporal 벽시계 포맷, `Intl` 대체), `computeAgenda`(아젠다 목록 뷰 모델) 추가, `findAvailableSlots`·드래그 순서 변경·드롭 가드 성능 개선([변경 기록](./CHANGELOG.ko.md)).
+**v0.10.0** — React, Vue, Svelte, Web Component에서 기존 시간표에 아젠다·보드·월간 뷰가 추가되었습니다. 코어는 `computeMonthGrid`를 제공하며, 멀티뷰 메시지는 영어·한국어·일본어·아랍어를 지원합니다. [변경 기록](./CHANGELOG.ko.md)
 
 **v0.8.1** — 접힌 그룹, 빈 시간 검색, 내보내기 안전성, 접근성 수정. Svelte는 `^5.20.0`이 필요합니다.
 
@@ -59,6 +59,16 @@ export function Schedule() {
 
 ESM 전용이며 TypeScript 타입이 포함되어 있습니다. Vue 3.5+와 Svelte 5 사용법은 [프레임워크 가이드](./docs/frameworks.ko.md), 전체 props·키보드·스크린리더·큰 표 가상화는 [React 컴포넌트 API](./docs/api.ko.md)를 참고하세요.
 
+### 멀티뷰
+
+빠른 시작 예제의 React 컴포넌트에 `view="agenda"`를 추가합니다.
+
+```tsx
+<ElasticTimetable view="agenda" items={items} columns={columns} start="09:00" end="18:00" step={10} />;
+```
+
+자세한 옵션과 어댑터별 사용법은 [API](./docs/api.ko.md)와 [프레임워크 가이드](./docs/frameworks.ko.md)를 참고하세요. 영문 문서는 [API](./docs/api.md)와 [프레임워크 가이드](./docs/frameworks.md)에서 볼 수 있습니다.
+
 ### Web Component
 
 프레임워크 없이 쓰거나 Angular·Solid 같은 다른 환경에 붙일 때는 `@blueheartsworkshop/elastic-timetable-wc`의 `<elastic-timetable>` 커스텀 엘리먼트를 사용합니다. 시간축은 HTML 속성으로, 데이터는 JS 프로퍼티로 전달합니다. 상세 사용법은 [프레임워크 가이드](./docs/frameworks.ko.md#web-component)를 참고하세요.
@@ -88,6 +98,7 @@ table.items = [
 
 병원·스튜디오·미용실처럼 같은 자원에 짧은 예약이 몰리는 접수 화면의 요구사항을 처리합니다. 각 동작은 [레이아웃 동작 명세](./docs/behavior.ko.md)에 번호 붙은 규칙(`R1`–`V12`)과 테스트·스토리로 연결되어 있습니다.
 
+- **멀티뷰** — `view`로 시간표(`timetable`), 열별 목록(`agenda`), 열별 카드 보드(`board`), 월간 달력(`month`)을 선택합니다.
 - **탄력적 행 높이:** 바쁜 행은 모든 열에서 함께 늘어나 빈 방도 시각선이 맞습니다.
 - **전폭 스택과 순서 제어:** 같은 셀의 카드는 겹치거나 좁아지지 않고 `order` 순(동률 시 입력 순)으로 쌓입니다.
 - **행 단위 배치와 다행 모드:** `09:07`은 `09:00` 행에 들어가고 `09:10` 종료는 다음 행을 차지하지 않습니다. 긴 일정은 `mode="start"`(카드 + `maxBarLanes` 제한 막대) 또는 `mode="repeat"`(행마다 카드 반복)로 표시합니다.

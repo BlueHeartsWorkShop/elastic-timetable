@@ -7,7 +7,7 @@
 
 A **React 19 · Vue 3.5+ · Svelte 5 · Web Components** timetable for booking screens where many short appointments land on the same rooms at the same time. Rows use a fixed time step; when several bookings fall into one row, that row grows in every column and cards stack in order instead of squeezing side by side or overlapping.
 
-**v0.9.0** — Zero-dependency `createIntervalIndex` (fast per-column overlap queries), `createTemporalTimeAdapter` / `temporalToMinutes` (Temporal wall-clock formatting with an `Intl` fallback), and `computeAgenda` (agenda list view model), plus faster `findAvailableSlots`, drag reordering, and drop guards ([changelog](./CHANGELOG.md)).
+**v0.10.0** — Agenda, board, and month views join the timetable in React, Vue, Svelte, and Web Components. Core adds `computeMonthGrid`, and multi-view messages ship in English, Korean, Japanese, and Arabic. [Changelog](./CHANGELOG.md)
 
 **v0.8.1** — Fixes for collapsed groups, availability search, export safety, and accessibility; Svelte now requires `^5.20.0`.
 
@@ -70,6 +70,16 @@ export function Schedule() {
 
 ESM only, with bundled TypeScript types. See the [Framework guide](./docs/frameworks.md) for Vue 3.5+ and Svelte 5 examples, and the [React component API](./docs/api.md) for full props, keyboard and screen-reader behavior, and large-table virtualization.
 
+### Multi-view
+
+Add `view="agenda"` to the React quick-start component.
+
+```tsx
+<ElasticTimetable view="agenda" items={items} columns={columns} start="09:00" end="18:00" step={10} />;
+```
+
+See the [API reference](./docs/api.md) and [framework guide](./docs/frameworks.md) for options and adapter setup.
+
 ### Web Component
 
 For plain HTML/TypeScript, or other frameworks such as Angular and Solid, use the `<elastic-timetable>` custom element from `@blueheartsworkshop/elastic-timetable-wc`. Pass the time axis as HTML attributes and data as JS properties. See the [Framework guide](./docs/frameworks.md#web-component) for details.
@@ -99,6 +109,7 @@ table.items = [
 
 Built for front-desk scheduling screens at clinics, studios, and salons. Every rule carries an ID (`R1`–`V12`) in the [layout behavior specification](./docs/behavior.md) paired with tests and Storybook stories.
 
+- **Multi-view** — Set `view` to `timetable`, `agenda` (grouped list), `board` (column cards), or `month` (calendar).
 - **Elastic row height:** Busy rows grow across every column so empty rooms stay aligned horizontally.
 - **Full-width stacking:** Cards in the same cell stack by `order` (then input order) without narrowing or overlapping.
 - **Row snapping and multi-row modes:** `09:07` snaps to `09:00`, endings at `09:10` do not occupy `09:10`, and long items render as `"start"` (card + `maxBarLanes`-capped bar) or `"repeat"` (card in every covered row).

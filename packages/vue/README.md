@@ -66,6 +66,34 @@ function onMove(event: ItemChangeEvent<TimetableItem>) {
 </template>
 ```
 
+## Multi-view
+
+Set `view` to `timetable` (default), `agenda`, `board`, or `month`. Configure the calendar with `monthOptions`. By default, month view groups items by the ISO date (`YYYY-MM-DD`) in `item.column`. Pass the `onMonthDayClick(day, info)` callback to make day numbers interactive.
+
+```vue
+<script setup lang="ts">
+import { ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-vue";
+import "@blueheartsworkshop/elastic-timetable-vue/styles.css";
+
+function logDate(day: { date: string }) {
+  console.log(day.date);
+}
+</script>
+
+<template>
+  <ElasticTimetable
+    view="month"
+    :items="[{ id: 'session', column: '2026-12-10', start: '09:00', end: '09:30' }]"
+    :columns="[]"
+    start="00:00"
+    end="24:00"
+    :step="60"
+    :month-options="{ year: 2026, month: 12, weekStartsOn: 1 }"
+    :on-month-day-click="logDate"
+  />
+</template>
+```
+
 ## Features
 
 Full parity with `@blueheartsworkshop/elastic-timetable-react`:

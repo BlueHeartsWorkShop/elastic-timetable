@@ -11,6 +11,14 @@
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-27
+
+### Added
+
+- **멀티 뷰 렌더링 (`view` prop)** 4개 프레임워크 어댑터(`react`, `vue`, `svelte`, `wc`) 동등 지원: `"timetable"`(기본), `"agenda"`(열별 시간순 리스트), `"board"`(컴팩트 컬럼 카드 보드), `"month"`(7열 월간 캘린더 그리드). `includeEmptyColumns`, `monthOptions`, `onMonthDayClick`(WC `et-month-day-click`), `+N개 더보기` 펼침 토글, `groupId` 연계 하이라이트, 선택 상태 및 테마 토큰 상속 포함.
+- `computeMonthGrid(items, columns?, options?)`: 무의존성 월간 캘린더 그리드 엔진(`MonthGridResult`, `MonthGridWeek`, `MonthGridDay`, `MonthGridEntry`, `ComputeMonthGridOptions`, `MonthViewOptions`, `TimetableView`).
+- 4개 언어 메시지 프리셋(`enMessages`, `koMessages`, `jaMessages`, `arMessages`)에 멀티 뷰 문구(`emptyState`, `carriedOverLabel`, `moreItemsLabel`, `monthWeekdays`) 추가.
+
 ## [0.9.1] - 2026-12-27
 
 ### Changed
@@ -250,7 +258,8 @@
   스크롤바를 보정합니다.
 - 페이지 내 찾기(Ctrl+F)가 그려지지 않은 항목도 찾습니다(`findInPage`, `getItemText`).
 
-[Unreleased]: https://github.com/BlueHeartsWorkShop/elastic-timetable/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/BlueHeartsWorkShop/elastic-timetable/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/BlueHeartsWorkShop/elastic-timetable/compare/v0.9.1...v0.10.0
 [0.9.0]: https://github.com/BlueHeartsWorkShop/elastic-timetable/compare/v0.8.1...v0.9.0
 [0.8.1]: https://github.com/BlueHeartsWorkShop/elastic-timetable/compare/v0.8.0...v0.8.1
 [0.8.0]: https://github.com/BlueHeartsWorkShop/elastic-timetable/releases/tag/v0.8.0

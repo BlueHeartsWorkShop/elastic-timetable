@@ -6,11 +6,12 @@
 
 - **목적**: 병원·스튜디오·미용실처럼 같은 방, 같은 시각에 짧은 예약이 몰리는 예약 화면용 탄력적 시간표 라이브러리.
 - **핵심 동작**: 시간 줄 간격은 고정이고, 한 줄에 예약이 여러 개 몰리면 그 줄이 모든 열에서 함께 늘어나며 카드는 `order`(및 입력 순서)대로 쌓입니다.
-- **현재 버전**: `0.9.0` (`0.x` 초기 개발 단계, API 변경 가능). React 19 · Vue 3.5+ · Svelte 5 · Web Components + ESM 전용 + TypeScript(`typescript@^7.0.2`).
+- **현재 버전**: `0.10.0` (`0.x` 초기 개발 단계, API 변경 가능). React 19 · Vue 3.5+ · Svelte 5 · Web Components + ESM 전용 + TypeScript(`typescript@^7.0.2`).
 
 ## 저장소 구조
 
-- `packages/core` (`@blueheartsworkshop/elastic-timetable`): 의존성 없는 프레임워크 무관 레이아웃 엔진(`computeLayout`, `flattenColumns`, `toMinutes`, `formatMinutes`), 무의존성 보조 모듈(`intervalIndex.ts`의 `createIntervalIndex`, `agenda.ts`의 `computeAgenda`, `timeAdapter.ts`의 `createTemporalTimeAdapter`/`temporalToMinutes`), `./dom` 공용 상호작용·가상화 컨트롤러, `./styles.css` 및 `./themes/astryx*.css` 단일 원본.
+- `packages/core` (`@blueheartsworkshop/elastic-timetable`): 의존성 없는 프레임워크 무관 레이아웃 엔진(`computeLayout`, `flattenColumns`, `toMinutes`, `formatMinutes`), 무의존성 보조 모듈(`intervalIndex.ts`의 `createIntervalIndex`, `agenda.ts`의 `computeAgenda`, `month.ts`의 `computeMonthGrid`, `timeAdapter.ts`의 `createTemporalTimeAdapter`/`temporalToMinutes`), `./dom` 공용 상호작용·가상화 컨트롤러, `./styles.css` 및 `./themes/astryx*.css` 단일 원본.
+- **멀티뷰**: React, Vue, Svelte, Web Component 어댑터는 `view`로 시간표(`timetable`), 아젠다(`agenda`), 보드(`board`), 월간(`month`)을 선택합니다.
 - `packages/react` (`@blueheartsworkshop/elastic-timetable-react`): React 19 `<ElasticTimetable>` 어댑터.
 - `packages/vue` (`@blueheartsworkshop/elastic-timetable-vue`): Vue 3.5+ `<ElasticTimetable>` 어댑터 (`#item`/`#time`/`#column-header` scoped slots, `useTemplateRef` 핸들).
 - `packages/svelte` (`@blueheartsworkshop/elastic-timetable-svelte`): Svelte 5(Runes & Snippets) `<ElasticTimetable>` 어댑터 (`dist/ElasticTimetable.svelte` 순수 JS 변환 배포).

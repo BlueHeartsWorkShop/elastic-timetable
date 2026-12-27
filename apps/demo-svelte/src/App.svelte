@@ -19,6 +19,8 @@
     type HeaderCell,
     type ItemChangeEvent,
     type ItemReorderEvent,
+    type MonthGridDay,
+    type MonthViewOptions,
     type MoveToPinnedTopEvent,
     type NowIndicatorMode,
     type PinnedTopItem,
@@ -28,6 +30,7 @@
     type SelectionChangeEvent,
     type SpanMode,
     type TimetableItem,
+    type TimetableView,
     toMinutes,
   } from "@blueheartsworkshop/elastic-timetable-svelte";
   import { untrack } from "svelte";
@@ -58,6 +61,10 @@
     persistLang(next);
   }
 
+  const paramView = params.get("view");
+  let view = $state<TimetableView>(
+    paramView === "agenda" || paramView === "board" || paramView === "month" ? paramView : "timetable",
+  );
   let mode = $state<SpanMode>(params.get("mode") === "repeat" ? "repeat" : "start");
   const initialLayout: ColumnLayout = params.get("columns") === "days" ? "days" : "rooms";
   let columnLayout = $state(initialLayout);
@@ -129,6 +136,23 @@
     selectedId = null;
     selectedIds = [];
   });
+
+  // The demo columns are rooms, not dates, so spread the bookings over the month.
+  const monthOptions: MonthViewOptions<TimetableItem> = {
+    year: 2026,
+    month: 12,
+    today: "2026-12-10",
+    maxVisibleItems: 3,
+    getItemDate: (item) => {
+      const colIdx = Math.max(0, colIds.indexOf(item.column));
+      const day = ((colIdx * 3 + (Number.parseInt(item.id.replace(/\D/g, ""), 10) || 1)) % 28) + 1;
+      return `2026-12-${String(day).padStart(2, "0")}`;
+    },
+  };
+
+  function onMonthDayClick(day: MonthGridDay<TimetableItem>) {
+    statusText = inBothLanguages((lang) => locales[lang].monthDayClicked(day.date, day.entries.length));
+  }
 
   const themeClass = $derived(theme === "default" ? "" : `et-theme-astryx-${theme}`);
 
@@ -415,6 +439,15 @@
       </label>
     </fieldset>
     <label>
+      {t.view}
+      <select bind:value={view}>
+        <option value="timetable">{t.views.timetable}</option>
+        <option value="agenda">{t.views.agenda}</option>
+        <option value="board">{t.views.board}</option>
+        <option value="month">{t.views.month}</option>
+      </select>
+    </label>
+    <label>
       {t.step}
       <select bind:value={step}>
         <option value={10}>{t.minutes(10)}</option>
@@ -481,6 +514,9 @@
   <div class="demo-scroll">
     <ElasticTimetable
       bind:this={tableRef}
+      {view}
+      {monthOptions}
+      {onMonthDayClick}
       {items}
       columns={localizedColumns}
       {backgroundRanges}

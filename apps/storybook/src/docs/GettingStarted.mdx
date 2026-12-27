@@ -1,6 +1,7 @@
 import { Canvas, Meta, Source } from "@storybook/addon-docs/blocks";
 import * as TimetableStories from "../ElasticTimetable.stories";
 import { En, Ko } from "../i18n";
+import * as MultiViewStories from "../MultiView.stories";
 
 <Meta title="Getting started" />
 
@@ -151,6 +152,27 @@ const columns = [
 ];
 // items use leaf ids: { column: "mon/a", ... }
 ```
+
+<En>
+
+## Multi-view
+
+Set `view` to `"agenda"` for a grouped list or `"board"` for cards arranged by column. In `"month"` view,
+set `monthOptions` to configure the calendar and use ISO dates (`YYYY-MM-DD`) as item column IDs, or
+provide `monthOptions.getItemDate`. Pass `onMonthDayClick` to make day numbers interactive.
+
+</En>
+<Ko>
+
+## 멀티뷰
+
+`view="agenda"`는 열별 목록을, `view="board"`는 열별 카드 보드를 표시합니다. `view="month"`에서는
+`monthOptions`로 달력을 설정하고 일정의 열 ID로 ISO 날짜(`YYYY-MM-DD`)를 사용하거나
+`monthOptions.getItemDate`로 날짜를 지정합니다. `onMonthDayClick`을 전달하면 날짜 번호를 버튼으로 표시합니다.
+
+</Ko>
+
+<Canvas of={MultiViewStories.ViewSwitcher} sourceState="none" />
 
 <En>
 

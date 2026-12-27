@@ -4,10 +4,13 @@ import { Text } from "@astryxdesign/core/Text";
 import {
   computeLayout,
   ElasticTimetable,
+  enMessages,
   formatMinutes,
   type ItemChangeEvent,
+  koMessages,
   type SpanMode,
   type TimetableItem,
+  type TimetableView,
   toMinutes,
 } from "@blueheartsworkshop/elastic-timetable-react";
 import { useMemo, useState } from "react";
@@ -62,6 +65,7 @@ const THEMES = [
 export function HeroDemo({ lang }: { lang: Lang }) {
   const t = strings(lang).demo;
   const [added, setAdded] = useState<Booking[]>([]);
+  const [view, setView] = useState<TimetableView>("timetable");
   const [mode, setMode] = useState<SpanMode>("start");
   const [theme, setTheme] = useState<(typeof THEMES)[number]["value"]>("astryx");
   const [clicked, setClicked] = useState<string | null>(null);
@@ -123,10 +127,23 @@ export function HeroDemo({ lang }: { lang: Lang }) {
           isDisabled={!added.length && !Object.keys(edits).length}
         />
         <span className="hero-demo-spacer" />
-        <SegmentedControl size="sm" label={t.mode} value={mode} onChange={(v) => setMode(v as SpanMode)}>
-          <SegmentedControlItem value="start" label={t.modeStart} />
-          <SegmentedControlItem value="repeat" label={t.modeRepeat} />
+        <SegmentedControl
+          size="sm"
+          label={lang === "ko" ? "뷰" : "View"}
+          value={view}
+          onChange={(v) => setView(v as TimetableView)}
+        >
+          <SegmentedControlItem value="timetable" label={lang === "ko" ? "시간표" : "Timetable"} />
+          <SegmentedControlItem value="agenda" label={lang === "ko" ? "아젠다" : "Agenda"} />
+          <SegmentedControlItem value="board" label={lang === "ko" ? "보드" : "Board"} />
+          <SegmentedControlItem value="month" label={lang === "ko" ? "월간" : "Month"} />
         </SegmentedControl>
+        {view === "timetable" && (
+          <SegmentedControl size="sm" label={t.mode} value={mode} onChange={(v) => setMode(v as SpanMode)}>
+            <SegmentedControlItem value="start" label={t.modeStart} />
+            <SegmentedControlItem value="repeat" label={t.modeRepeat} />
+          </SegmentedControl>
+        )}
         <SegmentedControl size="sm" label={t.theme} value={theme} onChange={(v) => setTheme(v as typeof theme)}>
           {THEMES.map((x) => (
             <SegmentedControlItem key={x.value} value={x.value} label={x.label} />
@@ -136,6 +153,20 @@ export function HeroDemo({ lang }: { lang: Lang }) {
       <div className="hero-demo-table">
         <ElasticTimetable
           className={themeClass}
+          view={view}
+          messages={lang === "ko" ? koMessages : enMessages}
+          monthOptions={{
+            year: 2026,
+            month: 12,
+            today: "2026-12-10",
+            maxVisibleItems: 3,
+            getItemDate: (item) => {
+              const roomOffset = ROOMS.indexOf(item.column as (typeof ROOMS)[number]);
+              const idx = Number.parseInt(String(item.id).replace(/\D/g, ""), 10) || 1;
+              const day = ((Math.max(0, roomOffset) * 5 + idx) % 24) + 1;
+              return `2026-12-${String(day).padStart(2, "0")}`;
+            },
+          }}
           items={items}
           columns={columns}
           start="09:00"

@@ -38,6 +38,21 @@ Renderers return a string, a DOM node, or `null`. Edit events report proposed ch
 To activate an event-driven feature, set its callback property or attach a listener directly to
 `<elastic-timetable>`. Activate the feature this way before handling its events through ancestor delegation. Custom events bubble to ancestors.
 
+## Multi-view
+
+Set `view` to `timetable` (default), `agenda`, `board`, or `month`. Configure the calendar with `monthOptions`. By default, month view groups items by the ISO date (`YYYY-MM-DD`) in `item.column`. Enable day buttons on the existing `timetable` element with `onMonthDayClick(day, info)` or a direct `et-month-day-click` listener. The event detail is `{ day, info }`.
+
+```js
+Object.assign(timetable, {
+  view: "month",
+  items: [{ id: "session", column: "2026-12-10", start: "09:00", end: "09:30" }],
+  monthOptions: { year: 2026, month: 12, weekStartsOn: 1 },
+});
+timetable.addEventListener("et-month-day-click", ({ detail }) => {
+  console.log(detail.day.date);
+});
+```
+
 ## Pinned-top options
 
 - `pinnedTopItemClassName(item)` returns an optional CSS class for the pinned card.
