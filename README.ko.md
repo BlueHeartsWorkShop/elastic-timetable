@@ -3,7 +3,7 @@
 [![npm](https://img.shields.io/npm/v/@blueheartsworkshop/elastic-timetable-react?label=npm)](https://www.npmjs.com/package/@blueheartsworkshop/elastic-timetable-react)
 [![npm downloads](https://img.shields.io/npm/dm/@blueheartsworkshop/elastic-timetable?label=downloads)](https://www.npmjs.com/package/@blueheartsworkshop/elastic-timetable)
 [![CI](https://github.com/BlueHeartsWorkShop/elastic-timetable/actions/workflows/ci.yml/badge.svg)](https://github.com/BlueHeartsWorkShop/elastic-timetable/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/LICENSE)
 
 **v0.10.0** — React, Vue, Svelte, Web Component에서 기존 시간표에 아젠다·보드·월간 뷰가 추가되었습니다. 코어는 `computeMonthGrid`를 제공하며, 멀티뷰 메시지는 영어·한국어·일본어·아랍어를 지원합니다. [변경 기록](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/CHANGELOG.ko.md)
 

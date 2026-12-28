@@ -3,7 +3,7 @@
 [![npm](https://img.shields.io/npm/v/@blueheartsworkshop/elastic-timetable-react?label=npm)](https://www.npmjs.com/package/@blueheartsworkshop/elastic-timetable-react)
 [![npm downloads](https://img.shields.io/npm/dm/@blueheartsworkshop/elastic-timetable?label=downloads)](https://www.npmjs.com/package/@blueheartsworkshop/elastic-timetable)
 [![CI](https://github.com/BlueHeartsWorkShop/elastic-timetable/actions/workflows/ci.yml/badge.svg)](https://github.com/BlueHeartsWorkShop/elastic-timetable/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/LICENSE)
 
 A **React 19 · Vue 3.5+ · Svelte 5 · Web Components** timetable for booking screens where many short appointments land on the same rooms at the same time. Rows use a fixed time step; when several bookings fall into one row, that row grows in every column and cards stack in order instead of squeezing side by side or overlapping.
 
