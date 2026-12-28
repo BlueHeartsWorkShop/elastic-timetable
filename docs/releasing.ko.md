@@ -28,8 +28,7 @@
 ## npm 인증 및 환경 설정
 
 1. **npm 계정 및 공개 설정:** organization scope `@blueheartsworkshop` 아래에 배포하며 2FA를 활성화합니다. 다섯 패키지의 `publishConfig.access`가 `"public"`이고 워크플로가 `--access public`을 전달하므로 공개 패키지로 발행됩니다.
-2. **GitHub environment (`npm`):** 저장소 **Settings → Environments →** `npm`에 `NPM_TOKEN`(granular access token, _Read and write_ 권한, CI용 2FA bypass 활성)을 등록합니다. 필요하면 required reviewer를 지정해 수동 승인 단계를 추가할 수 있습니다.
-3. **OIDC Trusted Publishing 전환 (권장):** 패키지 생성 후에는 각 패키지에 이 저장소와 `release.yml`을 [trusted publisher](https://docs.npmjs.com/trusted-publishers)로 등록하고 장기 토큰(`NPM_TOKEN`)을 제거할 수 있습니다.
+2. **GitHub environment (`npm`) 및 OIDC Trusted Publishing:** 각 패키지에 `BlueHeartsWorkShop/elastic-timetable`과 `release.yml`(environment `npm`)을 [trusted publisher](https://docs.npmjs.com/trusted-publishers)로 등록해 `NPM_TOKEN` 시크릿 없이 OIDC로 배포합니다. 필요하면 **Settings → Environments →** `npm`에 required reviewer를 지정해 수동 승인 단계를 추가할 수 있습니다.
 
 ## 웹사이트·Storybook·프레임워크 데모 배포 (GitHub Pages)
 

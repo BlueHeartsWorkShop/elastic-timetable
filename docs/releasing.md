@@ -28,8 +28,7 @@ If publishing fails halfway through (for example core succeeded and a wrapper fa
 ## npm authentication and environment setup
 
 1. **npm account and public access:** Published under organization scope `@blueheartsworkshop` with 2FA enabled. All five packages set `publishConfig.access: "public"` and the workflow passes `--access public`.
-2. **GitHub environment (`npm`):** Under **Settings → Environments →** `npm`, add `NPM_TOKEN` (granular access token, _Read and write_ permission, 2FA bypass enabled for CI). Optionally add required reviewers for an extra approval gate.
-3. **OIDC Trusted Publishing (recommended):** Once packages exist on npm, register this repository and `release.yml` as the [trusted publisher](https://docs.npmjs.com/trusted-publishers) for each package and remove `NPM_TOKEN`.
+2. **GitHub environment (`npm`) & OIDC Trusted Publishing:** Register `BlueHeartsWorkShop/elastic-timetable` and `release.yml` (environment `npm`) as the [trusted publisher](https://docs.npmjs.com/trusted-publishers) for each package so CI publishes via OIDC with no `NPM_TOKEN` secret required. Optionally add required reviewers to **Settings → Environments →** `npm` for an extra approval gate.
 
 ## Website, Storybook, and demo deployment (GitHub Pages)
 
