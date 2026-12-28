@@ -1,6 +1,6 @@
 # @blueheartsworkshop/elastic-timetable-svelte
 
-[한국어](./README.ko.md)
+[한국어](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/packages/svelte/README.ko.md)
 
 Svelte 5 (Runes & Snippets) component for **elastic timetables** — booking grids where concurrent items stack inside a shared row that grows across every column in sync.
 
@@ -68,6 +68,37 @@ Requires Svelte `^5.20.0`, ESM only, with TypeScript definitions included. The s
 Set `view` to `timetable` (default), `agenda`, `board`, or `month`. Configure the calendar with `monthOptions`. By default, month view groups items by the ISO date (`YYYY-MM-DD`) in `item.column`. Pass the `onMonthDayClick(day, info)` callback to make day numbers interactive.
 
 ```svelte
+<!-- Timetable (default) -->
+<ElasticTimetable
+  view="timetable"
+  items={[{ id: "session", column: "2026-12-10", start: "09:00", end: "09:30" }]}
+  columns={[]}
+  start="09:00"
+  end="18:00"
+  step={10}
+/>
+
+<!-- Agenda — grouped list by column -->
+<ElasticTimetable
+  view="agenda"
+  items={[{ id: "session", column: "2026-12-10", start: "09:00", end: "09:30" }]}
+  columns={[]}
+  start="09:00"
+  end="18:00"
+  step={10}
+/>
+
+<!-- Board — column cards layout -->
+<ElasticTimetable
+  view="board"
+  items={[{ id: "session", column: "2026-12-10", start: "09:00", end: "09:30" }]}
+  columns={[]}
+  start="09:00"
+  end="18:00"
+  step={10}
+/>
+
+<!-- Month calendar -->
 <ElasticTimetable
   view="month"
   items={[{ id: "session", column: "2026-12-10", start: "09:00", end: "09:30" }]}

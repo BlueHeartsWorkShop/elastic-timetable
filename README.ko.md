@@ -1,6 +1,7 @@
 # elastic-timetable
 
 [![npm](https://img.shields.io/npm/v/@blueheartsworkshop/elastic-timetable-react?label=npm)](https://www.npmjs.com/package/@blueheartsworkshop/elastic-timetable-react)
+[![npm downloads](https://img.shields.io/npm/dm/@blueheartsworkshop/elastic-timetable?label=downloads)](https://www.npmjs.com/package/@blueheartsworkshop/elastic-timetable)
 [![CI](https://github.com/BlueHeartsWorkShop/elastic-timetable/actions/workflows/ci.yml/badge.svg)](https://github.com/BlueHeartsWorkShop/elastic-timetable/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 
@@ -49,8 +50,8 @@
 [English](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/README.md)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/images/timetable-ko-dark.png">
-  <img alt="방 세 개의 시간표. A 스튜디오에 09:00 예약이 세 개라서 세 방 모두 09:00 행이 세 줄 높이이고 긴 예약은 걸친 행 옆에 막대로 표시됩니다." src="./docs/images/timetable-ko-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/BlueHeartsWorkShop/elastic-timetable/main/docs/images/timetable-ko-dark.png">
+  <img alt="방 세 개의 시간표. A 스튜디오에 09:00 예약이 세 개라서 세 방 모두 09:00 행이 세 줄 높이이고 긴 예약은 걸친 행 옆에 막대로 표시됩니다." src="https://raw.githubusercontent.com/BlueHeartsWorkShop/elastic-timetable/main/docs/images/timetable-ko-light.png">
 </picture>
 
 A 스튜디오의 09:00 예약이 세 개라서 09:00 행은 모든 방에서 세 줄 높이로 맞춰집니다. 일반 캘린더라면 세 예약을 좁은 칸으로 나눠 나란히 배치했을 상황입니다.
@@ -146,7 +147,7 @@ table.items = [
 
 스타일은 순수 CSS이며 `--et-*` 변수로 조정합니다. 라이트·다크 모드를 지원하고 [Astryx](https://github.com/facebook/astryx) 기반 브리지(`themes/astryx.css`)와 독립 프리셋 3종(`neutral`, `matcha`, `y2k`)을 함께 제공합니다.
 
-<img alt="같은 시간표를 Astryx Neutral, Matcha, Y2K 테마로 그린 모습" src="./docs/images/themes.png">
+<img alt="같은 시간표를 Astryx Neutral, Matcha, Y2K 테마로 그린 모습" src="https://raw.githubusercontent.com/BlueHeartsWorkShop/elastic-timetable/main/docs/images/themes.png">
 
 ```css
 .my-schedule {
@@ -160,8 +161,8 @@ table.items = [
 
 ## 패키지
 
-| 패키지                                                              | 설명                                                               |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| 패키지                                                                                                                              | 설명                                                               |
+| ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
 | [`@blueheartsworkshop/elastic-timetable-react`](https://github.com/BlueHeartsWorkShop/elastic-timetable/tree/main/packages/react)   | React 19 컴포넌트와 기본 스타일 (코어 재내보내기 포함)             |
 | [`@blueheartsworkshop/elastic-timetable-vue`](https://github.com/BlueHeartsWorkShop/elastic-timetable/tree/main/packages/vue)       | Vue 3.5+ Composition API 컴포넌트와 scoped slots (코어 재내보내기) |
 | [`@blueheartsworkshop/elastic-timetable-svelte`](https://github.com/BlueHeartsWorkShop/elastic-timetable/tree/main/packages/svelte) | Svelte 5 Runes·Snippets 컴포넌트와 기본 스타일 (코어 재내보내기)   |
@@ -172,8 +173,8 @@ table.items = [
 
 ## 문서
 
-| 문서                                            | 설명                                                      |
-| ----------------------------------------------- | --------------------------------------------------------- |
+| 문서                                                                                                            | 설명                                                      |
+| --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
 | [React 컴포넌트 API](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/api.ko.md)          | Props, 키보드·스크린리더, 이동·리사이즈, 코어 API         |
 | [프레임워크 가이드](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/frameworks.ko.md)    | React · Vue · Svelte · Web Component 가이드               |
 | [레이아웃 동작 명세](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/behavior.ko.md)     | 테스트·스토리와 연결된 레이아웃 규칙 명세 (`R1`–`V12`)    |
@@ -221,7 +222,6 @@ CI는 Storybook 실제 브라우저 검사(전체 스토리 렌더링, 가상화
 - [x] 진행 막대 레인 수 제한(`maxBarLanes`), RTL, 인쇄 스타일
 - [x] 공식 Vue 3.5+(`@blueheartsworkshop/elastic-timetable-vue`) 및 Svelte 5(`@blueheartsworkshop/elastic-timetable-svelte`) 패키지·데모
 - [x] 같은 셀 `order` 재정렬, 카드↔막대 연동 강조·헤더 배지, 상단 고정 `pinnedTopItems` 밴드, `backgroundRanges`, `collapseEmptyRanges`, `nowIndicator="line"`
-
 
 ## 엔지니어링 노트
 

@@ -1,6 +1,6 @@
 # @blueheartsworkshop/elastic-timetable-vue
 
-[한국어](./README.ko.md)
+[한국어](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/packages/vue/README.ko.md)
 
 Vue 3.5+ component for **elastic timetables** — booking grids where concurrent items stack inside a shared row that grows across every column in sync.
 
@@ -71,30 +71,49 @@ function onMove(event: ItemChangeEvent<TimetableItem>) {
 Set `view` to `timetable` (default), `agenda`, `board`, or `month`. Configure the calendar with `monthOptions`. By default, month view groups items by the ISO date (`YYYY-MM-DD`) in `item.column`. Pass the `onMonthDayClick(day, info)` callback to make day numbers interactive.
 
 ```vue
-<script setup lang="ts">
-import { ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-vue";
-import "@blueheartsworkshop/elastic-timetable-vue/styles.css";
+<!-- Timetable (default) -->
+<ElasticTimetable
+  :items="items"
+  :columns="columns"
+  start="09:00"
+  end="18:00"
+  :step="10"
+/>
 
-function logDate(day: { date: string }) {
-  console.log(day.date);
-}
-</script>
+<!-- Agenda — grouped list by column -->
+<ElasticTimetable
+  view="agenda"
+  :items="items"
+  :columns="columns"
+  start="09:00"
+  end="18:00"
+  :step="10"
+/>
 
-<template>
-  <ElasticTimetable
-    view="month"
-    :items="[{ id: 'session', column: '2026-12-10', start: '09:00', end: '09:30' }]"
-    :columns="[]"
-    start="00:00"
-    end="24:00"
-    :step="60"
-    :month-options="{ year: 2026, month: 12, weekStartsOn: 1 }"
-    :on-month-day-click="logDate"
-  />
-</template>
+<!-- Board — column cards layout -->
+<ElasticTimetable
+  view="board"
+  :items="items"
+  :columns="columns"
+  start="09:00"
+  end="18:00"
+  :step="10"
+/>
+
+<!-- Month calendar -->
+<ElasticTimetable
+  view="month"
+  :items="[{ id: 'session', column: '2026-12-10', start: '09:00', end: '09:30' }]"
+  :columns="[]"
+  start="00:00"
+  end="24:00"
+  :step="60"
+  :month-options="{ year: 2026, month: 12, weekStartsOn: 1 }"
+  :on-month-day-click="logDate"
+/>
 ```
 
-## Features
+### Theming
 
 Full parity with `@blueheartsworkshop/elastic-timetable-react`:
 

@@ -1,6 +1,6 @@
 # Elastic Timetable Web Component
 
-[English](./README.md)
+[English](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/packages/wc/README.md)
 
 `@blueheartsworkshop/elastic-timetable-wc`는 같은 시간대에 예약이 몰리면 행을 늘려 카드를 쌓는 프레임워크 독립형 시간표입니다.
 
@@ -52,6 +52,13 @@ timetable.addEventListener("et-month-day-click", ({ detail }) => {
   console.log(detail.day.date);
 });
 ```
+
+### 서브 섹션: 뷰 옵션
+
+- **`view="timetable"`** (기본값) — 행이 탄력적으로 늘어나는 표준 시간표 그리드
+- **`view="agenda"`** — 열별로 정리된 목록 뷰, `includeEmptyColumns` 옵션으로 빈 열 표시/숨기기 가능
+- **`view="board"`** — 열 카드 레이아웃, `includeEmptyColumns` 옵션으로 빈 열 표시/숨기기 가능
+- **`view="month"`** — 월간 캘린더 뷰, `item.column`의 ISO 날짜(`YYYY-MM-DD`)로 일정을 묶으며 `onMonthDayClick`으로 인터랙티브한 날짜 버튼 제공
 
 ## 상단 고정 항목 옵션
 

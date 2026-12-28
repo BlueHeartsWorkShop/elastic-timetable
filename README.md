@@ -50,8 +50,8 @@ See the [API reference](https://github.com/BlueHeartsWorkShop/elastic-timetable/
 [한국어](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/README.ko.md)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/images/timetable-dark.png">
-  <img alt="A timetable with three rooms. Studio A has three bookings at 09:00, so the 09:00 row is three lines tall in all three rooms; long bookings show a bar beside the rows they cover." src="./docs/images/timetable-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/BlueHeartsWorkShop/elastic-timetable/main/docs/images/timetable-dark.png">
+  <img alt="A timetable with three rooms. Studio A has three bookings at 09:00, so the 09:00 row is three lines tall in all three rooms; long bookings show a bar beside the rows they cover." src="https://raw.githubusercontent.com/BlueHeartsWorkShop/elastic-timetable/main/docs/images/timetable-light.png">
 </picture>
 
 Studio A has three bookings at 09:00, so the 09:00 row expands to three lines across every room and keeps timestamps aligned. A traditional calendar would split those three bookings into narrow columns.
@@ -157,7 +157,7 @@ Times accept minutes, `"HH:mm"`, ISO strings, `Date`, `Temporal`, and dayjs/Mome
 
 Styles are plain CSS configured through `--et-*` custom properties with light/dark mode support. Ships an [Astryx](https://github.com/facebook/astryx) bridge (`themes/astryx.css`) and three standalone presets (`neutral`, `matcha`, `y2k`).
 
-<img alt="The same timetable in the Astryx Neutral, Matcha and Y2K themes." src="./docs/images/themes.png">
+<img alt="The same timetable in the Astryx Neutral, Matcha and Y2K themes." src="https://raw.githubusercontent.com/BlueHeartsWorkShop/elastic-timetable/main/docs/images/themes.png">
 
 ```css
 .my-schedule {
@@ -171,8 +171,8 @@ See [Theming and dark mode](https://github.com/BlueHeartsWorkShop/elastic-timeta
 
 ## Packages
 
-| Package                                                             | What it is                                                          |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Package                                                                                                                             | What it is                                                          |
+| ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
 | [`@blueheartsworkshop/elastic-timetable-react`](https://github.com/BlueHeartsWorkShop/elastic-timetable/tree/main/packages/react)   | React 19 component and default styles (re-exports the core)         |
 | [`@blueheartsworkshop/elastic-timetable-vue`](https://github.com/BlueHeartsWorkShop/elastic-timetable/tree/main/packages/vue)       | Vue 3.5+ Composition API component & scoped slots (re-exports core) |
 | [`@blueheartsworkshop/elastic-timetable-svelte`](https://github.com/BlueHeartsWorkShop/elastic-timetable/tree/main/packages/svelte) | Svelte 5 Runes & Snippets component and styles (re-exports core)    |
@@ -183,8 +183,8 @@ All five packages are versioned and released together on npm: [react](https://ww
 
 ## Documentation
 
-| Page                                                 | Covers                                                           |
-| ---------------------------------------------------- | ---------------------------------------------------------------- |
+| Page                                                                                                                 | Covers                                                           |
+| -------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
 | [React component API](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/api.md)                 | Props, keyboard & a11y, move & resize, core API                  |
 | [Framework guide](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/frameworks.md)              | React · Vue · Svelte · Web Component guide                       |
 | [Layout behavior specification](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/behavior.md)  | Numbered layout rules (`R1`–`V12`) backed by tests and stories   |
@@ -232,7 +232,6 @@ CI also runs real-browser Storybook checks (every story renders, virtualization,
 - [x] Duration-bar lane cap (`maxBarLanes`), RTL, and print styles
 - [x] Official Vue 3.5+ (`@blueheartsworkshop/elastic-timetable-vue`) and Svelte 5 (`@blueheartsworkshop/elastic-timetable-svelte`) packages and demos
 - [x] Same-cell `order` reordering, linked highlight & header badges, sticky `pinnedTopItems` band, `backgroundRanges`, `collapseEmptyRanges`, and `nowIndicator="line"`
-
 
 ## Engineering Note
 

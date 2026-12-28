@@ -1,6 +1,6 @@
 # Elastic Timetable Web Component
 
-[한국어](./README.ko.md)
+[한국어](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/packages/wc/README.ko.md)
 
 `@blueheartsworkshop/elastic-timetable-wc` provides a framework-free timetable whose rows grow to stack concurrent bookings.
 
@@ -53,7 +53,14 @@ timetable.addEventListener("et-month-day-click", ({ detail }) => {
 });
 ```
 
-## Pinned-top options
+### Sub-section: View options
+
+- **`view="timetable"`** (default) — Standard timetable grid where rows grow elastically
+- **`view="agenda"`** — Grouped list view, items arranged by column with optional `includeEmptyColumns`
+- **`view="board"`** — Column cards layout, cards arranged by column with optional `includeEmptyColumns`
+- **`view="month"`** — Month calendar view, groups items by ISO date (`YYYY-MM-DD`) in `item.column`, with `onMonthDayClick` for interactive day buttons
+
+### Pinned-top options
 
 - `pinnedTopItemClassName(item)` returns an optional CSS class for the pinned card.
 - `getPinnedTopItemText(item)` returns the label for pinned-card drag announcements. It defaults to the item's string `title` or its `id`. Use `renderPinnedTopItem` to customize visible card content.
