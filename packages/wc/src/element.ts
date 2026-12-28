@@ -549,8 +549,10 @@ export class ElasticTimetableElement extends BaseElement implements ElasticTimet
   #commitStructure(model: Model) {
     const view = this.#view as TimetableView;
     this.#stopSticky?.();
+    this.#stopSticky = undefined;
     if (model.props.view && model.props.view !== "timetable") {
       this.#stopVirtual?.();
+      this.#stopVirtual = undefined;
       view.root.hidden = true;
       this.#multiViewEl?.remove();
       const mvEl = renderWcMultiView(

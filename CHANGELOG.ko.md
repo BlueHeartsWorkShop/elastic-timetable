@@ -11,6 +11,19 @@
 
 ## [Unreleased]
 
+## [0.10.2] - 2026-12-28
+
+### Fixed
+
+- `exportToIcs` / `exportToCsv`: 축 정규화 로직을 공통 헬퍼(`normalizeExportInterval`)로 통일해 야간 축 당일 항목(`22:00–06:00` 축의 `22:00–23:00`) 및 주간 축 경계 이탈 항목(`09:00–18:00` 축의 `08:00–09:00`, `17:00–19:00`)이 다음 날로 밀리던 버그 수정.
+- `@blueheartsworkshop/elastic-timetable-wc`: `"timetable"` 뷰를 벗어날 때 `#stopVirtual`과 `#stopSticky`를 `undefined`로 초기화해 다시 `"timetable"`로 돌아왔을 때 가상화가 정상 재부착되도록 수정.
+- `findAvailableSlots`: `computeLayout`과 동일하게 `start`/`end` 유한성 검사, 숫자 역전 범위 거부(`typeof options.end !== "number"`), `rowCount > 100_000` `RangeError` 가드 추가.
+- `columnTrack`(`safeColumnLength`): 비유한/음수 숫자 길이 및 문자열 내 `\r`/`\n` 개행 문자 차단.
+
+### Changed
+
+- `docs/images/releasing-pipeline-{en,ko}.svg` 및 `scripts/doc-media/svg.mjs`의 배포 안내 문구를 OIDC 신뢰 배포 전용으로 정리.
+
 ## [0.10.1] - 2026-12-28
 
 ### Fixed

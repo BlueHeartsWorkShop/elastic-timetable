@@ -111,4 +111,41 @@ describe("Web Component multi-view (agenda, board, month)", () => {
     const results = await axe.run(el);
     expect(results.violations).toEqual([]);
   });
+
+  it("re-attaches virtualization when switching from agenda back to timetable", async () => {
+    const manyColumns = Array.from({ length: 30 }, (_, i) => ({
+      id: `room-${i}`,
+      label: `Room ${i}`,
+      width: 150,
+    }));
+    const scroller = document.createElement("div");
+    scroller.style.cssText = "width: 480px; height: 320px; overflow: auto;";
+    const el = document.createElement("elastic-timetable") as ElasticTimetableElement;
+    Object.assign(el, {
+      view: "timetable",
+      start: 0,
+      end: 1440,
+      step: 10,
+      columns: manyColumns,
+      items: [{ id: "late", column: "room-20", start: 1380, end: 1420, title: "Late" }],
+      virtualize: true,
+    });
+    scroller.append(el);
+    document.body.append(scroller);
+    mounted.push(scroller);
+
+    await expect.poll(() => el.querySelector(".et--virtual")).not.toBeNull();
+    expect(el.querySelector('.et-card[data-item="late"]')).toBeNull();
+    el.view = "agenda";
+    await expect.poll(() => el.querySelector('[data-view="agenda"]')).not.toBeNull();
+    el.view = "timetable";
+    await expect.poll(() => el.querySelector(".et--virtual:not([hidden])")).not.toBeNull();
+    expect(el.querySelector('.et-card[data-item="late"]')).toBeNull();
+
+    // After switching back, scrolling must re-render the virtual window around the scrolled row.
+    expect(el.scrollToColumn("room-20")).toBe(true);
+    scroller.scrollTop = scroller.scrollHeight;
+    scroller.dispatchEvent(new Event("scroll"));
+    await expect.poll(() => el.querySelector('.et-card[data-item="late"]')).not.toBeNull();
+  });
 });

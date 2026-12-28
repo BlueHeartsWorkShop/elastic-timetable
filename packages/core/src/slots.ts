@@ -112,8 +112,13 @@ export function findAvailableSlots<T extends TimetableItem>(options: FindAvailab
   const formatTime = options.formatTime ?? formatMinutes;
   const axisStart = parseTime(options.start);
   let axisEnd = parseTime(options.end);
-  if (axisEnd < axisStart) axisEnd += MINUTES_PER_DAY;
+  if (!Number.isFinite(axisStart) || !Number.isFinite(axisEnd)) {
+    throw new RangeError("start and end must be finite");
+  }
+  if (axisEnd < axisStart && typeof options.end !== "number") axisEnd += MINUTES_PER_DAY;
   if (!(axisEnd > axisStart)) throw new RangeError("end must be after start");
+  const rowCount = Math.ceil((axisEnd - axisStart) / step);
+  if (rowCount > 100_000) throw new RangeError("slot search row count must not exceed 100,000");
 
   const rawLimit = options.limit;
   const limit =
@@ -190,7 +195,6 @@ export function findAvailableSlots<T extends TimetableItem>(options: FindAvailab
   let after = options.after === undefined ? Number.NEGATIVE_INFINITY : parseTime(options.after);
   if (after < axisStart && after + MINUTES_PER_DAY <= axisEnd) after += MINUTES_PER_DAY;
 
-  const rowCount = Math.ceil((axisEnd - axisStart) / step);
   const maxStart = axisEnd - duration;
   const slots: AvailableSlot[] = [];
   const busyColumns: BusyColumn[] = states.map(({ column, items, blocked }) => ({

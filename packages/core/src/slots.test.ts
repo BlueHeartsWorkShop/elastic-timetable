@@ -304,6 +304,12 @@ describe("findAvailableSlots", () => {
       expect(() => findAvailableSlots({ ...base, step })).toThrow(RangeError);
     }
     expect(() => findAvailableSlots({ ...base, start: "09:00", end: "09:00" })).toThrow(RangeError);
+    expect(() => findAvailableSlots({ ...base, start: Number.NaN, end: 600 })).toThrow(RangeError);
+    expect(() => findAvailableSlots({ ...base, start: 540, end: Number.POSITIVE_INFINITY })).toThrow(RangeError);
+    expect(() => findAvailableSlots({ ...base, start: 600, end: 540 })).toThrow(RangeError);
+    expect(() =>
+      findAvailableSlots({ ...base, start: "00:00", end: "24:00", step: 0.001, limit: Number.POSITIVE_INFINITY }),
+    ).toThrow(RangeError);
   });
 
   it("blocks slots around overnight items, including items starting after midnight", () => {

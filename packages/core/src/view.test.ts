@@ -67,6 +67,10 @@ describe("view helpers", () => {
     expect(columnTrack({ ...colA, width: "2fr" })).toBe("minmax(var(--_et-column-min-width), 2fr)");
     expect(columnTrack({ ...colA, width: "16rem", minWidth: "10rem" })).toBe("minmax(10rem, 16rem)");
     expect(columnTrack({ ...colA, width: "auto" })).toBe("auto");
+    expect(columnTrack({ ...colA, width: Number.NaN })).toBe("minmax(var(--_et-column-min-width), 1fr)");
+    expect(columnTrack({ ...colA, width: Number.POSITIVE_INFINITY })).toBe("minmax(var(--_et-column-min-width), 1fr)");
+    expect(columnTrack({ ...colA, width: -10 })).toBe("minmax(var(--_et-column-min-width), 1fr)");
+    expect(columnTrack({ ...colA, width: "120px\ncolor: red" })).toBe("minmax(var(--_et-column-min-width), 1fr)");
 
     expect(columnMinExpr(colA)).toBe("var(--_et-column-min-width)");
     expect(columnMinExpr({ ...colA, minWidth: 140 })).toBe("140px");

@@ -149,6 +149,35 @@ describe("exportToIcs", () => {
     expect(ics).toContain("DTEND:20261202T020000\r\n");
   });
 
+  it("keeps same-day overnight-axis items and daytime out-of-axis items on the base date", () => {
+    const night = exportToIcs(
+      [
+        { id: "same-day", column: "a", start: "22:00", end: "23:00" },
+        { id: "next-day", column: "a", start: "01:00", end: "02:00" },
+      ],
+      cols,
+      { date: "2026-12-01", axisStart: "22:00", axisEnd: "06:00" },
+    );
+    expect(night).toContain("UID:same-day@elastic-timetable\r\n");
+    expect(night).toContain("DTSTART:20261201T220000\r\n");
+    expect(night).toContain("DTEND:20261201T230000\r\n");
+    expect(night).toContain("DTSTART:20261202T010000\r\n");
+    expect(night).toContain("DTEND:20261202T020000\r\n");
+
+    const day = exportToIcs(
+      [
+        { id: "before", column: "a", start: "08:00", end: "09:00" },
+        { id: "after", column: "a", start: "17:00", end: "19:00" },
+      ],
+      cols,
+      { date: "2026-12-01", axisStart: "09:00", axisEnd: "18:00" },
+    );
+    expect(day).toContain("DTSTART:20261201T080000\r\n");
+    expect(day).toContain("DTEND:20261201T090000\r\n");
+    expect(day).toContain("DTSTART:20261201T170000\r\n");
+    expect(day).toContain("DTEND:20261201T190000\r\n");
+  });
+
   it("strips disallowed controls and folds UTF-8 lines to at most 75 octets", () => {
     const ics = exportToIcs([{ id: "e1", column: "a", start: "09:00", end: "10:00" }], cols, {
       getSummary: () => `${"한글🙂".repeat(30)}\u0001tail`,
@@ -286,13 +315,26 @@ describe("exportToCsv", () => {
   it("normalizes item times relative to an overnight axis and keeps same times at zero duration", () => {
     const csv = exportToCsv(
       [
+        { id: "evening", column: "a", start: "22:00", end: "23:00" },
         { id: "early", column: "a", start: "01:00", end: "02:00" },
         { id: "same", column: "a", start: "23:00", end: "23:00" },
       ],
       cols,
       { axisStart: "22:00", axisEnd: "06:00" },
     );
+    expect(csv).toContain("evening,a,Room A,22:00,23:00,60,,,,");
     expect(csv).toContain("early,a,Room A,01:00,02:00,60,,,,");
     expect(csv).toContain("same,a,Room A,23:00,23:00,0,,,,");
+
+    const dayCsv = exportToCsv(
+      [
+        { id: "before", column: "a", start: "08:00", end: "09:00" },
+        { id: "after", column: "a", start: "17:00", end: "19:00" },
+      ],
+      cols,
+      { axisStart: "09:00", axisEnd: "18:00" },
+    );
+    expect(dayCsv).toContain("before,a,Room A,08:00,09:00,60,,,,");
+    expect(dayCsv).toContain("after,a,Room A,17:00,19:00,120,,,,");
   });
 });

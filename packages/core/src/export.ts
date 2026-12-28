@@ -178,25 +178,7 @@ export function exportToIcs<T extends TimetableItem>(
   for (const item of items) {
     const column = columnById.get(item.column) ?? fallbackColumn(item.column);
     const baseMs = staticDate ?? parseIcsDate(typeof dateOption === "function" ? dateOption(column) : dateOption);
-    let start = parseTime(item.start);
-    let end = parseTime(item.end);
-
-    // Axis normalization: shift start/end by MINUTES_PER_DAY if outside axis boundaries
-    let dayShift = 0;
-    if (options.axisStart !== undefined) {
-      const axisStartMin = parseTime(options.axisStart);
-      if (start < axisStartMin) dayShift++;
-    }
-    if (options.axisEnd !== undefined && dayShift === 0) {
-      const axisEndMin = parseTime(options.axisEnd);
-      if (end > axisEndMin) dayShift++;
-    }
-    if (dayShift > 0) {
-      start += dayShift * MINUTES_PER_DAY;
-      end += dayShift * MINUTES_PER_DAY;
-    }
-    // end < start fix: handles midnight-crossing events (e.g., 23:00–01:00)
-    if (end < start) end += MINUTES_PER_DAY;
+    const [start, end] = normalizeExportInterval(item.start, item.end, options.axisStart, options.axisEnd, parseTime);
 
     const startTime = splitIcsTime(start);
     const endTime = splitIcsTime(end);
@@ -230,11 +212,33 @@ export function exportToIcs<T extends TimetableItem>(
   return `${lines.map(foldIcsLine).join("\r\n")}\r\n`;
 }
 
+function normalizeExportInterval(
+  rawStart: TimeInput,
+  rawEnd: TimeInput,
+  axisStartOption: TimeInput | undefined,
+  axisEndOption: TimeInput | undefined,
+  parseTime: (input: TimeInput) => number,
+): [number, number] {
+  let start = parseTime(rawStart);
+  let end = parseTime(rawEnd);
+  if (axisStartOption !== undefined) {
+    const axisStart = parseTime(axisStartOption);
+    let axisEnd = axisEndOption !== undefined ? parseTime(axisEndOption) : axisStart + MINUTES_PER_DAY;
+    if (axisEnd < axisStart && typeof axisEndOption !== "number") axisEnd += MINUTES_PER_DAY;
+    if (start < axisStart && start + MINUTES_PER_DAY < axisEnd) {
+      start += MINUTES_PER_DAY;
+      end += MINUTES_PER_DAY;
+    }
+  }
+  if (end < start) end += MINUTES_PER_DAY;
+  return [start, end];
+}
+
 function escapeCsvField(value: CsvCellValue, sanitizeFormulas: boolean): string {
   if (value === null || value === undefined) return "";
   let text = String(value);
   if (sanitizeFormulas && typeof value === "string" && /^[=+\-@\t\r]/.test(text)) {
-    text = "'" + text;
+    text = `'${text}`;
   }
   return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
@@ -269,25 +273,7 @@ export function exportToCsv<T extends TimetableItem>(
 
   for (const item of items) {
     const column = columnById.get(item.column) ?? fallbackColumn(item.column);
-    let start = parseTime(item.start);
-    let end = parseTime(item.end);
-
-    // Axis normalization: shift start/end by MINUTES_PER_DAY if outside axis boundaries
-    let dayShift = 0;
-    if (options.axisStart !== undefined) {
-      const axisStartMin = parseTime(options.axisStart);
-      if (start < axisStartMin) dayShift++;
-    }
-    if (options.axisEnd !== undefined && dayShift === 0) {
-      const axisEndMin = parseTime(options.axisEnd);
-      if (end > axisEndMin) dayShift++;
-    }
-    if (dayShift > 0) {
-      start += dayShift * MINUTES_PER_DAY;
-      end += dayShift * MINUTES_PER_DAY;
-    }
-    // end < start fix: handles midnight-crossing events; 09:00–09:00 gives duration 0
-    if (end < start) end += MINUTES_PER_DAY;
+    const [start, end] = normalizeExportInterval(item.start, item.end, options.axisStart, options.axisEnd, parseTime);
 
     const row: CsvCellValue[] = [
       item.id,

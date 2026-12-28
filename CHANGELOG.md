@@ -12,6 +12,19 @@ changes; they are listed under **Breaking**.
 
 ## [Unreleased]
 
+## [0.10.2] - 2026-12-28
+
+### Fixed
+
+- `exportToIcs` / `exportToCsv`: fixed axis normalization so same-day items on overnight axes (e.g. `22:00–23:00` on `22:00–06:00`) and out-of-bounds items on daytime axes (`08:00–09:00`, `17:00–19:00` on `09:00–18:00`) are no longer shifted to the next day (`normalizeExportInterval`).
+- `@blueheartsworkshop/elastic-timetable-wc`: reset `#stopVirtual` and `#stopSticky` to `undefined` when switching away from `"timetable"` view so virtualization properly re-attaches when returning to `"timetable"`.
+- `findAvailableSlots`: added finite `start`/`end` validation, numeric inverted-range rejection (`typeof options.end !== "number"`), and a `100_000` row-count `RangeError` guard matching `computeLayout`.
+- `columnTrack` (`safeColumnLength`): rejected non-finite/negative numeric lengths and `\r`/`\n` characters in string CSS lengths.
+
+### Changed
+
+- Updated `docs/images/releasing-pipeline-{en,ko}.svg` and `scripts/doc-media/svg.mjs` to document OIDC Trusted Publishing only.
+
 ## [0.10.1] - 2026-12-28
 
 ### Fixed

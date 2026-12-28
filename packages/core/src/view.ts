@@ -255,8 +255,11 @@ export function findRowForTime(
 
 export const formatCssLength = (value: number | string): string => (typeof value === "number" ? `${value}px` : value);
 
-const safeColumnLength = (value: LeafColumn["width"]): string | undefined =>
-  value === undefined || (typeof value === "string" && /[;{}]/.test(value)) ? undefined : formatCssLength(value);
+const safeColumnLength = (value: LeafColumn["width"]): string | undefined => {
+  if (value === undefined) return undefined;
+  if (typeof value === "number") return Number.isFinite(value) && value >= 0 ? formatCssLength(value) : undefined;
+  return /[;{}\r\n]/.test(value) ? undefined : formatCssLength(value);
+};
 
 export function columnTrack(col: LeafColumn): string {
   const minWidth = safeColumnLength(col.minWidth);

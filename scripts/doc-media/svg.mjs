@@ -590,7 +590,7 @@ function releasingPipeline(lang) {
   <rect x="310" y="196" width="206" height="68" rx="6" fill="#ffffff" stroke="#d4a72c"/>
   <text x="413" y="219" text-anchor="middle" class="bt">${ko ? "2. 실제 배포 실행" : "2. Publish run"}</text>
   <text x="413" y="238" text-anchor="middle" class="mono-o">publish = true</text>
-  <text x="413" y="254" text-anchor="middle" class="sub">${ko ? "NPM_TOKEN 또는 OIDC" : "NPM_TOKEN or OIDC"}</text>
+  <text x="413" y="254" text-anchor="middle" class="sub">${ko ? "OIDC 신뢰 배포" : "OIDC Trusted Publishing"}</text>
 
   <path d="M516 230 L552 230" stroke="#bc4c00" stroke-width="1.5" marker-end="url(#rarr-o)"/>
 
