@@ -7,7 +7,36 @@
 
 A **React 19 · Vue 3.5+ · Svelte 5 · Web Components** timetable for booking screens where many short appointments land on the same rooms at the same time. Rows use a fixed time step; when several bookings fall into one row, that row grows in every column and cards stack in order instead of squeezing side by side or overlapping.
 
-**v0.10.0** — Agenda, board, and month views join the timetable in React, Vue, Svelte, and Web Components. Core adds `computeMonthGrid`, and multi-view messages ship in English, Korean, Japanese, and Arabic. [Changelog](./CHANGELOG.md)
+**v0.10.0** — Agenda, board, and month views join the timetable in React, Vue, Svelte, and Web Components. Core adds `computeMonthGrid`, and multi-view messages ship in English, Korean, Japanese, and Arabic. [Changelog](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/CHANGELOG.md)
+
+### Multi-view
+
+Set `view` to `timetable` (default), `agenda` (grouped list), `board` (column cards), or `month` (calendar). Configure the calendar with `monthOptions`. By default, month view groups items by the ISO date (`YYYY-MM-DD`) in `item.column`. Pass the `onMonthDayClick(day, info)` callback to make day numbers interactive.
+
+```tsx
+<!-- Timetable (default) -->
+<ElasticTimetable items={items} columns={columns} start="09:00" end="18:00" step={10} />
+
+<!-- Agenda — grouped list by column -->
+<ElasticTimetable view="agenda" items={items} columns={columns} start="09:00" end="18:00" step={10} />
+
+<!-- Board — column cards layout -->
+<ElasticTimetable view="board" items={items} columns={columns} start="09:00" end="18:00" step={10} />
+
+<!-- Month calendar -->
+<ElasticTimetable
+  view="month"
+  items={[{ id: "session", column: "2026-12-10", start: "09:00", end: "09:30" }]}
+  columns={[]}
+  start="00:00"
+  end="24:00"
+  step={60}
+  monthOptions={{ year: 2026, month: 12, weekStartsOn: 1 }}
+  onMonthDayClick={(day) => console.log(day.date)}
+/>
+```
+
+See the [API reference](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/api.md) and [framework guide](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/frameworks.md) for options and adapter setup.
 
 **v0.8.1** — Fixes for collapsed groups, availability search, export safety, and accessibility; Svelte now requires `^5.20.0`.
 
@@ -18,7 +47,7 @@ A **React 19 · Vue 3.5+ · Svelte 5 · Web Components** timetable for booking s
 [Svelte 5 demo](https://blueheartsworkshop.github.io/elastic-timetable/demos/svelte/) ·
 [Docs](https://blueheartsworkshop.github.io/elastic-timetable/docs/api) ·
 [Storybook](https://blueheartsworkshop.github.io/elastic-timetable/storybook/) ·
-[한국어](./README.ko.md)
+[한국어](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/README.ko.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/images/timetable-dark.png">
@@ -27,7 +56,7 @@ A **React 19 · Vue 3.5+ · Svelte 5 · Web Components** timetable for booking s
 
 Studio A has three bookings at 09:00, so the 09:00 row expands to three lines across every room and keeps timestamps aligned. A traditional calendar would split those three bookings into narrow columns.
 
-> **Status:** early development (v0.x). The API may change. Changes are recorded in [CHANGELOG.md](./CHANGELOG.md).
+> **Status:** early development (v0.x). The API may change. Changes are recorded in [CHANGELOG.md](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/CHANGELOG.md).
 
 ## Why elastic-timetable?
 
@@ -68,7 +97,7 @@ export function Schedule() {
 }
 ```
 
-ESM only, with bundled TypeScript types. See the [Framework guide](./docs/frameworks.md) for Vue 3.5+ and Svelte 5 examples, and the [React component API](./docs/api.md) for full props, keyboard and screen-reader behavior, and large-table virtualization.
+ESM only, with bundled TypeScript types. See the [Framework guide](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/frameworks.md) for Vue 3.5+ and Svelte 5 examples, and the [React component API](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/api.md) for full props, keyboard and screen-reader behavior, and large-table virtualization.
 
 ### Multi-view
 
@@ -78,11 +107,11 @@ Add `view="agenda"` to the React quick-start component.
 <ElasticTimetable view="agenda" items={items} columns={columns} start="09:00" end="18:00" step={10} />;
 ```
 
-See the [API reference](./docs/api.md) and [framework guide](./docs/frameworks.md) for options and adapter setup.
+See the [API reference](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/api.md) and [framework guide](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/frameworks.md) for options and adapter setup.
 
 ### Web Component
 
-For plain HTML/TypeScript, or other frameworks such as Angular and Solid, use the `<elastic-timetable>` custom element from `@blueheartsworkshop/elastic-timetable-wc`. Pass the time axis as HTML attributes and data as JS properties. See the [Framework guide](./docs/frameworks.md#web-component) for details.
+For plain HTML/TypeScript, or other frameworks such as Angular and Solid, use the `<elastic-timetable>` custom element from `@blueheartsworkshop/elastic-timetable-wc`. Pass the time axis as HTML attributes and data as JS properties. See the [Framework guide](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/frameworks.md#web-component) for details.
 
 ```html
 <elastic-timetable start="09:00" end="18:00" step="10"></elastic-timetable>
@@ -107,7 +136,7 @@ table.items = [
 
 ## Key features
 
-Built for front-desk scheduling screens at clinics, studios, and salons. Every rule carries an ID (`R1`–`V12`) in the [layout behavior specification](./docs/behavior.md) paired with tests and Storybook stories.
+Built for front-desk scheduling screens at clinics, studios, and salons. Every rule carries an ID (`R1`–`V12`) in the [layout behavior specification](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/behavior.md) paired with tests and Storybook stories.
 
 - **Multi-view** — Set `view` to `timetable`, `agenda` (grouped list), `board` (column cards), or `month` (calendar).
 - **Elastic row height:** Busy rows grow across every column so empty rooms stay aligned horizontally.
@@ -117,12 +146,12 @@ Built for front-desk scheduling screens at clinics, studios, and salons. Every r
 - **Editing and booking UX (v0.3.0–v0.5.0):** Pointer, touch long-press, and keyboard move (`onItemMove`), start/end edge resize (`onItemResize`, `resizeEdges`), same-cell `order` drag/keyboard reorder (`onItemReorder`), linked card↔bar highlight (`activeItemId`) and fine-grained callbacks, sticky pinned top band (`pinnedTopItems`) with bidirectional drag, declarative `backgroundRanges`, `collapseEmptyRanges`, `nowIndicator="line"`, refusal reasons (`.et-drop-reason`), `isCellDisabled`, empty-cell range selection (`onRangeSelect`), HTML5 external drops (`onExternalDrop`), and imperative `ref` scrolling.
 - **Accessibility, RTL, print, and large tables:** `role="grid"` roving tabindex, `aria-current="time"`, `dir="rtl"` mirroring, `@media print` styling, `prefers-contrast: more`, `forced-colors`, and sticky-safe focus scrolling verified with `axe-core`, plus automatic 2D CSS Grid virtualization and `hidden="until-found"` `Ctrl+F` search from 1,500 cells upward.
 - **Strict validation:** Malformed times, duplicate IDs, and `NaN` `order` throw instead of silently drawing bad schedules.
-- **Time localization** — Use `timeAdapter` to customize time formatting and parsing and `arMessages` for Arabic labels and keyboard announcements in React, Vue, and Svelte. [API documentation](docs/api.md#time-formatting-and-timeadapter)
+- **Time localization** — Use `timeAdapter` to customize time formatting and parsing and `arMessages` for Arabic labels and keyboard announcements in React, Vue, and Svelte. [API documentation](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/api.md#time-formatting-and-timeadapter)
 
 Times accept minutes, `"HH:mm"`, ISO strings, `Date`, `Temporal`, and dayjs/Moment objects.
 
 - **Booking display and availability** — All four adapters support collapsible column groups, linked booking highlights, buffer indicators, mobile snap and compact presets, and `findAvailableSlots`.
-- **Core helpers without a UI** — `createIntervalIndex` answers overlap queries per column from a static zero-dependency index ([API](docs/api.md#createintervalindex-api)), `createTemporalTimeAdapter` / `temporalToMinutes` format and convert `Temporal.PlainTime` values with an `Intl` fallback ([API](docs/api.md#temporal-createtemporaltimeadapter-temporaltominutes)), and `computeAgenda` builds a column-grouped agenda list from the same items and columns ([API](docs/api.md#computeagenda-api)).
+- **Core helpers without a UI** — `createIntervalIndex` answers overlap queries per column from a static zero-dependency index ([API](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/api.md#createintervalindex-api)), `createTemporalTimeAdapter` / `temporalToMinutes` format and convert `Temporal.PlainTime` values with an `Intl` fallback ([API](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/api.md#temporal-createtemporaltimeadapter-temporaltominutes)), and `computeAgenda` builds a column-grouped agenda list from the same items and columns ([API](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/api.md#computeagenda-api)).
 
 ## Themes
 
@@ -138,33 +167,33 @@ Styles are plain CSS configured through `--et-*` custom properties with light/da
 }
 ```
 
-See [Theming and dark mode](./docs/theming.md) for all variables and [Customizing styles](./docs/customizing.md) for selectors, `@layer`, Tailwind, and CSS Modules.
+See [Theming and dark mode](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/theming.md) for all variables and [Customizing styles](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/customizing.md) for selectors, `@layer`, Tailwind, and CSS Modules.
 
 ## Packages
 
 | Package                                                             | What it is                                                          |
 | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| [`@blueheartsworkshop/elastic-timetable-react`](./packages/react)   | React 19 component and default styles (re-exports the core)         |
-| [`@blueheartsworkshop/elastic-timetable-vue`](./packages/vue)       | Vue 3.5+ Composition API component & scoped slots (re-exports core) |
-| [`@blueheartsworkshop/elastic-timetable-svelte`](./packages/svelte) | Svelte 5 Runes & Snippets component and styles (re-exports core)    |
-| [`@blueheartsworkshop/elastic-timetable-wc`](./packages/wc)         | `<elastic-timetable>` custom element and styles (re-exports core)   |
-| [`@blueheartsworkshop/elastic-timetable`](./packages/core)          | Framework-free layout engine, DOM controllers, and shared CSS       |
+| [`@blueheartsworkshop/elastic-timetable-react`](https://github.com/BlueHeartsWorkShop/elastic-timetable/tree/main/packages/react)   | React 19 component and default styles (re-exports the core)         |
+| [`@blueheartsworkshop/elastic-timetable-vue`](https://github.com/BlueHeartsWorkShop/elastic-timetable/tree/main/packages/vue)       | Vue 3.5+ Composition API component & scoped slots (re-exports core) |
+| [`@blueheartsworkshop/elastic-timetable-svelte`](https://github.com/BlueHeartsWorkShop/elastic-timetable/tree/main/packages/svelte) | Svelte 5 Runes & Snippets component and styles (re-exports core)    |
+| [`@blueheartsworkshop/elastic-timetable-wc`](https://github.com/BlueHeartsWorkShop/elastic-timetable/tree/main/packages/wc)         | `<elastic-timetable>` custom element and styles (re-exports core)   |
+| [`@blueheartsworkshop/elastic-timetable`](https://github.com/BlueHeartsWorkShop/elastic-timetable/tree/main/packages/core)          | Framework-free layout engine, DOM controllers, and shared CSS       |
 
-All five packages are versioned and released together on npm: [react](https://www.npmjs.com/package/@blueheartsworkshop/elastic-timetable-react), [vue](https://www.npmjs.com/package/@blueheartsworkshop/elastic-timetable-vue), [svelte](https://www.npmjs.com/package/@blueheartsworkshop/elastic-timetable-svelte), [wc](https://www.npmjs.com/package/@blueheartsworkshop/elastic-timetable-wc), [core](https://www.npmjs.com/package/@blueheartsworkshop/elastic-timetable). Try the live demos for [React / landing](https://blueheartsworkshop.github.io/elastic-timetable/), [Vue 3](https://blueheartsworkshop.github.io/elastic-timetable/demos/vue/), and [Svelte 5](https://blueheartsworkshop.github.io/elastic-timetable/demos/svelte/). React 18 or plain DOM/Canvas apps can use the core and `./dom` controllers directly ([Framework guide](./docs/frameworks.md)).
+All five packages are versioned and released together on npm: [react](https://www.npmjs.com/package/@blueheartsworkshop/elastic-timetable-react), [vue](https://www.npmjs.com/package/@blueheartsworkshop/elastic-timetable-vue), [svelte](https://www.npmjs.com/package/@blueheartsworkshop/elastic-timetable-svelte), [wc](https://www.npmjs.com/package/@blueheartsworkshop/elastic-timetable-wc), [core](https://www.npmjs.com/package/@blueheartsworkshop/elastic-timetable). Try the live demos for [React / landing](https://blueheartsworkshop.github.io/elastic-timetable/), [Vue 3](https://blueheartsworkshop.github.io/elastic-timetable/demos/vue/), and [Svelte 5](https://blueheartsworkshop.github.io/elastic-timetable/demos/svelte/). React 18 or plain DOM/Canvas apps can use the core and `./dom` controllers directly ([Framework guide](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/frameworks.md)).
 
 ## Documentation
 
 | Page                                                 | Covers                                                           |
 | ---------------------------------------------------- | ---------------------------------------------------------------- |
-| [React component API](./docs/api.md)                 | Props, keyboard & a11y, move & resize, core API                  |
-| [Framework guide](./docs/frameworks.md)              | React · Vue · Svelte · Web Component guide                       |
-| [Layout behavior specification](./docs/behavior.md)  | Numbered layout rules (`R1`–`V12`) backed by tests and stories   |
-| [Theming and dark mode](./docs/theming.md)           | `--et-*` CSS variables, light/dark mode, Astryx themes           |
-| [Customizing styles](./docs/customizing.md)          | Public selectors, style recipes, `@layer`, Tailwind, CSS Modules |
-| [Rendering performance](./docs/performance.md)       | CSS Grid benchmarks, 2D virtualization, and `Ctrl+F`             |
-| [Comparing calendar libraries](./docs/comparison.md) | Calendar library comparison and framework guide                  |
-| [Storybook](./docs/storybook.md)                     | Rule & showcase stories plus CI browser verification             |
-| [Releasing](./docs/releasing.md)                     | 5-package npm release flow and GitHub Pages deploy               |
+| [React component API](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/api.md)                 | Props, keyboard & a11y, move & resize, core API                  |
+| [Framework guide](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/frameworks.md)              | React · Vue · Svelte · Web Component guide                       |
+| [Layout behavior specification](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/behavior.md)  | Numbered layout rules (`R1`–`V12`) backed by tests and stories   |
+| [Theming and dark mode](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/theming.md)           | `--et-*` CSS variables, light/dark mode, Astryx themes           |
+| [Customizing styles](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/customizing.md)          | Public selectors, style recipes, `@layer`, Tailwind, CSS Modules |
+| [Rendering performance](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/performance.md)       | CSS Grid benchmarks, 2D virtualization, and `Ctrl+F`             |
+| [Comparing calendar libraries](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/comparison.md) | Calendar library comparison and framework guide                  |
+| [Storybook](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/storybook.md)                     | Rule & showcase stories plus CI browser verification             |
+| [Releasing](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/releasing.md)                     | 5-package npm release flow and GitHub Pages deploy               |
 
 Website: [blueheartsworkshop.github.io/elastic-timetable](https://blueheartsworkshop.github.io/elastic-timetable/)
 
@@ -204,6 +233,13 @@ CI also runs real-browser Storybook checks (every story renders, virtualization,
 - [x] Official Vue 3.5+ (`@blueheartsworkshop/elastic-timetable-vue`) and Svelte 5 (`@blueheartsworkshop/elastic-timetable-svelte`) packages and demos
 - [x] Same-cell `order` reordering, linked highlight & header badges, sticky `pinnedTopItems` band, `backgroundRanges`, `collapseEmptyRanges`, and `nowIndicator="line"`
 
+
+## Engineering Note
+
+Read the full architecture deep dive and design trade-offs on the engineering blog:
+
+- [Building a Timetable Where Overlapping Bookings Never Squish](https://blueheartsworkshop.github.io/notes/elastic-timetable-layout.html)
+
 ## License
 
-[MIT](./LICENSE)
+[MIT](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/LICENSE)
