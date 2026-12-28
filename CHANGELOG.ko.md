@@ -11,6 +11,15 @@
 
 ## [Unreleased]
 
+## [0.10.1] - 2026-12-28
+
+### Fixed
+
+- `README.md`, `README.ko.md`, `packages/react/README.md`, `packages/react/README.ko.md`의 `tsx` 멀티뷰 예제 코드 블록 내 HTML 주석(`<!-- ... -->`)을 TypeScript 주석(`// ...`)으로 수정.
+- `packages/react/README.md`의 잘못된 GitHub 문서 링크(`packages/react/docs/*` → `docs/*`) 수정.
+- `packages/core/README.ko.md`의 멀티뷰 영문 문단을 한국어로 번역하고, `apps/storybook/src/docs/Introduction.mdx`의 중복·깨진 `docs/behavior.md` 행 제거.
+- `AGENTS.md` 및 Storybook MDX 가이드의 멀티뷰 문서 갱신 사항 통합.
+
 ## [0.10.0] - 2026-12-27
 
 ### Added

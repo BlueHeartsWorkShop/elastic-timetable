@@ -59,6 +59,8 @@ layout.skipped; // 범위 밖이거나 존재하지 않는 열의 일정
 
 `computeMonthGrid(items, columns?, options?)`는 렌더러에서 사용할 7열 달력의 `weeks`와 배치에서 제외된 항목을 반환합니다. 기본 날짜는 `item.column`의 ISO 날짜(`YYYY-MM-DD`)이며 `getItemDate`로 바꿀 수 있습니다.
 
+어댑터 패키지에서는 `view`를 `timetable`(기본값), `agenda`(열별 목록), `board`(열별 카드), `month`(월간 달력)로 설정합니다. 달력은 `monthOptions`로 구성하며, 기본적으로 `item.column`의 ISO 날짜(`YYYY-MM-DD`)를 기준으로 일정을 묶습니다. `onMonthDayClick(day, info)` 콜백을 전달하면 날짜 번호를 버튼으로 표시합니다.
+
 ```ts
 import { computeMonthGrid } from "@blueheartsworkshop/elastic-timetable";
 

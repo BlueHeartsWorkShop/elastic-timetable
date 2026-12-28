@@ -12,6 +12,15 @@ changes; they are listed under **Breaking**.
 
 ## [Unreleased]
 
+## [0.10.1] - 2026-12-28
+
+### Fixed
+
+- Replaced invalid HTML comments (`<!-- ... -->`) with TypeScript comments (`// ...`) inside `tsx` multi-view code examples in `README.md`, `README.ko.md`, `packages/react/README.md`, and `packages/react/README.ko.md`.
+- Fixed broken GitHub documentation URLs in `packages/react/README.md` (`packages/react/docs/*` → `docs/*`).
+- Translated the multi-view paragraph in `packages/core/README.ko.md` to Korean and removed the duplicate/broken `docs/behavior.md` row from `apps/storybook/src/docs/Introduction.mdx`.
+- Integrated multi-view documentation updates across `AGENTS.md` and Storybook MDX guides.
+
 ## [0.10.0] - 2026-12-27
 
 ### Added

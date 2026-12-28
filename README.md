@@ -7,23 +7,23 @@
 
 A **React 19 · Vue 3.5+ · Svelte 5 · Web Components** timetable for booking screens where many short appointments land on the same rooms at the same time. Rows use a fixed time step; when several bookings fall into one row, that row grows in every column and cards stack in order instead of squeezing side by side or overlapping.
 
-**v0.10.0** — Agenda, board, and month views join the timetable in React, Vue, Svelte, and Web Components. Core adds `computeMonthGrid`, and multi-view messages ship in English, Korean, Japanese, and Arabic. [Changelog](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/CHANGELOG.md)
+**v0.10.1** — Agenda, board, and month views join the timetable in React, Vue, Svelte, and Web Components. Core adds `computeMonthGrid`, and multi-view messages ship in English, Korean, Japanese, and Arabic. [Changelog](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/CHANGELOG.md)
 
 ### Multi-view
 
 Set `view` to `timetable` (default), `agenda` (grouped list), `board` (column cards), or `month` (calendar). Configure the calendar with `monthOptions`. By default, month view groups items by the ISO date (`YYYY-MM-DD`) in `item.column`. Pass the `onMonthDayClick(day, info)` callback to make day numbers interactive.
 
 ```tsx
-<!-- Timetable (default) -->
+// Timetable (default)
 <ElasticTimetable items={items} columns={columns} start="09:00" end="18:00" step={10} />
 
-<!-- Agenda — grouped list by column -->
+// Agenda — grouped list by column
 <ElasticTimetable view="agenda" items={items} columns={columns} start="09:00" end="18:00" step={10} />
 
-<!-- Board — column cards layout -->
+// Board — column cards layout
 <ElasticTimetable view="board" items={items} columns={columns} start="09:00" end="18:00" step={10} />
 
-<!-- Month calendar -->
+// Month calendar
 <ElasticTimetable
   view="month"
   items={[{ id: "session", column: "2026-12-10", start: "09:00", end: "09:30" }]}

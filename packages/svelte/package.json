@@ -1,6 +1,6 @@
 {
   "name": "@blueheartsworkshop/elastic-timetable-svelte",
-  "version": "0.10.0",
+  "version": "0.10.1",
   "description": "Svelte 5 calendar component and resource scheduler. Multi-view timetable, agenda, board, and month layouts with elastic rows that expand to stack concurrent bookings and built-in WCAG accessibility support.",
   "license": "MIT",
   "author": "blueheart0 (https://github.com/blueheart0)",

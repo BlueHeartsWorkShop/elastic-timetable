@@ -105,6 +105,16 @@ const columns = [
 `view`는 `timetable`(기본값), `agenda`, `board`, `month`를 지원합니다. 월간 뷰는 `monthOptions`로 설정하며, 기본적으로 `item.column`의 ISO 날짜(`YYYY-MM-DD`)로 일정을 묶습니다. 날짜 번호를 버튼으로 표시하려면 콜백 `onMonthDayClick(day, info)`를 전달합니다.
 
 ```tsx
+// 시간표 (기본값)
+<ElasticTimetable items={items} columns={columns} start="09:00" end="18:00" step={10} />
+
+// 아젠다 — 열별 목록
+<ElasticTimetable view="agenda" items={items} columns={columns} start="09:00" end="18:00" step={10} />
+
+// 보드 — 열 카드 레이아웃
+<ElasticTimetable view="board" items={items} columns={columns} start="09:00" end="18:00" step={10} />
+
+// 월간 달력
 <ElasticTimetable
   view="month"
   items={[{ id: "session", column: "2026-12-10", start: "09:00", end: "09:30" }]}

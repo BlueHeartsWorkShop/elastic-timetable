@@ -10,7 +10,7 @@
 
 ## 저장소 구조
 
-- `packages/core` (`@blueheartsworkshop/elastic-timetable`): 의존성 없는 프레임워크 무관 레이아웃 엔진(`computeLayout`, `flattenColumns`, `toMinutes`, `formatMinutes`), 무의존성 보조 모듈(`intervalIndex.ts`의 `createIntervalIndex`, `agenda.ts`의 `computeAgenda`, `month.ts`의 `computeMonthGrid`, `timeAdapter.ts`의 `createTemporalTimeAdapter`/`temporalToMinutes`), `./dom` 공용 상호작용·가상화 컨트롤러, `./styles.css` 및 `./themes/astryx*.css` 단일 원본.
+- `packages/core` (`@blueheartsworkshop/elastic-timetable`): 의존성 없는 프레임워크 무관 레이아웃 엔진(`computeLayout`, `flattenColumns`, `toMinutes`, `formatMinutes`), 핵심 보조 모듈(`intervalIndex.ts`의 `createIntervalIndex`, `agenda.ts`의 `computeAgenda`, `month.ts`의 `computeMonthGrid`, `timeAdapter.ts`의 `createTemporalTimeAdapter`/`temporalToMinutes`), `./dom` 공용 상호작용·가상화 컨트롤러, `./styles.css` 및 `./themes/astryx*.css` 단일 원본.
 - **멀티뷰**: React, Vue, Svelte, Web Component 어댑터는 `view`로 시간표(`timetable`), 아젠다(`agenda`), 보드(`board`), 월간(`month`)을 선택합니다.
 - `packages/react` (`@blueheartsworkshop/elastic-timetable-react`): React 19 `<ElasticTimetable>` 어댑터.
 - `packages/vue` (`@blueheartsworkshop/elastic-timetable-vue`): Vue 3.5+ `<ElasticTimetable>` 어댑터 (`#item`/`#time`/`#column-header` scoped slots, `useTemplateRef` 핸들).

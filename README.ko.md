@@ -5,23 +5,23 @@
 [![CI](https://github.com/BlueHeartsWorkShop/elastic-timetable/actions/workflows/ci.yml/badge.svg)](https://github.com/BlueHeartsWorkShop/elastic-timetable/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/LICENSE)
 
-**v0.10.0** — React, Vue, Svelte, Web Component에서 기존 시간표에 아젠다·보드·월간 뷰가 추가되었습니다. 코어는 `computeMonthGrid`를 제공하며, 멀티뷰 메시지는 영어·한국어·일본어·아랍어를 지원합니다. [변경 기록](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/CHANGELOG.ko.md)
+**v0.10.1** — React, Vue, Svelte, Web Component에서 기존 시간표에 아젠다·보드·월간 뷰가 추가되었습니다. 코어는 `computeMonthGrid`를 제공하며, 멀티뷰 메시지는 영어·한국어·일본어·아랍어를 지원합니다. [변경 기록](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/CHANGELOG.ko.md)
 
 ### 멀티뷰
 
 `view`는 `timetable`(기본값), `agenda`(열별 목록), `board`(열별 카드), `month`(월간 달력)를 선택할 수 있습니다. 달력을 구성하려면 `monthOptions`를 사용합니다. 기본적으로 월간 뷰는 `item.column`의 ISO 날짜(`YYYY-MM-DD`)로 일정을 묶습니다. 날짜 번호를 버튼으로 표시하려면 콜백 `onMonthDayClick(day, info)`를 전달합니다.
 
 ```tsx
-<!-- 시간표 (기본값) -->
+// 시간표 (기본값)
 <ElasticTimetable items={items} columns={columns} start="09:00" end="18:00" step={10} />
 
-<!-- 아젠다 — 열별 그룹된 목록 -->
+// 아젠다 — 열별 그룹된 목록
 <ElasticTimetable view="agenda" items={items} columns={columns} start="09:00" end="18:00" step={10} />
 
-<!-- 보드 — 열 카드 레이아웃 -->
+// 보드 — 열 카드 레이아웃
 <ElasticTimetable view="board" items={items} columns={columns} start="09:00" end="18:00" step={10} />
 
-<!-- 월간 달력 -->
+// 월간 달력
 <ElasticTimetable
   view="month"
   items={[{ id: "session", column: "2026-12-10", start: "09:00", end: "09:30" }]}

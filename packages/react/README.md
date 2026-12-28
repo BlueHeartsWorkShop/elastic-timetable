@@ -105,16 +105,16 @@ Full props, keyboard shortcuts, accessibility, RTL, print, and core API: [React 
 Set `view` to `timetable` (default), `agenda` (grouped list), `board` (column cards), or `month` (calendar). Configure the calendar with `monthOptions`. By default, month view groups items by the ISO date (`YYYY-MM-DD`) in `item.column`. Pass the `onMonthDayClick(day, info)` callback to make day numbers interactive.
 
 ```tsx
-<!-- Timetable (default) -->
+// Timetable (default)
 <ElasticTimetable items={items} columns={columns} start="09:00" end="18:00" step={10} />
 
-<!-- Agenda — grouped list by column -->
+// Agenda — grouped list by column
 <ElasticTimetable view="agenda" items={items} columns={columns} start="09:00" end="18:00" step={10} />
 
-<!-- Board — column cards layout -->
+// Board — column cards layout
 <ElasticTimetable view="board" items={items} columns={columns} start="09:00" end="18:00" step={10} />
 
-<!-- Month calendar -->
+// Month calendar
 <ElasticTimetable
   view="month"
   items={[{ id: "session", column: "2026-12-10", start: "09:00", end: "09:30" }]}
@@ -127,7 +127,7 @@ Set `view` to `timetable` (default), `agenda` (grouped list), `board` (column ca
 />;
 ```
 
-See the [API reference](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/packages/react/docs/api.md) and [framework guide](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/packages/react/docs/frameworks.md) for options and adapter setup.
+See the [API reference](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/api.md) and [framework guide](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/frameworks.md) for options and adapter setup.
 
 ### Theming
 

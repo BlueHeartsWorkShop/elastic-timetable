@@ -59,6 +59,8 @@ See the [layout behavior specification](https://blueheartsworkshop.github.io/ela
 
 `computeMonthGrid(items, columns?, options?)` returns seven-column calendar `weeks` and skipped items for your renderer. Dates come from `item.column` (`YYYY-MM-DD`) by default and can be resolved with `getItemDate`.
 
+Set `view` to `timetable` (default), `agenda` (grouped list), `board` (column cards), or `month` (calendar) in the adapter packages. Configure the calendar with `monthOptions`. By default, month view groups items by the ISO date (`YYYY-MM-DD`) in `item.column`. Pass the `onMonthDayClick(day, info)` callback to make day numbers interactive.
+
 ```ts
 import { computeMonthGrid } from "@blueheartsworkshop/elastic-timetable";
 
