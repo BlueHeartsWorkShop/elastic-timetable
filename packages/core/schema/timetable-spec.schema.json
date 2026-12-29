@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blueheartsworkshop.github.io/elastic-timetable/schemas/timetable-spec.schema.json",
+  "title": "Elastic Timetable declarative spec",
+  "description": "JSON Schema for the YAML/JSON-serializable timetable specification accepted by validateTimetableSpec and resolveTimetableFromSpec.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["columns"],
+  "properties": {
+    "version": { "const": 1 },
+    "view": { "enum": ["timetable", "agenda", "board", "month"] },
+    "locale": { "type": "string", "minLength": 1 },
+    "timeAxis": { "$ref": "#/$defs/timeAxis" },
+    "columns": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/column" }
+    },
+    "items": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/item" }
+    },
+    "monthOptions": { "$ref": "#/$defs/monthOptions" }
+  },
+  "$defs": {
+    "timeAxis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end", "stepMinutes"],
+      "properties": {
+        "start": { "$ref": "#/$defs/timeInput" },
+        "end": { "$ref": "#/$defs/timeInput" },
+        "stepMinutes": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "timeInput": {
+      "oneOf": [{ "type": "number" }, { "type": "string" }]
+    },
+    "length": {
+      "oneOf": [{ "type": "number", "minimum": 0 }, { "type": "string" }]
+    },
+    "column": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "label": { "type": "string" },
+        "width": { "$ref": "#/$defs/length" },
+        "minWidth": { "$ref": "#/$defs/length" },
+        "pinned": { "enum": ["start", "end"] },
+        "collapsible": { "type": "boolean" },
+        "children": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/column" }
+        }
+      }
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "columnId", "start", "end"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "columnId": { "type": "string", "minLength": 1 },
+        "start": { "$ref": "#/$defs/timeInput" },
+        "end": { "$ref": "#/$defs/timeInput" },
+        "title": { "type": "string" },
+        "groupId": { "type": "string" },
+        "meta": { "$ref": "#/$defs/meta" }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "propertyNames": {
+        "not": { "enum": ["__proto__", "constructor", "prototype"] }
+      },
+      "additionalProperties": { "$ref": "#/$defs/metaValue" }
+    },
+    "metaValue": {
+      "oneOf": [
+        { "type": "string" },
+        { "type": "number" },
+        { "type": "boolean" },
+        { "type": "null" },
+        { "$ref": "#/$defs/meta" },
+        {
+          "type": "array",
+          "items": { "$ref": "#/$defs/metaValue" }
+        }
+      ]
+    },
+    "monthOptions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "year": { "type": "number" },
+        "month": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "weekStartsOn": { "enum": [0, 1] },
+        "today": { "type": "string" },
+        "maxVisibleItems": { "type": "number", "minimum": 0 },
+        "weekdayLabels": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

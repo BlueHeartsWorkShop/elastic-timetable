@@ -11,6 +11,14 @@
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-29
+
+### Added
+
+- `packages/core/src/spec/`에 선언적 YAML/JSON 시간표 스펙을 추가했습니다. `TimetableSpec` 타입, 검증 함수 `validateTimetableSpec`, 코어 입력으로 변환하는 `resolveTimetableFromSpec`, 구조화된 검증 오류를 담는 `TimetableSpecError`를 제공합니다.
+- 편집기 연동과 스키마 검증에 사용할 JSON Schema Draft 2020-12 정의를 `packages/core/schema/timetable-spec.schema.json`에 추가했습니다.
+- 코어 패키지의 `./spec` 경로에서 스펙 API를 내보내고 패키지 루트에서도 다시 내보냅니다.
+
 ## [0.10.2] - 2026-12-28
 
 ### Fixed
@@ -280,7 +288,8 @@
   스크롤바를 보정합니다.
 - 페이지 내 찾기(Ctrl+F)가 그려지지 않은 항목도 찾습니다(`findInPage`, `getItemText`).
 
-[Unreleased]: https://github.com/BlueHeartsWorkShop/elastic-timetable/compare/v0.10.0...HEAD
+[Unreleased]: https://github.com/BlueHeartsWorkShop/elastic-timetable/compare/v0.11.0...HEAD
+[0.11.0]: https://github.com/BlueHeartsWorkShop/elastic-timetable/releases/tag/v0.11.0
 [0.10.0]: https://github.com/BlueHeartsWorkShop/elastic-timetable/compare/v0.9.1...v0.10.0
 [0.9.0]: https://github.com/BlueHeartsWorkShop/elastic-timetable/compare/v0.8.1...v0.9.0
 [0.8.1]: https://github.com/BlueHeartsWorkShop/elastic-timetable/compare/v0.8.0...v0.8.1

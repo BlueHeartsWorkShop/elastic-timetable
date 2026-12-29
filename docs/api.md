@@ -640,7 +640,42 @@ for (const p of layout.placements) {
 }
 ```
 
-### Exported TypeScript types
+## Declarative YAML/JSON Timetable Template Spec
+
+A `TimetableSpec` defines a timetable as data. It requires `columns` and accepts optional `version` (`1`), `view`, `locale`, `timeAxis`, `items`, and `monthOptions`. Each item's `columnId` must refer to a leaf column.
+
+```yaml
+version: 1
+timeAxis:
+  start: "09:00"
+  end: "18:00"
+  stepMinutes: 30
+columns:
+  - id: room-a
+items:
+  - id: booking-1
+    columnId: room-a
+    start: "09:00"
+    end: "09:30"
+```
+
+Parse JSON with `JSON.parse` or YAML with your application's YAML parser before calling the spec API. Import the API from `@blueheartsworkshop/elastic-timetable/spec` or from the package root.
+
+- `validateTimetableSpec(input)` returns the validated input as a `TimetableSpec`.
+- `resolveTimetableFromSpec(input)` validates the input and returns a `ResolvedTimetableSpec` with `columns`, `items`, `timeAxis`, `view`, `locale`, and `monthOptions`. It maps `columnId` to `column` and `stepMinutes` to `step`. The default axis is `00:00` to `24:00` in 60-minute steps.
+- Both functions throw `TimetableSpecError` on invalid input. Each entry in `error.issues` has a `path`, `code`, and `message`.
+
+```ts
+import { computeLayout } from "@blueheartsworkshop/elastic-timetable";
+import { resolveTimetableFromSpec } from "@blueheartsworkshop/elastic-timetable/spec";
+
+const spec = resolveTimetableFromSpec(JSON.parse(jsonText));
+const layout = computeLayout(spec.items, spec.columns, spec.timeAxis);
+```
+
+Use the bundled [JSON Schema Draft 2020-12](../packages/core/schema/timetable-spec.schema.json) for editor completion and schema validation. Runtime validation also checks constraints such as unique IDs and leaf-column references.
+
+## Exported TypeScript types
 
 - **Core (`@blueheartsworkshop/elastic-timetable`)**: `ColumnDef` (`width`, `minWidth`, `pinned`), `LeafColumn`, `ColumnPin`, `ColumnResizeEvent`, `ColumnReorderEvent`, `ColumnReorderPreview`, `ColumnSiblingInfo`, `ColumnReorderTarget`, `ResizeEdge` (`"start" | "end"`), `TimetableItem`, `LayoutOptions`, `TimetableLayout`, `Placement`, `CardPlacement`, `BarPlacement`, `Row`, `HeaderCell`, `PinnedTopItem`, `RenderPinnedTopItemContext`, `MoveToPinnedTopEvent`, `ScheduleFromPinnedTopEvent`, `PinnedTopMoveEvent`, `PinnedTopGroup`, `BackgroundRangeKind`, `BackgroundRange`, `BackgroundBandPlacement`, `ResolvedBackgroundRanges`, `CollapsedRangeSummary`, `CollapsedRangesOptions`, `CollapsedRangesResult`, `NowIndicatorMode`, `NowIndicatorPosition`, `OverlapCandidate`, `FindOverlappingOptions`, `SelectionAction`, `SelectionChangeEvent`, `ComputeNextSelectionOptions`, `ComputeNextSelectionResult`, `BatchMoveMember`, `BatchItemMoveEvent`, `BatchMoveBuildResult`, `TimeAdapter`, `ResolvedTimeAdapter`, `IntlTimeAdapterOptions`, `ScheduleHistory`, `ScheduleHistoryOptions`, `ScheduleHistorySnapshot`, `HistoryKeyAction`.
 - **History helpers (`@blueheartsworkshop/elastic-timetable`)**: `createScheduleHistory`, `historyKeyAction`, `applyItemChange`.

@@ -10,6 +10,12 @@ Customization follows three levels, from safest to most specific. Start with the
 | 2. Element selectors    | Styling beyond the variables                      | CSS targeting the public classes and `data-*` attributes below                     |
 | 3. Class & render props | Per-item/cell classes and inner markup            | `itemClassName`, `cellClassName`, `renderItem`, `renderTime`, `renderColumnHeader` |
 
+## Customizing a timetable from a YAML or JSON template
+
+Use the template to configure the view, time axis, columns, and items. Parse the file and call `resolveTimetableFromSpec`, then pass the returned `columns`, `items`, `view`, and fields from `timeAxis` (`start`, `end`, and `step`) to your framework adapter. For the month view, also pass `monthOptions`.
+
+Apply themes through CSS and set styling props or renderers in the adapter. For example, include a category in an item's `meta` and use `itemClassName` to give items in that category a CSS class. [Template format and validation](./api.md#declarative-yamljson-timetable-template-spec)
+
 ## Loading the CSS
 
 The stylesheet is plain CSS with no runtime. Import it once, before your own CSS. Importing the same paths from `-vue`, `-svelte`, or the core package (`@blueheartsworkshop/elastic-timetable`) loads the exact same stylesheet.

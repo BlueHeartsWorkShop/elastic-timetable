@@ -12,6 +12,14 @@ changes; they are listed under **Breaking**.
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-29
+
+### Added
+
+- Added a declarative YAML/JSON timetable spec in `packages/core/src/spec/`. The API provides the `TimetableSpec` type, `validateTimetableSpec` for validation, `resolveTimetableFromSpec` for converting a spec to core inputs, and `TimetableSpecError` with structured validation issues.
+- Included the JSON Schema Draft 2020-12 definition at `packages/core/schema/timetable-spec.schema.json` for editor tooling and schema validation.
+- Exported the spec API from the core package's `./spec` subpath and re-exported it from the package root.
+
 ## [0.10.2] - 2026-12-28
 
 ### Fixed
@@ -282,7 +290,8 @@ First public release.
   by CSS Grid, with the scrollbar corrected from measured row heights.
 - Find in page (Ctrl+F) keeps finding items that are not rendered (`findInPage`, `getItemText`).
 
-[Unreleased]: https://github.com/BlueHeartsWorkShop/elastic-timetable/compare/v0.10.0...HEAD
+[Unreleased]: https://github.com/BlueHeartsWorkShop/elastic-timetable/compare/v0.11.0...HEAD
+[0.11.0]: https://github.com/BlueHeartsWorkShop/elastic-timetable/releases/tag/v0.11.0
 [0.10.0]: https://github.com/BlueHeartsWorkShop/elastic-timetable/compare/v0.9.1...v0.10.0
 [0.9.0]: https://github.com/BlueHeartsWorkShop/elastic-timetable/compare/v0.8.1...v0.9.0
 [0.8.1]: https://github.com/BlueHeartsWorkShop/elastic-timetable/compare/v0.8.0...v0.8.1

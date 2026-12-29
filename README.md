@@ -99,6 +99,43 @@ export function Schedule() {
 
 ESM only, with bundled TypeScript types. See the [Framework guide](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/frameworks.md) for Vue 3.5+ and Svelte 5 examples, and the [React component API](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/api.md) for full props, keyboard and screen-reader behavior, and large-table virtualization.
 
+### Declarative YAML spec
+
+Schedules can be defined as plain YAML/JSON templates and validated before rendering. Resolve the spec into core-ready `columns`, `items` (with `columnId` mapped to `column`), `timeAxis` (`step`), `view`, `locale`, and `monthOptions` for `computeLayout` or any framework adapter:
+
+```yaml
+version: 1
+view: timetable # timetable | agenda | board | month
+locale: en
+timeAxis:
+  start: "09:00"
+  end: "18:00"
+  stepMinutes: 10
+columns:
+  - id: mon
+    label: Monday
+    children:
+      - id: mon-a
+        label: Room A
+      - id: mon-b
+        label: Room B
+items:
+  - id: b1
+    columnId: mon-a
+    start: "09:00"
+    end: "09:30"
+    title: Kim · Fitting
+```
+
+```ts
+import { computeLayout, resolveTimetableFromSpec } from "@blueheartsworkshop/elastic-timetable";
+
+const resolved = resolveTimetableFromSpec(spec); // throws TimetableSpecError with issues
+const layout = computeLayout(resolved.items, resolved.columns, resolved.timeAxis);
+```
+
+Parse YAML with any YAML library you already use — core has zero runtime dependencies. The JSON Schema Draft 2020-12 at [`packages/core/schema/timetable-spec.schema.json`](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/packages/core/schema/timetable-spec.schema.json) describes the accepted keys and can power editor autocomplete. Validation rejects unknown keys, duplicate column/item IDs, items pointing at non-leaf columns, invalid views or time axes, and prototype pollution keys.
+
 ### Multi-view
 
 Add `view="agenda"` to the React quick-start component.

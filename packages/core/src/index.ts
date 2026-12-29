@@ -131,6 +131,20 @@ export {
   type FindAvailableSlotsOptions,
   findAvailableSlots,
 } from "./slots.js";
+export {
+  type ResolvedTimetableItem,
+  type ResolvedTimetableSpec,
+  type ResolvedTimetableTimeAxis,
+  resolveTimetableFromSpec,
+  type SpecValidationIssue,
+  type TimetableItemSpec,
+  type TimetableMonthOptionsSpec,
+  type TimetableSpec,
+  TimetableSpecError,
+  type TimetableTimeAxisSpec,
+  type TimetableViewSpec,
+  validateTimetableSpec,
+} from "./spec/index.js";
 export { formatMinutes, minutesToDate, splitMinutes, toMinutes } from "./time.js";
 export {
   createIntlTimeAdapter,

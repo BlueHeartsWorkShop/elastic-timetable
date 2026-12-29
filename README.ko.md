@@ -89,6 +89,43 @@ export function Schedule() {
 
 ESM 전용이며 TypeScript 타입이 포함되어 있습니다. Vue 3.5+와 Svelte 5 사용법은 [프레임워크 가이드](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/frameworks.ko.md), 전체 props·키보드·스크린리더·큰 표 가상화는 [React 컴포넌트 API](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/docs/api.ko.md)를 참고하세요.
 
+### 선언적 YAML 스펙
+
+시간표를 YAML/JSON 템플릿으로 선언하고 렌더링 전에 검증할 수 있습니다. 스펙을 `columns`, `items`(`columnId` → `column` 변환), `timeAxis`(`step` 변환), `view`, `locale`, `monthOptions`로 정규화해 `computeLayout`과 모든 프레임워크 어댑터에서 바로 사용합니다:
+
+```yaml
+version: 1
+view: timetable # timetable | agenda | board | month
+locale: ko-KR
+timeAxis:
+  start: "09:00"
+  end: "18:00"
+  stepMinutes: 10
+columns:
+  - id: mon
+    label: 월요일
+    children:
+      - id: mon-a
+        label: A실
+      - id: mon-b
+        label: B실
+items:
+  - id: b1
+    columnId: mon-a
+    start: "09:00"
+    end: "09:30"
+    title: 김 · 피팅
+```
+
+```ts
+import { computeLayout, resolveTimetableFromSpec } from "@blueheartsworkshop/elastic-timetable";
+
+const resolved = resolveTimetableFromSpec(spec); // 문제가 있으면 issues를 담은 TimetableSpecError를 던짐
+const layout = computeLayout(resolved.items, resolved.columns, resolved.timeAxis);
+```
+
+YAML 파싱은 사용 중인 YAML 라이브러리로 처리하세요. 코어의 런타임 의존성은 0개입니다. JSON Schema Draft 2020-12 문서 [`packages/core/schema/timetable-spec.schema.json`](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/packages/core/schema/timetable-spec.schema.json)가 허용 키를 정의하며 에디터 자동 완성에 사용할 수 있습니다. 검증은 알 수 없는 키, 중복 열/항목 ID, 리프가 아닌 열을 참조하는 항목, 잘못된 `view`·`timeAxis`, 프로토타입 오염 키를 거부합니다.
+
 ### 멀티뷰
 
 빠른 시작 예제의 React 컴포넌트에 `view="agenda"`를 추가합니다.

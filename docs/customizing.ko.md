@@ -10,6 +10,12 @@
 | 2. 요소 선택자      | 변수로 조절되지 않는 세부 스타일          | 아래 공개 클래스·`data-*` 속성에 CSS 작성                                          |
 | 3. 클래스·렌더 prop | 일정·셀별 클래스 및 내부 마크업           | `itemClassName`, `cellClassName`, `renderItem`, `renderTime`, `renderColumnHeader` |
 
+## YAML 또는 JSON 템플릿으로 만든 시간표 꾸미기
+
+템플릿에서 뷰, 시간 축, 열, 항목을 지정합니다. 파일을 파싱한 뒤 `resolveTimetableFromSpec`을 호출하고, 반환된 `columns`, `items`, `view`와 `timeAxis`의 `start`, `end`, `step`을 프레임워크 어댑터에 전달합니다. 월간 뷰에는 `monthOptions`도 전달합니다.
+
+테마는 CSS로 적용하고 스타일 prop이나 렌더러는 어댑터에서 지정합니다. 예를 들어 항목의 `meta`에 분류를 넣고 `itemClassName`으로 해당 분류의 항목에 CSS 클래스를 붙일 수 있습니다. [템플릿 형식과 검증](./api.ko.md#선언적-yamljson-시간표-템플릿-스펙)
+
 ## CSS 불러오기
 
 스타일시트는 런타임이 없는 일반 CSS입니다. 직접 작성한 CSS보다 먼저 한 번만 불러오세요. `-react` 대신 `-vue`, `-svelte`, 또는 코어 패키지(`@blueheartsworkshop/elastic-timetable`) 경로를 써도 동일한 CSS가 로드됩니다.

@@ -640,7 +640,42 @@ for (const p of layout.placements) {
 }
 ```
 
-### 내보내는 TypeScript 타입
+## 선언적 YAML/JSON 시간표 템플릿 스펙
+
+`TimetableSpec`은 시간표를 데이터로 정의합니다. `columns`는 필수이며 `version`(`1`), `view`, `locale`, `timeAxis`, `items`, `monthOptions`는 선택 사항입니다. 각 항목의 `columnId`는 리프 열을 가리켜야 합니다.
+
+```yaml
+version: 1
+timeAxis:
+  start: "09:00"
+  end: "18:00"
+  stepMinutes: 30
+columns:
+  - id: room-a
+items:
+  - id: booking-1
+    columnId: room-a
+    start: "09:00"
+    end: "09:30"
+```
+
+스펙 API를 호출하기 전에 JSON은 `JSON.parse`로, YAML은 애플리케이션에서 사용하는 YAML 파서로 읽습니다. API는 `@blueheartsworkshop/elastic-timetable/spec` 또는 패키지 루트에서 가져올 수 있습니다.
+
+- `validateTimetableSpec(input)`은 검증한 입력을 `TimetableSpec` 타입으로 반환합니다.
+- `resolveTimetableFromSpec(input)`은 입력을 검증하고 `columns`, `items`, `timeAxis`, `view`, `locale`, `monthOptions`를 담은 `ResolvedTimetableSpec`을 반환합니다. `columnId`는 `column`으로, `stepMinutes`는 `step`으로 변환합니다. 기본 시간 축은 `00:00`부터 `24:00`까지 60분 간격입니다.
+- 두 함수 모두 입력이 유효하지 않으면 `TimetableSpecError`를 던집니다. `error.issues`의 각 항목에는 `path`, `code`, `message`가 있습니다.
+
+```ts
+import { computeLayout } from "@blueheartsworkshop/elastic-timetable";
+import { resolveTimetableFromSpec } from "@blueheartsworkshop/elastic-timetable/spec";
+
+const spec = resolveTimetableFromSpec(JSON.parse(jsonText));
+const layout = computeLayout(spec.items, spec.columns, spec.timeAxis);
+```
+
+패키지에 포함된 [JSON Schema Draft 2020-12](../packages/core/schema/timetable-spec.schema.json)를 편집기 자동 완성과 스키마 검증에 사용할 수 있습니다. 런타임 검증에서는 ID 중복과 리프 열 참조도 확인합니다.
+
+## 내보내는 TypeScript 타입
 
 - **코어 (`@blueheartsworkshop/elastic-timetable`)**: `ColumnDef` (`width`, `minWidth`, `pinned`), `LeafColumn`, `ColumnPin`, `ColumnResizeEvent`, `ColumnReorderEvent`, `ColumnReorderPreview`, `ColumnSiblingInfo`, `ColumnReorderTarget`, `ResizeEdge` (`"start" | "end"`), `TimetableItem`, `LayoutOptions`, `TimetableLayout`, `Placement`, `CardPlacement`, `BarPlacement`, `Row`, `HeaderCell`, `PinnedTopItem`, `RenderPinnedTopItemContext`, `MoveToPinnedTopEvent`, `ScheduleFromPinnedTopEvent`, `PinnedTopMoveEvent`, `PinnedTopGroup`, `BackgroundRangeKind`, `BackgroundRange`, `BackgroundBandPlacement`, `ResolvedBackgroundRanges`, `CollapsedRangeSummary`, `CollapsedRangesOptions`, `CollapsedRangesResult`, `NowIndicatorMode`, `NowIndicatorPosition`, `OverlapCandidate`, `FindOverlappingOptions`, `SelectionAction`, `SelectionChangeEvent`, `ComputeNextSelectionOptions`, `ComputeNextSelectionResult`, `BatchMoveMember`, `BatchItemMoveEvent`, `BatchMoveBuildResult`, `TimeAdapter`, `ResolvedTimeAdapter`, `IntlTimeAdapterOptions`, `ScheduleHistory`, `ScheduleHistoryOptions`, `ScheduleHistorySnapshot`, `HistoryKeyAction`.
 - **실행 취소 헬퍼 (`@blueheartsworkshop/elastic-timetable`)**: `createScheduleHistory`, `historyKeyAction`, `applyItemChange`.
