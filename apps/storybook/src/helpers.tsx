@@ -50,10 +50,10 @@ export function Example<T extends TimetableItem, P extends PinnedTopItem = Pinne
   let skipped: string | null = null;
   if (showSkipped) {
     const { start, end, step, mode, minLines, nextDayColumn } = props;
-    const layout = computeLayout(props.items, props.columns, {
-      start,
-      end,
-      step,
+    const layout = computeLayout(props.items ?? [], props.columns ?? [], {
+      start: start ?? "00:00",
+      end: end ?? "24:00",
+      step: step ?? 60,
       ...(mode === undefined ? {} : { mode }),
       ...(minLines === undefined ? {} : { minLines }),
       ...(nextDayColumn === undefined ? {} : { nextDayColumn }),

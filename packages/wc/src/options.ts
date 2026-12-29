@@ -37,6 +37,7 @@ import type {
   TimeInput,
   TimetableItem,
   TimetableMessages,
+  TimetableSpec,
   TimetableView,
   VirtualizeOption,
 } from "@blueheartsworkshop/elastic-timetable";
@@ -122,6 +123,7 @@ export type ElasticTimetableEventMap = {
 };
 
 export interface Options extends Partial<Callbacks> {
+  spec?: string | TimetableSpec;
   items: readonly TimetableItem[];
   columns: readonly ColumnDef[];
   view?: TimetableView;
@@ -265,6 +267,7 @@ export const attributes = {
       value === "timetable" || value === "agenda" || value === "board" || value === "month" ? value : undefined,
   ],
   "include-empty-columns": ["includeEmptyColumns", booleanAttribute],
+  spec: ["spec", String],
 } as const;
 
 export const optionKeys = [

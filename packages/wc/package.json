@@ -1,6 +1,6 @@
 {
   "name": "@blueheartsworkshop/elastic-timetable-wc",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "description": "Framework-free Web Component calendar and resource scheduler with a zero-dependency core. Multi-view timetable, agenda, board, and month layouts with elastic rows that expand to stack concurrent bookings and built-in WCAG accessibility support.",
   "license": "MIT",
   "author": "blueheart0 (https://github.com/blueheart0)",

@@ -12,6 +12,18 @@ changes; they are listed under **Breaking**.
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-29
+
+### Added
+
+- Built-in zero-dependency YAML parser (`parseTimetableYaml`) in `packages/core/src/spec/yaml.ts` throwing `TimetableSpecError` on syntax errors, duplicate keys, tabs, or prototype pollution keys (`__proto__`, `constructor`, `prototype`). Exported from `@blueheartsworkshop/elastic-timetable/spec` and the core package root.
+- Direct YAML string support in `validateTimetableSpec` and `resolveTimetableFromSpec`: pass a raw YAML string or plain object directly.
+- 1-prop `spec?: string | TimetableSpec` support across React (`@blueheartsworkshop/elastic-timetable-react`), Vue (`@blueheartsworkshop/elastic-timetable-vue`), Svelte (`@blueheartsworkshop/elastic-timetable-svelte`), and Web Component (`@blueheartsworkshop/elastic-timetable-wc`, including `spec` HTML attribute) adapters. `items`, `columns`, `start`, `end`, and `step` are now optional when `spec` is provided, and explicit props always override resolved spec fields.
+
+### Changed
+
+- Rewrote YAML spec docs (`docs/yaml-spec.md`, `docs/yaml-spec.ko.md`, `docs/frameworks.md`, `docs/frameworks.ko.md`, `README.md`, `README.ko.md`) and `apps/site/src/pages/HomePage.tsx` to lead with the zero-extra-deps `<ElasticTimetable spec={scheduleYaml} />` workflow and removed all `yaml` package install/import snippets.
+
 ## [0.11.0] - 2026-12-29
 
 ### Added

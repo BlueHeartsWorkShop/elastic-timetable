@@ -5,6 +5,7 @@ import {
   TimetableSpecError,
   type TimetableTimeAxisSpec,
 } from "./types.js";
+import { parseYamlDocument } from "./yaml.js";
 
 const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 const ROOT_KEYS = new Set(["version", "view", "locale", "timeAxis", "columns", "items", "monthOptions"]);
@@ -330,42 +331,43 @@ function validateMonthOptions(value: unknown, path: string, issues: SpecValidati
  * carrying every issue found, and never mutates the input.
  */
 export function validateTimetableSpec(input: unknown): TimetableSpec {
+  const target = typeof input === "string" ? parseYamlDocument(input) : input;
   const issues: SpecValidationIssue[] = [];
-  if (!isRecord(input)) {
+  if (!isRecord(target)) {
     addIssue(issues, "$", "invalid-type", "Timetable spec must be an object.");
     throw new TimetableSpecError(issues);
   }
-  checkKeys(input, "$", ROOT_KEYS, issues);
+  checkKeys(target, "$", ROOT_KEYS, issues);
 
-  if (Object.hasOwn(input, "version") && input.version !== 1) {
+  if (Object.hasOwn(target, "version") && target.version !== 1) {
     addIssue(issues, "$.version", "invalid-version", "version must be 1 when present.");
   }
-  if (Object.hasOwn(input, "view")) {
-    if (typeof input.view !== "string" || !VIEW_VALUES.has(input.view)) {
+  if (Object.hasOwn(target, "view")) {
+    if (typeof target.view !== "string" || !VIEW_VALUES.has(target.view)) {
       addIssue(issues, "$.view", "invalid-view", 'view must be one of "timetable", "agenda", "board", or "month".');
     }
   }
-  if (Object.hasOwn(input, "locale") && (typeof input.locale !== "string" || input.locale.length === 0)) {
+  if (Object.hasOwn(target, "locale") && (typeof target.locale !== "string" || target.locale.length === 0)) {
     addIssue(issues, "$.locale", "invalid-type", "locale must be a non-empty string.");
   }
-  if (Object.hasOwn(input, "timeAxis")) {
-    validateTimeAxis(input.timeAxis, "$.timeAxis", issues);
+  if (Object.hasOwn(target, "timeAxis")) {
+    validateTimeAxis(target.timeAxis, "$.timeAxis", issues);
   }
 
   const columnIds = new Set<string>();
   const leafColumns: Record<string, true> = Object.create(null);
-  if (!Object.hasOwn(input, "columns")) {
+  if (!Object.hasOwn(target, "columns")) {
     addIssue(issues, "$.columns", "required", "columns is required.");
   } else {
-    validateColumns(input.columns, "$.columns", columnIds, leafColumns, issues);
+    validateColumns(target.columns, "$.columns", columnIds, leafColumns, issues);
   }
-  if (Object.hasOwn(input, "items")) {
-    validateItems(input.items, "$.items", leafColumns, issues);
+  if (Object.hasOwn(target, "items")) {
+    validateItems(target.items, "$.items", leafColumns, issues);
   }
-  if (Object.hasOwn(input, "monthOptions")) {
-    validateMonthOptions(input.monthOptions, "$.monthOptions", issues);
+  if (Object.hasOwn(target, "monthOptions")) {
+    validateMonthOptions(target.monthOptions, "$.monthOptions", issues);
   }
 
   if (issues.length > 0) throw new TimetableSpecError(issues);
-  return input as unknown as TimetableSpec;
+  return target as unknown as TimetableSpec;
 }

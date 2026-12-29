@@ -2,9 +2,21 @@
 
 [English](./yaml-spec.md)
 
-`@blueheartsworkshop/elastic-timetable/spec`(루트 패키지 `@blueheartsworkshop/elastic-timetable`에서도 재내보냄)을 사용해 타임테이블의 뷰, 시간 축, 중첩 열, 항목, 월간 뷰 옵션을 검증 가능한 YAML 또는 JSON 데이터로 선언할 수 있습니다.
+**1. 컴포넌트 옆에 `src/schedule.yaml` 저장 → 2. `<ElasticTimetable spec={scheduleYaml} />` (추가 의존성 0개).**
 
-> **런타임 의존성 0개:** 코어 패키지에는 YAML 파서가 번들되어 있지 않습니다. `yaml`이나 `js-yaml` 등 사용 중인 라이브러리로 YAML을 파싱한 뒤 반환된 일반 객체(또는 `JSON.parse(...)` 결과)를 `validateTimetableSpec` 또는 `resolveTimetableFromSpec`에 전달하세요.
+```tsx
+import scheduleYaml from "./schedule.yaml?raw";
+import { ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-react";
+import "@blueheartsworkshop/elastic-timetable-react/styles.css";
+
+export function Schedule() {
+  return <ElasticTimetable spec={scheduleYaml} />;
+}
+```
+
+> **내장 제로 의존성 YAML 파서:** 코어에 프로토타입 오염 방지 처리된 경량 YAML 파서(`parseTimetableYaml`)가 기본 내장되어 있습니다. 외부 패키지 설치 없이 YAML 문자열 **또는** 일반 스펙 객체를 `spec`, `validateTimetableSpec`, `resolveTimetableFromSpec`에 그대로 전달하세요. 명시적 props(`items`, `columns`, `start`, `end`, `step`, `view`, `monthOptions`)는 항상 스펙의 값을 덮어씁니다.
+
+`@blueheartsworkshop/elastic-timetable/spec`(루트 패키지 `@blueheartsworkshop/elastic-timetable`에서도 재내보냄)을 사용해 타임테이블의 뷰, 시간 축, 중첩 열, 항목, 월간 뷰 옵션을 검증 가능한 YAML 또는 JSON 데이터로 선언할 수 있습니다.
 
 ## 빠른 예제
 
@@ -135,7 +147,16 @@ monthOptions:
 
 ### `meta` 값 규칙
 
-`meta`는 일반 객체(`Object.prototype` 또는 `null` 프로토타입)여야 합니다. 값은 문자열, 유한한 숫자, 불리언, `null`, 중첩 일반 객체 또는 이들의 배열만 허용됩니다. `__proto__`, `constructor`, `prototype` 키는 모든 깊이에서 `prototype-pollution` 코드로 거부됩니다.
+`meta`는 일반 객체(`Object.prototype` 또는 `null` 프로토타입)여야 합니다. `__proto__`, `constructor`, `prototype` 키는 모든 깊이에서 `prototype-pollution` 코드로 거부됩니다.
+
+| 값      | 허용                                     |
+| -------- | --------------------------------------- |
+| 문자열   | `string`                                |
+| 숫자     | 유한한 `number` (NaN / `Infinity` 아님) |
+| 불리언   | `boolean`                               |
+| `null`  | `null`                                  |
+| 객체     | 중첩 일반 객체 (재귀)                   |
+| 배열     | 위 허용 값들의 배열                      |
 
 ### `monthOptions` (`TimetableMonthOptionsSpec`)
 
@@ -164,7 +185,7 @@ monthOptions:
 - **`validateTimetableSpec(input: unknown): TimetableSpec`**
   입력을 변경하지 않고 검증합니다. 발견한 모든 검증 이슈를 모아 `TimetableSpecError`를 던집니다.
 - **`resolveTimetableFromSpec(spec: TimetableSpec | unknown): ResolvedTimetableSpec`**
-  `validateTimetableSpec`을 호출하고 `columns`, `meta`, `monthOptions`를 복제한 뒤 기본값(`view: "timetable"`, `locale: "en"`, `timeAxis: { start: "00:00", end: "24:00", step: 60 }`, `items: []`, `monthOptions: {}`)을 채웁니다. `columnId`는 `column`으로, `stepMinutes`는 `step`으로 매핑됩니다.
+  `validateTimetableSpec`을 호출하고 `columns`, `meta`, `monthOptions`를 입력을 변경하지 않는 채 복제한 뒤 기본값(`view: "timetable"`, `locale: "en"`, `timeAxis: { start: "00:00", end: "24:00", step: 60 }`, `items: []`, `monthOptions: {}`)을 채웁니다. `columnId`는 `item.column`으로, `stepMinutes`는 `timeAxis.step`으로 매핑됩니다.
 - **`TimetableSpecError`**
   `Error`를 상속하며 `name = "TimetableSpecError"`, `readonly issues: readonly SpecValidationIssue[]`(`{ path, code, message }`)를 가집니다. 메시지에는 최대 처음 3개 이슈를 요약하고, 그 이상일 때 `; and N more`를 붙입니다.
 
@@ -202,6 +223,7 @@ monthOptions:
 - `ResolvedTimetableTimeAxis`
 - `ResolvedTimetableItem`
 - `SpecValidationIssue`
+- `TimetableSpecError`
 
 ## 사용 예제
 
@@ -209,11 +231,12 @@ monthOptions:
 
 ```ts
 import { computeLayout } from "@blueheartsworkshop/elastic-timetable";
-import { resolveTimetableFromSpec } from "@blueheartsworkshop/elastic-timetable/spec";
-import { parse } from "yaml";
+import { parseTimetableYaml, resolveTimetableFromSpec } from "@blueheartsworkshop/elastic-timetable/spec";
 
-const raw = parse(yamlText);
-const resolved = resolveTimetableFromSpec(raw);
+// 명시적으로 파싱하거나...
+const spec = parseTimetableYaml(yamlText);
+// ...YAML 문자열을 resolveTimetableFromSpec에 바로 전달할 수 있습니다.
+const resolved = resolveTimetableFromSpec(yamlText);
 
 const layout = computeLayout(resolved.items, resolved.columns, resolved.timeAxis);
 ```
@@ -222,10 +245,9 @@ const layout = computeLayout(resolved.items, resolved.columns, resolved.timeAxis
 
 ```ts
 import { TimetableSpecError, validateTimetableSpec } from "@blueheartsworkshop/elastic-timetable/spec";
-import { parse } from "yaml";
 
 try {
-  const spec = validateTimetableSpec(parse(yamlText));
+  const spec = validateTimetableSpec(yamlText);
   console.log("Valid columns:", spec.columns.length);
 } catch (err) {
   if (err instanceof TimetableSpecError) {

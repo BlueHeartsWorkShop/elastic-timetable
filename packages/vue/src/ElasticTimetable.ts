@@ -44,6 +44,7 @@ import {
   resolveBackgroundRanges,
   resolveMessages,
   resolveTimeAdapter,
+  resolveTimetableFromSpec,
   type ScheduleFromPinnedTopEvent,
   type ScrollToOptions,
   type SelectionChangeEvent,
@@ -52,6 +53,7 @@ import {
   type TimeInput,
   type TimetableItem,
   type TimetableMessages,
+  type TimetableSpec,
   type TimetableView,
   type VirtualizeOption,
 } from "@blueheartsworkshop/elastic-timetable";
@@ -129,9 +131,17 @@ import {
 import { renderVueMultiView } from "./multiView.js";
 
 export interface ElasticTimetableProps<T extends TimetableItem = TimetableItem, P extends PinnedTopItem = PinnedTopItem>
-  extends LayoutOptions {
-  readonly items: readonly T[];
-  readonly columns: readonly ColumnDef[];
+  extends Omit<LayoutOptions, "start" | "end" | "step"> {
+  /** Declarative YAML string or TimetableSpec object. Explicit props override resolved spec fields. */
+  readonly spec?: string | TimetableSpec;
+  readonly items?: readonly T[];
+  readonly columns?: readonly ColumnDef[];
+  /** First time on the axis (inclusive). Optional when `spec` is provided. */
+  readonly start?: TimeInput;
+  /** Last time on the axis (exclusive). Optional when `spec` is provided. */
+  readonly end?: TimeInput;
+  /** Row size in minutes, e.g. `10`. Optional when `spec` is provided. */
+  readonly step?: number;
   /** Visual presentation mode: `"timetable"` (default), `"agenda"`, `"board"`, or `"month"`. */
   readonly view?: TimetableView;
   /** Whether empty columns are shown in `"agenda"` (default `false`) or `"board"` (default `true`) views. */
@@ -290,8 +300,9 @@ const ElasticTimetableImpl = defineComponent({
   name: "ElasticTimetable",
   inheritAttrs: false,
   props: {
-    items: { type: Array as PropType<readonly TimetableItem[]>, required: true },
-    columns: { type: Array as PropType<readonly ColumnDef[]>, required: true },
+    spec: { type: [String, Object] as PropType<string | TimetableSpec>, default: undefined },
+    items: { type: Array as PropType<readonly TimetableItem[]>, default: undefined },
+    columns: { type: Array as PropType<readonly ColumnDef[]>, default: undefined },
     selectedIds: { type: [Array, Set] as PropType<readonly string[] | ReadonlySet<string>>, default: undefined },
     onSelectionChange: {
       type: Function as PropType<(selectedIds: readonly string[], event: SelectionChangeEvent<TimetableItem>) => void>,
@@ -315,9 +326,9 @@ const ElasticTimetableImpl = defineComponent({
       type: Function as PropType<(range: CollapsedRangeSummary, expanded: boolean) => void>,
       default: undefined,
     },
-    start: { type: [String, Number, Date] as PropType<TimeInput>, required: true },
-    end: { type: [String, Number, Date] as PropType<TimeInput>, required: true },
-    step: { type: Number, required: true },
+    start: { type: [String, Number, Date] as PropType<TimeInput>, default: undefined },
+    end: { type: [String, Number, Date] as PropType<TimeInput>, default: undefined },
+    step: { type: Number, default: undefined },
     mode: { type: String as PropType<SpanMode>, default: "start" },
     minLines: { type: Number, default: 1 },
     maxBarLanes: { type: Number, default: undefined },
@@ -505,11 +516,26 @@ const ElasticTimetableImpl = defineComponent({
       props.onCollapsedGroupIdsChange?.(next);
     };
 
+    const resolvedSpec = computed(() => (props.spec === undefined ? null : resolveTimetableFromSpec(props.spec)));
+    const effectiveItems = computed<readonly TimetableItem[]>(() => props.items ?? resolvedSpec.value?.items ?? []);
+    const effectiveColumns = computed<readonly ColumnDef[]>(() => props.columns ?? resolvedSpec.value?.columns ?? []);
+    const effectiveStart = computed<TimeInput>(() => props.start ?? resolvedSpec.value?.timeAxis.start ?? "00:00");
+    const effectiveEnd = computed<TimeInput>(() => props.end ?? resolvedSpec.value?.timeAxis.end ?? "24:00");
+    const effectiveStep = computed<number>(() => props.step ?? resolvedSpec.value?.timeAxis.step ?? 60);
+    const effectiveView = computed<TimetableView | undefined>(() => props.view ?? resolvedSpec.value?.view);
+    const effectiveMonthOptions = computed<MonthViewOptions<TimetableItem> | undefined>(() => {
+      const specOpts = resolvedSpec.value?.monthOptions;
+      if (!props.monthOptions && (!specOpts || Object.keys(specOpts).length === 0)) return undefined;
+      if (!specOpts) return props.monthOptions;
+      if (!props.monthOptions) return specOpts;
+      return { ...specOpts, ...props.monthOptions };
+    });
+
     const layout = computed(() =>
-      computeLayout(props.items, props.columns, {
-        start: props.start,
-        end: props.end,
-        step: props.step,
+      computeLayout(effectiveItems.value, effectiveColumns.value, {
+        start: effectiveStart.value,
+        end: effectiveEnd.value,
+        step: effectiveStep.value,
         mode: props.mode,
         minLines: props.minLines,
         parseTime: resolvedTimeAdapter.value.parseTime,
@@ -524,7 +550,7 @@ const ElasticTimetableImpl = defineComponent({
       props.pinnedTopItems ? groupPinnedTopItems(props.pinnedTopItems, layout.value.columns) : null,
     );
     const pinnedItemById = computed(() => new Map((props.pinnedTopItems ?? []).map((item) => [item.id, item])));
-    const itemById = computed(() => new Map(props.items.map((item) => [item.id, item])));
+    const itemById = computed(() => new Map(effectiveItems.value.map((item) => [item.id, item])));
     const nowInfo = computed(() =>
       computeNowIndicator(layout.value.rows, props.now, resolvedTimeAdapter.value.parseTime),
     );
@@ -584,10 +610,10 @@ const ElasticTimetableImpl = defineComponent({
     };
 
     const layoutOptions = computed(() => ({
-      columns: props.columns,
-      start: props.start,
-      end: props.end,
-      step: props.step,
+      columns: effectiveColumns.value,
+      start: effectiveStart.value,
+      end: effectiveEnd.value,
+      step: effectiveStep.value,
       mode: props.mode,
       minLines: props.minLines,
       parseTime: resolvedTimeAdapter.value.parseTime,
@@ -1236,18 +1262,18 @@ const ElasticTimetableImpl = defineComponent({
     const multiViewExpandedDates = shallowRef<Set<string>>(new Set());
 
     return () => {
-      if (props.view && props.view !== "timetable") {
+      if (effectiveView.value && effectiveView.value !== "timetable") {
         return renderVueMultiView({
-          view: props.view,
-          items: props.items,
-          columns: props.columns,
-          start: props.start,
-          end: props.end,
+          view: effectiveView.value,
+          items: effectiveItems.value,
+          columns: effectiveColumns.value,
+          start: effectiveStart.value,
+          end: effectiveEnd.value,
           nextDayColumn: props.nextDayColumn,
           collapsedGroupIds: effectiveCollapsedGroupIds.value,
           timeAdapter: props.timeAdapter,
           includeEmptyColumns: props.includeEmptyColumns,
-          monthOptions: props.monthOptions,
+          monthOptions: effectiveMonthOptions.value,
           onMonthDayClick: props.onMonthDayClick,
           getItemText: props.getItemText,
           itemClassName: props.itemClassName,

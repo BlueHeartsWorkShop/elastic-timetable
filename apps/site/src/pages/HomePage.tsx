@@ -115,21 +115,12 @@ items:
     end: "10:30"
     title: Fitting`;
 
-const YAML_SPEC_LOADER = `import { resolveTimetableFromSpec } from "@blueheartsworkshop/elastic-timetable/spec";
+const YAML_SPEC_LOADER = `import scheduleYaml from "./schedule.yaml?raw";
 import { ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-react";
-import { parse } from "yaml";
+import "@blueheartsworkshop/elastic-timetable-react/styles.css";
 
-const resolved = resolveTimetableFromSpec(parse(yamlText));
-
-<ElasticTimetable
-  view={resolved.view}
-  columns={resolved.columns}
-  items={resolved.items}
-  start={resolved.timeAxis.start}
-  end={resolved.timeAxis.end}
-  step={resolved.timeAxis.step}
-  monthOptions={resolved.monthOptions}
-/>;`;
+// Zero extra YAML parser installs — pass the raw YAML string directly.
+<ElasticTimetable spec={scheduleYaml} />;`;
 
 export function HomePage({ lang }: { lang: Lang }) {
   const t = strings(lang);

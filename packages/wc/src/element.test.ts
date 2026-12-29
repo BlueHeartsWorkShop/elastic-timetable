@@ -55,6 +55,7 @@ it("coerces HTML options and falls back for invalid values", () => {
   expect(attributes.virtualize[1]("false")).toBe(false);
   expect(attributes["collapse-empty-ranges"][1]("3")).toBe(3);
   expect(attributes["collapse-empty-ranges"][1]("false")).toBe(false);
+  expect(attributes.spec[1]("columns: []")).toBe("columns: []");
 });
 
 it("validates the first model before mounting and tolerates disconnect after validation fails", () => {

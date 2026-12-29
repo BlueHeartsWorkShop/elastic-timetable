@@ -117,14 +117,15 @@ items:
     title: 김 · 피팅
 ```
 
-```ts
-import { computeLayout, resolveTimetableFromSpec } from "@blueheartsworkshop/elastic-timetable";
+```tsx
+import scheduleYaml from "./schedule.yaml?raw";
+import { ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-react";
+import "@blueheartsworkshop/elastic-timetable-react/styles.css";
 
-const resolved = resolveTimetableFromSpec(spec); // 문제가 있으면 issues를 담은 TimetableSpecError를 던짐
-const layout = computeLayout(resolved.items, resolved.columns, resolved.timeAxis);
+<ElasticTimetable spec={scheduleYaml} />;
 ```
 
-YAML 파싱은 사용 중인 YAML 라이브러리로 처리하세요. 코어의 런타임 의존성은 0개입니다. JSON Schema Draft 2020-12 문서 [`packages/core/schema/timetable-spec.schema.json`](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/packages/core/schema/timetable-spec.schema.json)가 허용 키를 정의하며 에디터 자동 완성에 사용할 수 있습니다. 검증은 알 수 없는 키, 중복 열/항목 ID, 리프가 아닌 열을 참조하는 항목, 잘못된 `view`·`timeAxis`, 프로토타입 오염 키를 거부합니다.
+코어에 제로 의존성 YAML 파서(`parseTimetableYaml`)가 기본 내장되어 있어 별도 패키지 설치 없이 YAML 문자열을 `spec`, `validateTimetableSpec`, `resolveTimetableFromSpec`에 그대로 전달할 수 있습니다. 명시적 props는 항상 스펙의 값을 덮어씁니다. JSON Schema Draft 2020-12 문서 [`packages/core/schema/timetable-spec.schema.json`](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/packages/core/schema/timetable-spec.schema.json)가 허용 키를 정의하며 에디터 자동 완성에 사용할 수 있습니다. 검증은 알 수 없는 키, 중복 열/항목 ID, 리프가 아닌 열을 참조하는 항목, 잘못된 `view`·`timeAxis`, 프로토타입 오염 키를 거부합니다.
 
 ### 멀티뷰
 

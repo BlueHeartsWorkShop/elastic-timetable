@@ -11,6 +11,18 @@
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-29
+
+### Added
+
+- `packages/core/src/spec/yaml.ts`에 외부 의존성이 없는 내장 YAML 파서(`parseTimetableYaml`)를 추가했습니다. 문법 오류, 중복 키, 탭 들여쓰기, 프로토타입 오염 키(`__proto__`, `constructor`, `prototype`) 발견 시 `TimetableSpecError`를 던지며 `@blueheartsworkshop/elastic-timetable/spec` 및 코어 루트에서 내보냅니다.
+- `validateTimetableSpec`와 `resolveTimetableFromSpec`가 YAML 문자열을 직접 입력으로 받아 자동 파싱·검증하도록 확장했습니다.
+- React(`@blueheartsworkshop/elastic-timetable-react`), Vue(`@blueheartsworkshop/elastic-timetable-vue`), Svelte(`@blueheartsworkshop/elastic-timetable-svelte`), Web Component(`@blueheartsworkshop/elastic-timetable-wc`, `spec` HTML 속성 포함) 어댑터에 1-prop `spec?: string | TimetableSpec`을 추가했습니다. `spec`을 전달하면 `items`, `columns`, `start`, `end`, `step`을 생략할 수 있으며 명시적 props는 항상 스펙의 값을 덮어씁니다.
+
+### Changed
+
+- `docs/yaml-spec.md`, `docs/yaml-spec.ko.md`, `docs/frameworks.md`, `docs/frameworks.ko.md`, `README.md`, `README.ko.md`, `apps/site/src/pages/HomePage.tsx`를 외부 의존성 없는 `<ElasticTimetable spec={scheduleYaml} />` 중심으로 개편하고 `yaml` 패키지 설치/import 예제를 모두 제거했습니다.
+
 ## [0.11.0] - 2026-12-29
 
 ### Added

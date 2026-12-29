@@ -13,7 +13,7 @@ import {
 } from "@blueheartsworkshop/elastic-timetable";
 import { defaultGetItemText, normalizeSelectedIds } from "@blueheartsworkshop/elastic-timetable/dom";
 import { type KeyboardEvent, type MouseEvent, useMemo, useState } from "react";
-import type { ElasticTimetableProps } from "./ElasticTimetable.js";
+import type { ResolvedAdapterProps } from "./ElasticTimetable.js";
 
 type NonTimetableView = Exclude<TimetableView, "timetable">;
 
@@ -47,7 +47,7 @@ function syntheticPlacement(itemId: string, column: string, carriedOver = false)
 }
 
 export function MultiViewRenderer<T extends TimetableItem, P extends PinnedTopItem = PinnedTopItem>(
-  props: ElasticTimetableProps<T, P> & { readonly view: NonTimetableView },
+  props: ResolvedAdapterProps<T, P> & { readonly view: NonTimetableView },
 ) {
   const {
     view,

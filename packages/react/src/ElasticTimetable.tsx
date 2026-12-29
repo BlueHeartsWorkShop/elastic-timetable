@@ -48,6 +48,7 @@ import {
   resolveBackgroundRanges,
   resolveMessages,
   resolveTimeAdapter,
+  resolveTimetableFromSpec,
   type ScheduleFromPinnedTopEvent,
   type ScrollToOptions,
   type SelectionChangeEvent,
@@ -56,6 +57,7 @@ import {
   type TimetableItem,
   type TimetableLayout,
   type TimetableMessages,
+  type TimetableSpec,
   type TimetableView,
   type VirtualizeOption,
 } from "@blueheartsworkshop/elastic-timetable";
@@ -148,9 +150,17 @@ export type {
 
 /** Layout options are passed straight to `computeLayout`, so their meaning is documented once, on `LayoutOptions`. */
 export interface ElasticTimetableProps<T extends TimetableItem, P extends PinnedTopItem = PinnedTopItem>
-  extends LayoutOptions {
-  readonly items: readonly T[];
-  readonly columns: readonly ColumnDef[];
+  extends Omit<LayoutOptions, "start" | "end" | "step"> {
+  /** Declarative YAML string or TimetableSpec object. Explicit props override resolved spec fields. */
+  readonly spec?: string | TimetableSpec;
+  readonly items?: readonly T[];
+  readonly columns?: readonly ColumnDef[];
+  /** First time on the axis (inclusive). Optional when `spec` is provided. */
+  readonly start?: TimeInput;
+  /** Last time on the axis (exclusive). Optional when `spec` is provided. */
+  readonly end?: TimeInput;
+  /** Row size in minutes, e.g. `10`. Optional when `spec` is provided. */
+  readonly step?: number;
   /** Visual presentation mode: `"timetable"` (default), `"agenda"`, `"board"`, or `"month"`. */
   readonly view?: TimetableView;
   /** Whether empty columns are shown in `"agenda"` (default `false`) or `"board"` (default `true`) views. */
@@ -296,17 +306,53 @@ const EMPTY_EXPANDED_KEYS = new Set<string>();
 // useLayoutEffect warns during server rendering; sticky header measurements only run in the browser.
 const useIsomorphicLayoutEffect = typeof document === "undefined" ? () => {} : useLayoutEffect;
 
+export type ResolvedAdapterProps<T extends TimetableItem, P extends PinnedTopItem> = Omit<
+  ElasticTimetableProps<T, P>,
+  "items" | "columns" | "start" | "end" | "step" | "view" | "monthOptions"
+> & {
+  readonly items: readonly T[];
+  readonly columns: readonly ColumnDef[];
+  readonly start: TimeInput;
+  readonly end: TimeInput;
+  readonly step: number;
+  readonly view?: TimetableView;
+  readonly monthOptions?: MonthViewOptions<T>;
+};
+
 export function ElasticTimetable<T extends TimetableItem, P extends PinnedTopItem = PinnedTopItem>(
   props: ElasticTimetableProps<T, P>,
 ) {
-  if (props.view && props.view !== "timetable") {
-    return <MultiViewRenderer {...props} view={props.view} />;
+  const resolvedSpec = useMemo(
+    () => (props.spec === undefined ? null : resolveTimetableFromSpec(props.spec)),
+    [props.spec],
+  );
+  const effectiveView = props.view ?? resolvedSpec?.view;
+  const effectiveMonthOptions = useMemo<MonthViewOptions<T> | undefined>(() => {
+    if (!props.monthOptions && (!resolvedSpec || Object.keys(resolvedSpec.monthOptions).length === 0)) {
+      return undefined;
+    }
+    if (!resolvedSpec) return props.monthOptions;
+    if (!props.monthOptions) return resolvedSpec.monthOptions;
+    return { ...resolvedSpec.monthOptions, ...props.monthOptions };
+  }, [props.monthOptions, resolvedSpec]);
+  const effectiveProps: ResolvedAdapterProps<T, P> = {
+    ...props,
+    items: (props.items ?? resolvedSpec?.items ?? []) as readonly T[],
+    columns: props.columns ?? resolvedSpec?.columns ?? [],
+    start: props.start ?? resolvedSpec?.timeAxis.start ?? "00:00",
+    end: props.end ?? resolvedSpec?.timeAxis.end ?? "24:00",
+    step: props.step ?? resolvedSpec?.timeAxis.step ?? 60,
+    ...(effectiveView === undefined ? {} : { view: effectiveView }),
+    ...(effectiveMonthOptions === undefined ? {} : { monthOptions: effectiveMonthOptions }),
+  };
+  if (effectiveView && effectiveView !== "timetable") {
+    return <MultiViewRenderer {...effectiveProps} view={effectiveView} />;
   }
-  return <ElasticTimetableGrid {...props} />;
+  return <ElasticTimetableGrid {...effectiveProps} />;
 }
 
 function ElasticTimetableGrid<T extends TimetableItem, P extends PinnedTopItem = PinnedTopItem>(
-  props: ElasticTimetableProps<T, P>,
+  props: ResolvedAdapterProps<T, P>,
 ) {
   const {
     items,

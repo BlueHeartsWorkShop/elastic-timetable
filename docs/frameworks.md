@@ -781,33 +781,17 @@ import "@blueheartsworkshop/elastic-timetable-wc/styles.css";
 
 ## Declarative YAML spec
 
-Define views, time axes, nested columns, items, and month-view options once in YAML and pass the validated output of `resolveTimetableFromSpec` to any adapter. Core has zero runtime dependencies and bundles no YAML parser — use any parser such as `yaml` or `js-yaml`. See [Declarative YAML Spec](./yaml-spec.md) for the full schema, JSON Schema autocomplete, and `TimetableSpecError` issue codes.
-
-```ts
-import { resolveTimetableFromSpec } from "@blueheartsworkshop/elastic-timetable/spec";
-import { parse } from "yaml";
-
-const resolved = resolveTimetableFromSpec(parse(yamlText));
-```
+Define views, time axes, nested columns, items, and month-view options once in YAML and pass the raw YAML string (or a `TimetableSpec` object) directly to any adapter's `spec` prop — zero extra YAML parser dependencies required. Explicit props override resolved spec fields. See [Declarative YAML Spec](./yaml-spec.md) for the full schema, JSON Schema autocomplete, and `TimetableSpecError` issue codes.
 
 ### React 19
 
 ```tsx
+import scheduleYaml from "./schedule.yaml?raw";
 import { ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-react";
 import "@blueheartsworkshop/elastic-timetable-react/styles.css";
 
 export function ScheduleFromYaml() {
-  return (
-    <ElasticTimetable
-      view={resolved.view}
-      columns={resolved.columns}
-      items={resolved.items}
-      start={resolved.timeAxis.start}
-      end={resolved.timeAxis.end}
-      step={resolved.timeAxis.step}
-      monthOptions={resolved.monthOptions}
-    />
-  );
+  return <ElasticTimetable spec={scheduleYaml} />;
 }
 ```
 
@@ -815,20 +799,13 @@ export function ScheduleFromYaml() {
 
 ```vue
 <script setup lang="ts">
+import scheduleYaml from "./schedule.yaml?raw";
 import { ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-vue";
 import "@blueheartsworkshop/elastic-timetable-vue/styles.css";
 </script>
 
 <template>
-  <ElasticTimetable
-    :view="resolved.view"
-    :columns="resolved.columns"
-    :items="resolved.items"
-    :start="resolved.timeAxis.start"
-    :end="resolved.timeAxis.end"
-    :step="resolved.timeAxis.step"
-    :month-options="resolved.monthOptions"
-  />
+  <ElasticTimetable :spec="scheduleYaml" />
 </template>
 ```
 
@@ -836,37 +813,25 @@ import "@blueheartsworkshop/elastic-timetable-vue/styles.css";
 
 ```svelte
 <script lang="ts">
+  import scheduleYaml from "./schedule.yaml?raw";
   import { ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-svelte";
   import "@blueheartsworkshop/elastic-timetable-svelte/styles.css";
 </script>
 
-<ElasticTimetable
-  view={resolved.view}
-  columns={resolved.columns}
-  items={resolved.items}
-  start={resolved.timeAxis.start}
-  end={resolved.timeAxis.end}
-  step={resolved.timeAxis.step}
-  monthOptions={resolved.monthOptions}
-/>
+<ElasticTimetable spec={scheduleYaml} />
 ```
 
 ### Web Component
 
 ```ts
+import scheduleYaml from "./schedule.yaml?raw";
 import { defineElasticTimetableElement } from "@blueheartsworkshop/elastic-timetable-wc";
 import "@blueheartsworkshop/elastic-timetable-wc/styles.css";
 
 defineElasticTimetableElement();
 
 const el = document.createElement("elastic-timetable");
-el.view = resolved.view;
-el.columns = resolved.columns;
-el.items = resolved.items;
-el.start = resolved.timeAxis.start;
-el.end = resolved.timeAxis.end;
-el.step = resolved.timeAxis.step;
-el.monthOptions = resolved.monthOptions;
+el.spec = scheduleYaml;
 document.body.append(el);
 ```
 

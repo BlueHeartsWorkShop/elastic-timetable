@@ -26,6 +26,7 @@
     resolveBackgroundRanges,
     resolveMessages,
     resolveTimeAdapter,
+    resolveTimetableFromSpec,
     type TimetableItem,
   } from "@blueheartsworkshop/elastic-timetable";
   import {
@@ -95,11 +96,12 @@
   const EMPTY_EXPANDED_KEYS = new Set<string>();
 
   let {
-    items,
-    columns,
-    view,
+    spec,
+    items: itemsProp,
+    columns: columnsProp,
+    view: viewProp,
     includeEmptyColumns,
-    monthOptions,
+    monthOptions: monthOptionsProp,
     onMonthDayClick,
     selectedIds,
     onSelectionChange,
@@ -127,9 +129,9 @@
     canScheduleFromPinnedTop,
     onPinnedTopItemMove,
     canMovePinnedTopItem,
-    start,
-    end,
-    step,
+    start: startProp,
+    end: endProp,
+    step: stepProp,
     mode = "start",
     minLines = 1,
     maxBarLanes,
@@ -218,6 +220,21 @@
   let moveFocus = false;
   let prevCollapseEnabled = false;
 
+  const resolvedSpec = $derived(spec === undefined ? null : resolveTimetableFromSpec(spec));
+  const items = $derived<readonly TimetableItem[]>(itemsProp ?? resolvedSpec?.items ?? []);
+  const columns = $derived(columnsProp ?? resolvedSpec?.columns ?? []);
+  const start = $derived(startProp ?? resolvedSpec?.timeAxis.start ?? "00:00");
+  const end = $derived(endProp ?? resolvedSpec?.timeAxis.end ?? "24:00");
+  const step = $derived(stepProp ?? resolvedSpec?.timeAxis.step ?? 60);
+  const view = $derived(viewProp ?? resolvedSpec?.view);
+  const monthOptions = $derived.by(() => {
+    const specOpts = resolvedSpec?.monthOptions;
+    if (!monthOptionsProp && (!specOpts || Object.keys(specOpts).length === 0)) return undefined;
+    if (!specOpts) return monthOptionsProp;
+    if (!monthOptionsProp) return specOpts;
+    return { ...specOpts, ...monthOptionsProp };
+  });
+
   const resolvedTimeAdapter = $derived.by(() => {
     const adapter = resolveTimeAdapter(timeAdapter);
     return !timeAdapter?.parseTime && parseTime ? { ...adapter, parseTime } : adapter;
@@ -281,9 +298,9 @@
 
   const layoutOptions = $derived({
     columns,
-    start,
-    end,
-    step,
+    start: startProp,
+    end: endProp,
+    step: stepProp,
     mode,
     minLines,
     parseTime: resolvedTimeAdapter.parseTime,

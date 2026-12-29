@@ -37,15 +37,24 @@ import type {
   TimeInput,
   TimetableItem,
   TimetableMessages,
+  TimetableSpec,
   TimetableView,
   VirtualizeOption,
 } from "@blueheartsworkshop/elastic-timetable";
 import type { Component, Snippet } from "svelte";
 
 export interface ElasticTimetableProps<T extends TimetableItem = TimetableItem, P extends PinnedTopItem = PinnedTopItem>
-  extends LayoutOptions {
-  readonly items: readonly T[];
-  readonly columns: readonly ColumnDef[];
+  extends Omit<LayoutOptions, "start" | "end" | "step"> {
+  /** Declarative YAML string or TimetableSpec object. Explicit props override resolved spec fields. */
+  readonly spec?: string | TimetableSpec;
+  readonly items?: readonly T[];
+  readonly columns?: readonly ColumnDef[];
+  /** First time on the axis (inclusive). Optional when `spec` is provided. */
+  readonly start?: TimeInput;
+  /** Last time on the axis (exclusive). Optional when `spec` is provided. */
+  readonly end?: TimeInput;
+  /** Row size in minutes, e.g. `10`. Optional when `spec` is provided. */
+  readonly step?: number;
   /** Visual presentation mode: `"timetable"` (default), `"agenda"`, `"board"`, or `"month"`. */
   readonly view?: TimetableView;
   /** Whether empty columns are shown in `"agenda"` (default `false`) or `"board"` (default `true`) views. */

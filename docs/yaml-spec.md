@@ -2,9 +2,21 @@
 
 [한국어](./yaml-spec.ko.md)
 
-Define timetable views, time axes, nested columns, items, and month-view options as validated YAML or JSON data using `@blueheartsworkshop/elastic-timetable/spec` (also re-exported from `@blueheartsworkshop/elastic-timetable`).
+**1. Save `src/schedule.yaml` next to your component → 2. `<ElasticTimetable spec={scheduleYaml} />` (zero extra deps).**
 
-> **Zero runtime dependencies:** Core ships **no** bundled YAML parser. Parse YAML with any library you already use (such as `yaml` or `js-yaml`) and pass the resulting plain object — or `JSON.parse(...)` output — to `validateTimetableSpec` or `resolveTimetableFromSpec`.
+```tsx
+import scheduleYaml from "./schedule.yaml?raw";
+import { ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-react";
+import "@blueheartsworkshop/elastic-timetable-react/styles.css";
+
+export function Schedule() {
+  return <ElasticTimetable spec={scheduleYaml} />;
+}
+```
+
+> **Built-in zero-dep YAML parser:** Core ships a lightweight, prototype-pollution-safe YAML parser (`parseTimetableYaml`). Pass a raw YAML string **or** a plain spec object directly to `spec`, `validateTimetableSpec`, or `resolveTimetableFromSpec` — no extra package install required. Explicit props (`items`, `columns`, `start`, `end`, `step`, `view`, `monthOptions`) always override resolved spec fields.
+
+Define timetable views, time axes, nested columns, items, and month-view options as validated YAML or JSON data using `@blueheartsworkshop/elastic-timetable/spec` (also re-exported from `@blueheartsworkshop/elastic-timetable`).
 
 ## Quick example
 
@@ -135,7 +147,16 @@ A column is a **leaf column** if it omits `children` or sets `children: []`. Ite
 
 ### `meta` value rules
 
-`meta` must be a plain object (`Object.prototype` or `null` prototype). Values may be strings, finite numbers, booleans, `null`, nested plain objects, or arrays of those values. Forbidden keys (`__proto__`, `constructor`, `prototype`) are rejected at every depth with code `prototype-pollution`.
+`meta` must be a plain object (`Object.prototype` or `null` prototype). Forbidden keys (`__proto__`, `constructor`, `prototype`) are rejected at every depth with code `prototype-pollution`.
+
+| Value   | Allowed                                     |
+| ------- | ------------------------------------------- |
+| string  | `string`                                    |
+| number  | finite `number` (not `NaN` / `Infinity`)   |
+| boolean | `boolean`                                   |
+| null    | `null`                                     |
+| object  | nested plain object (recurses)            |
+| array   | array of the allowed values above         |
 
 ### `monthOptions` (`TimetableMonthOptionsSpec`)
 
@@ -164,7 +185,7 @@ Import from `@blueheartsworkshop/elastic-timetable/spec` (or from the root packa
 - **`validateTimetableSpec(input: unknown): TimetableSpec`**
   Validates an untrusted spec without mutating it. Collects every validation issue found and throws a `TimetableSpecError` if any exist.
 - **`resolveTimetableFromSpec(spec: TimetableSpec | unknown): ResolvedTimetableSpec`**
-  Calls `validateTimetableSpec`, clones `columns`, `meta`, and `monthOptions`, applies defaults (`view: "timetable"`, `locale: "en"`, `timeAxis: { start: "00:00", end: "24:00", step: 60 }`, `items: []`, `monthOptions: {}`), maps `columnId` to `column`, and maps `stepMinutes` to `step`.
+  Calls `validateTimetableSpec`, clones `columns`, `meta`, and `monthOptions` without mutating the input, applies defaults (`view: "timetable"`, `locale: "en"`, `timeAxis: { start: "00:00", end: "24:00", step: 60 }`, `items: []`, `monthOptions: {}`), maps `columnId` to `column`, and maps `stepMinutes` to `step`.
 - **`TimetableSpecError`**
   Extends `Error` with `name = "TimetableSpecError"` and `readonly issues: readonly SpecValidationIssue[]` (`{ path, code, message }`). Its message summarizes up to the first 3 issues and appends `; and N more` when additional issues exist.
 
@@ -202,6 +223,7 @@ From `@blueheartsworkshop/elastic-timetable/spec`:
 - `ResolvedTimetableTimeAxis`
 - `ResolvedTimetableItem`
 - `SpecValidationIssue`
+- `TimetableSpecError`
 
 ## Usage examples
 
@@ -209,11 +231,12 @@ From `@blueheartsworkshop/elastic-timetable/spec`:
 
 ```ts
 import { computeLayout } from "@blueheartsworkshop/elastic-timetable";
-import { resolveTimetableFromSpec } from "@blueheartsworkshop/elastic-timetable/spec";
-import { parse } from "yaml";
+import { parseTimetableYaml, resolveTimetableFromSpec } from "@blueheartsworkshop/elastic-timetable/spec";
 
-const raw = parse(yamlText);
-const resolved = resolveTimetableFromSpec(raw);
+// Either parse explicitly...
+const spec = parseTimetableYaml(yamlText);
+// ...or pass the raw YAML string straight to resolveTimetableFromSpec
+const resolved = resolveTimetableFromSpec(yamlText);
 
 const layout = computeLayout(resolved.items, resolved.columns, resolved.timeAxis);
 ```
@@ -222,10 +245,9 @@ const layout = computeLayout(resolved.items, resolved.columns, resolved.timeAxis
 
 ```ts
 import { TimetableSpecError, validateTimetableSpec } from "@blueheartsworkshop/elastic-timetable/spec";
-import { parse } from "yaml";
 
 try {
-  const spec = validateTimetableSpec(parse(yamlText));
+  const spec = validateTimetableSpec(yamlText);
   console.log("Valid columns:", spec.columns.length);
 } catch (err) {
   if (err instanceof TimetableSpecError) {

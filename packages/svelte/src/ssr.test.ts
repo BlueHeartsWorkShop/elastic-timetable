@@ -55,4 +55,37 @@ describe("Svelte ElasticTimetable SSR", () => {
     expect(body).toContain("et-col--pinned-start-edge");
     expect(body).toContain("et-col--pinned-end-edge");
   });
+
+  it("renders from a 1-prop raw YAML spec string and lets explicit props override", () => {
+    const specYaml = `
+version: 1
+timeAxis:
+  start: "09:00"
+  end: "10:00"
+  stepMinutes: 30
+columns:
+  - id: a
+    label: YAML Room
+items:
+  - id: i1
+    columnId: a
+    start: "09:00"
+    end: "09:30"
+    title: YAML Booking
+`;
+    const base = render(ElasticTimetable, { props: { spec: specYaml } });
+    expect(base.body).toContain("YAML Room");
+    expect(base.body).toContain("YAML Booking");
+
+    const override = render(ElasticTimetable, {
+      props: {
+        spec: specYaml,
+        columns: [{ id: "a", label: "Override Room" }],
+        view: "agenda",
+      },
+    });
+    expect(override.body).toContain('data-view="agenda"');
+    expect(override.body).toContain("Override Room");
+    expect(override.body).toContain("YAML Booking");
+  });
 });

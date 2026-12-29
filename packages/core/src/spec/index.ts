@@ -14,3 +14,4 @@ export {
   type TimetableViewSpec,
 } from "./types.js";
 export { validateTimetableSpec } from "./validator.js";
+export { parseTimetableYaml } from "./yaml.js";

@@ -62,4 +62,42 @@ describe("Vue ElasticTimetable SSR", () => {
     expect(html).toContain("et-row--footer");
     expect(html).toContain("s:30m");
   });
+
+  it("renders from a 1-prop raw YAML spec string and lets explicit props override", async () => {
+    const specYaml = `
+version: 1
+timeAxis:
+  start: "09:00"
+  end: "10:00"
+  stepMinutes: 30
+columns:
+  - id: a
+    label: YAML Room
+items:
+  - id: i1
+    columnId: a
+    start: "09:00"
+    end: "09:30"
+    title: YAML Booking
+`;
+    const baseApp = createSSRApp({
+      render: () => h(ElasticTimetable, { spec: specYaml }),
+    });
+    const baseHtml = await renderToString(baseApp);
+    expect(baseHtml).toContain("YAML Room");
+    expect(baseHtml).toContain("YAML Booking");
+
+    const overrideApp = createSSRApp({
+      render: () =>
+        h(ElasticTimetable, {
+          spec: specYaml,
+          columns: [{ id: "a", label: "Override Room" }],
+          view: "agenda",
+        }),
+    });
+    const overrideHtml = await renderToString(overrideApp);
+    expect(overrideHtml).toContain('data-view="agenda"');
+    expect(overrideHtml).toContain("Override Room");
+    expect(overrideHtml).toContain("YAML Booking");
+  });
 });

@@ -127,14 +127,15 @@ items:
     title: Kim · Fitting
 ```
 
-```ts
-import { computeLayout, resolveTimetableFromSpec } from "@blueheartsworkshop/elastic-timetable";
+```tsx
+import scheduleYaml from "./schedule.yaml?raw";
+import { ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-react";
+import "@blueheartsworkshop/elastic-timetable-react/styles.css";
 
-const resolved = resolveTimetableFromSpec(spec); // throws TimetableSpecError with issues
-const layout = computeLayout(resolved.items, resolved.columns, resolved.timeAxis);
+<ElasticTimetable spec={scheduleYaml} />;
 ```
 
-Parse YAML with any YAML library you already use — core has zero runtime dependencies. The JSON Schema Draft 2020-12 at [`packages/core/schema/timetable-spec.schema.json`](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/packages/core/schema/timetable-spec.schema.json) describes the accepted keys and can power editor autocomplete. Validation rejects unknown keys, duplicate column/item IDs, items pointing at non-leaf columns, invalid views or time axes, and prototype pollution keys.
+Core includes a built-in zero-dependency YAML parser (`parseTimetableYaml`), so you can pass a raw YAML string directly to `spec`, `validateTimetableSpec`, or `resolveTimetableFromSpec` with zero extra installs. Explicit props override resolved spec fields. The JSON Schema Draft 2020-12 at [`packages/core/schema/timetable-spec.schema.json`](https://github.com/BlueHeartsWorkShop/elastic-timetable/blob/main/packages/core/schema/timetable-spec.schema.json) describes the accepted keys and can power editor autocomplete. Validation rejects unknown keys, duplicate column/item IDs, items pointing at non-leaf columns, invalid views or time axes, and prototype pollution keys.
 
 ### Multi-view
 

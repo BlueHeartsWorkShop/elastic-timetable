@@ -1,12 +1,13 @@
-import type {
-  CardPlacement,
-  ElasticTimetableHandle,
-  PinnedTopItem,
-  RangeSelectEvent,
-  ScrollToOptions,
-  SelectionChangeEvent,
-  TimeInput,
-  TimetableItem,
+import {
+  type CardPlacement,
+  type ElasticTimetableHandle,
+  type PinnedTopItem,
+  type RangeSelectEvent,
+  resolveTimetableFromSpec,
+  type ScrollToOptions,
+  type SelectionChangeEvent,
+  type TimeInput,
+  type TimetableItem,
 } from "@blueheartsworkshop/elastic-timetable";
 import {
   clampPosition,
@@ -350,9 +351,26 @@ export class ElasticTimetableElement extends BaseElement implements ElasticTimet
   }
 
   #options(): Options {
+    const rawValues = Object.fromEntries(this.#values) as Partial<Options>;
+    const resolvedSpec = rawValues.spec === undefined ? null : resolveTimetableFromSpec(rawValues.spec);
+    const mergedMonthOptions = (() => {
+      const specOpts = resolvedSpec?.monthOptions;
+      if (!rawValues.monthOptions && (!specOpts || Object.keys(specOpts).length === 0)) return undefined;
+      if (!specOpts) return rawValues.monthOptions;
+      if (!rawValues.monthOptions) return specOpts;
+      return { ...specOpts, ...rawValues.monthOptions };
+    })();
+    const effectiveView = rawValues.view ?? resolvedSpec?.view;
     const props: Options = {
       ...defaults,
-      ...Object.fromEntries(this.#values),
+      ...rawValues,
+      items: rawValues.items ?? resolvedSpec?.items ?? defaults.items,
+      columns: rawValues.columns ?? resolvedSpec?.columns ?? defaults.columns,
+      start: rawValues.start ?? resolvedSpec?.timeAxis.start ?? defaults.start,
+      end: rawValues.end ?? resolvedSpec?.timeAxis.end ?? defaults.end,
+      step: rawValues.step ?? resolvedSpec?.timeAxis.step ?? defaults.step,
+      ...(effectiveView === undefined ? {} : { view: effectiveView }),
+      ...(mergedMonthOptions === undefined ? {} : { monthOptions: mergedMonthOptions }),
       collapsedGroupIds: this.collapsedGroupIds ?? this.#uncontrolledCollapsedGroupIds ?? [],
     };
     const setHandler = <K extends keyof Callbacks>(key: K) => {

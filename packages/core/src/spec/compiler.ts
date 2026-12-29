@@ -67,7 +67,7 @@ function cloneMonthOptions(options: TimetableMonthOptionsSpec | undefined): Time
  * Validates a declarative timetable spec and normalizes it into core {@link TimetableItem},
  * {@link ColumnDef}, and time-axis shapes that layout helpers and framework adapters accept.
  */
-export function resolveTimetableFromSpec(spec: TimetableSpec | unknown): ResolvedTimetableSpec {
+export function resolveTimetableFromSpec(spec: TimetableSpec | string | unknown): ResolvedTimetableSpec {
   const validated = validateTimetableSpec(spec);
   const axis = validated.timeAxis;
   return {

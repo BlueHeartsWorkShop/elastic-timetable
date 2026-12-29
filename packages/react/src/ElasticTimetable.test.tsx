@@ -386,4 +386,33 @@ describe("ElasticTimetable", () => {
     expect(interactiveHtml).toMatch(/<button type="button"[^>]*data-item="s1"[^>]*aria-pressed="true"/);
     expect(interactiveHtml).toMatch(/<button type="button"[^>]*data-item="s2"[^>]*aria-pressed="false"/);
   });
+
+  it("renders from a 1-prop raw YAML spec string and lets explicit props override", () => {
+    const specYaml = `
+version: 1
+timeAxis:
+  start: "09:00"
+  end: "10:00"
+  stepMinutes: 30
+columns:
+  - id: a
+    label: YAML Room
+items:
+  - id: i1
+    columnId: a
+    start: "09:00"
+    end: "09:30"
+    title: YAML Booking
+`;
+    const baseHtml = renderToStaticMarkup(<ElasticTimetable spec={specYaml} />);
+    expect(baseHtml).toContain("YAML Room");
+    expect(baseHtml).toContain("YAML Booking");
+
+    const overrideHtml = renderToStaticMarkup(
+      <ElasticTimetable spec={specYaml} columns={[{ id: "a", label: "Override Room" }]} view="agenda" />,
+    );
+    expect(overrideHtml).toContain('data-view="agenda"');
+    expect(overrideHtml).toContain("Override Room");
+    expect(overrideHtml).toContain("YAML Booking");
+  });
 });

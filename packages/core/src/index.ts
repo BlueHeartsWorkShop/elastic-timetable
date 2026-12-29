@@ -132,6 +132,7 @@ export {
   findAvailableSlots,
 } from "./slots.js";
 export {
+  parseTimetableYaml,
   type ResolvedTimetableItem,
   type ResolvedTimetableSpec,
   type ResolvedTimetableTimeAxis,
