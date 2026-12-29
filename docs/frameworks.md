@@ -779,6 +779,97 @@ import "@blueheartsworkshop/elastic-timetable-wc/styles.css";
 
 `defineElasticTimetableElement()` is SSR-safe (a no-op when `customElements` is unavailable) and renders into the Light DOM once upgraded in the browser, so `--et-*` CSS variables, `hidden="until-found"` find-in-page, and `axe-core` accessibility checks work without Shadow DOM barriers.
 
+## Declarative YAML spec
+
+Define views, time axes, nested columns, items, and month-view options once in YAML and pass the validated output of `resolveTimetableFromSpec` to any adapter. Core has zero runtime dependencies and bundles no YAML parser — use any parser such as `yaml` or `js-yaml`. See [Declarative YAML Spec](./yaml-spec.md) for the full schema, JSON Schema autocomplete, and `TimetableSpecError` issue codes.
+
+```ts
+import { resolveTimetableFromSpec } from "@blueheartsworkshop/elastic-timetable/spec";
+import { parse } from "yaml";
+
+const resolved = resolveTimetableFromSpec(parse(yamlText));
+```
+
+### React 19
+
+```tsx
+import { ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-react";
+import "@blueheartsworkshop/elastic-timetable-react/styles.css";
+
+export function ScheduleFromYaml() {
+  return (
+    <ElasticTimetable
+      view={resolved.view}
+      columns={resolved.columns}
+      items={resolved.items}
+      start={resolved.timeAxis.start}
+      end={resolved.timeAxis.end}
+      step={resolved.timeAxis.step}
+      monthOptions={resolved.monthOptions}
+    />
+  );
+}
+```
+
+### Vue 3.5+
+
+```vue
+<script setup lang="ts">
+import { ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-vue";
+import "@blueheartsworkshop/elastic-timetable-vue/styles.css";
+</script>
+
+<template>
+  <ElasticTimetable
+    :view="resolved.view"
+    :columns="resolved.columns"
+    :items="resolved.items"
+    :start="resolved.timeAxis.start"
+    :end="resolved.timeAxis.end"
+    :step="resolved.timeAxis.step"
+    :month-options="resolved.monthOptions"
+  />
+</template>
+```
+
+### Svelte 5
+
+```svelte
+<script lang="ts">
+  import { ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-svelte";
+  import "@blueheartsworkshop/elastic-timetable-svelte/styles.css";
+</script>
+
+<ElasticTimetable
+  view={resolved.view}
+  columns={resolved.columns}
+  items={resolved.items}
+  start={resolved.timeAxis.start}
+  end={resolved.timeAxis.end}
+  step={resolved.timeAxis.step}
+  monthOptions={resolved.monthOptions}
+/>
+```
+
+### Web Component
+
+```ts
+import { defineElasticTimetableElement } from "@blueheartsworkshop/elastic-timetable-wc";
+import "@blueheartsworkshop/elastic-timetable-wc/styles.css";
+
+defineElasticTimetableElement();
+
+const el = document.createElement("elastic-timetable");
+el.view = resolved.view;
+el.columns = resolved.columns;
+el.items = resolved.items;
+el.start = resolved.timeAxis.start;
+el.end = resolved.timeAxis.end;
+el.step = resolved.timeAxis.step;
+el.monthOptions = resolved.monthOptions;
+document.body.append(el);
+```
+
 ## Shared architecture (`@blueheartsworkshop/elastic-timetable/dom`)
 
 If you are building a custom adapter instead of using the [Web Component](#web-component) (e.g., Solid, Preact, Angular, or vanilla TypeScript), import the framework-agnostic DOM controllers directly:

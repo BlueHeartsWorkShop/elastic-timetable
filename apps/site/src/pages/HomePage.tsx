@@ -87,6 +87,50 @@ const items = [
   },
 };
 
+const YAML_SPEC_SCHEMA_URL =
+  "https://blueheartsworkshop.github.io/elastic-timetable/schemas/timetable-spec.schema.json";
+
+const YAML_SPEC_EXAMPLE = `# yaml-language-server: $schema=${YAML_SPEC_SCHEMA_URL}
+version: 1
+view: timetable
+locale: en
+timeAxis:
+  start: "09:00"
+  end: "18:00"
+  stepMinutes: 30
+columns:
+  - id: studio-a
+    label: Studio A
+  - id: studio-b
+    label: Studio B
+items:
+  - id: b1
+    columnId: studio-a
+    start: "09:00"
+    end: "10:00"
+    title: Profile shoot
+  - id: b2
+    columnId: studio-b
+    start: "09:30"
+    end: "10:30"
+    title: Fitting`;
+
+const YAML_SPEC_LOADER = `import { resolveTimetableFromSpec } from "@blueheartsworkshop/elastic-timetable/spec";
+import { ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-react";
+import { parse } from "yaml";
+
+const resolved = resolveTimetableFromSpec(parse(yamlText));
+
+<ElasticTimetable
+  view={resolved.view}
+  columns={resolved.columns}
+  items={resolved.items}
+  start={resolved.timeAxis.start}
+  end={resolved.timeAxis.end}
+  step={resolved.timeAxis.step}
+  monthOptions={resolved.monthOptions}
+/>;`;
+
 export function HomePage({ lang }: { lang: Lang }) {
   const t = strings(lang);
   const [framework, setFramework] = useState<Framework>("react");
@@ -103,6 +147,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         </Text>
         <div className="hero-actions">
           <Button label={t.hero.start} variant="primary" href={href(lang, "docs/api")} />
+          <Button label={t.hero.yamlSpec} variant="ghost" href={href(lang, "docs/yaml-spec")} />
           <Button label={t.hero.themeBuilder} href={href(lang, "theme-builder")} />
           <Button label={t.hero.storybook} href={`${BASE}storybook/`} />
           <Button label={t.hero.vueDemo} variant="ghost" href={`${BASE}demos/vue/`} />
@@ -150,6 +195,29 @@ export function HomePage({ lang }: { lang: Lang }) {
         <div className="quick-snippets">
           <CodeBlock code={snippet.install} language="bash" hasLanguageLabel={false} size="sm" width="100%" />
           <CodeBlock code={snippet.code} language={snippet.language} title={snippet.title} width="100%" />
+        </div>
+      </section>
+
+      <section className="quick" aria-labelledby="yaml-spec-title">
+        <div className="section-head">
+          <Heading level={2} id="yaml-spec-title">
+            {t.yamlSpec.title}
+          </Heading>
+          <Text color="secondary" as="p" display="block" textWrap="pretty">
+            <Markdown display="inline">{t.yamlSpec.body}</Markdown>
+          </Text>
+        </div>
+        <div className="quick-links">
+          <Link href={href(lang, "docs/yaml-spec")} isStandalone>
+            {t.yamlSpec.guideLink}
+          </Link>
+          <Link href={YAML_SPEC_SCHEMA_URL} isStandalone>
+            {t.yamlSpec.schemaLink}
+          </Link>
+        </div>
+        <div className="quick-snippets">
+          <CodeBlock code={YAML_SPEC_EXAMPLE} language="yaml" title={t.yamlSpec.yamlTitle} width="100%" />
+          <CodeBlock code={YAML_SPEC_LOADER} language="tsx" title={t.yamlSpec.tsTitle} width="100%" />
         </div>
       </section>
 

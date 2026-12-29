@@ -779,6 +779,97 @@ import "@blueheartsworkshop/elastic-timetable-wc/styles.css";
 
 `defineElasticTimetableElement()`는 SSR 안전(`customElements`가 없으면 no-op)하며 브라우저에서 업그레이드되면 Light DOM에 렌더링합니다. 따라서 `--et-*` CSS 변수, `hidden="until-found"` 페이지 내 찾기, `axe-core` 접근성 검사가 Shadow DOM 제약 없이 그대로 동작합니다.
 
+## 선언적 YAML 스펙
+
+뷰, 시간 축, 중첩 열, 항목, 월간 뷰 옵션을 YAML로 한 번 정의하고 `resolveTimetableFromSpec`의 검증·정규화 결과를 모든 어댑터에 그대로 전달할 수 있습니다. 코어는 런타임 의존성이 0개이며 YAML 파서를 내장하지 않으므로 `yaml`이나 `js-yaml` 등 사용 중인 파서를 사용하세요. 전체 스키마, JSON Schema 자동 완성, `TimetableSpecError` 이슈 코드는 [선언적 YAML 스펙](./yaml-spec.ko.md)을 참고하세요.
+
+```ts
+import { resolveTimetableFromSpec } from "@blueheartsworkshop/elastic-timetable/spec";
+import { parse } from "yaml";
+
+const resolved = resolveTimetableFromSpec(parse(yamlText));
+```
+
+### React 19
+
+```tsx
+import { ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-react";
+import "@blueheartsworkshop/elastic-timetable-react/styles.css";
+
+export function ScheduleFromYaml() {
+  return (
+    <ElasticTimetable
+      view={resolved.view}
+      columns={resolved.columns}
+      items={resolved.items}
+      start={resolved.timeAxis.start}
+      end={resolved.timeAxis.end}
+      step={resolved.timeAxis.step}
+      monthOptions={resolved.monthOptions}
+    />
+  );
+}
+```
+
+### Vue 3.5+
+
+```vue
+<script setup lang="ts">
+import { ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-vue";
+import "@blueheartsworkshop/elastic-timetable-vue/styles.css";
+</script>
+
+<template>
+  <ElasticTimetable
+    :view="resolved.view"
+    :columns="resolved.columns"
+    :items="resolved.items"
+    :start="resolved.timeAxis.start"
+    :end="resolved.timeAxis.end"
+    :step="resolved.timeAxis.step"
+    :month-options="resolved.monthOptions"
+  />
+</template>
+```
+
+### Svelte 5
+
+```svelte
+<script lang="ts">
+  import { ElasticTimetable } from "@blueheartsworkshop/elastic-timetable-svelte";
+  import "@blueheartsworkshop/elastic-timetable-svelte/styles.css";
+</script>
+
+<ElasticTimetable
+  view={resolved.view}
+  columns={resolved.columns}
+  items={resolved.items}
+  start={resolved.timeAxis.start}
+  end={resolved.timeAxis.end}
+  step={resolved.timeAxis.step}
+  monthOptions={resolved.monthOptions}
+/>
+```
+
+### Web Component
+
+```ts
+import { defineElasticTimetableElement } from "@blueheartsworkshop/elastic-timetable-wc";
+import "@blueheartsworkshop/elastic-timetable-wc/styles.css";
+
+defineElasticTimetableElement();
+
+const el = document.createElement("elastic-timetable");
+el.view = resolved.view;
+el.columns = resolved.columns;
+el.items = resolved.items;
+el.start = resolved.timeAxis.start;
+el.end = resolved.timeAxis.end;
+el.step = resolved.timeAxis.step;
+el.monthOptions = resolved.monthOptions;
+document.body.append(el);
+```
+
 ## 공용 아키텍처 (`@blueheartsworkshop/elastic-timetable/dom`)
 
 [Web Component](#web-component) 대신 Solid, Preact, Angular 또는 순수 TypeScript 어댑터를 직접 만들고 싶다면 프레임워크 무관 DOM 컨트롤러를 그대로 가져다 쓸 수 있습니다.
