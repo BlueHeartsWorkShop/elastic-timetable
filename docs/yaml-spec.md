@@ -149,14 +149,14 @@ A column is a **leaf column** if it omits `children` or sets `children: []`. Ite
 
 `meta` must be a plain object (`Object.prototype` or `null` prototype). Forbidden keys (`__proto__`, `constructor`, `prototype`) are rejected at every depth with code `prototype-pollution`.
 
-| Value   | Allowed                                     |
-| ------- | ------------------------------------------- |
-| string  | `string`                                    |
-| number  | finite `number` (not `NaN` / `Infinity`)   |
-| boolean | `boolean`                                   |
-| null    | `null`                                     |
-| object  | nested plain object (recurses)            |
-| array   | array of the allowed values above         |
+| Value   | Allowed                                  |
+| ------- | ---------------------------------------- |
+| string  | `string`                                 |
+| number  | finite `number` (not `NaN` / `Infinity`) |
+| boolean | `boolean`                                |
+| null    | `null`                                   |
+| object  | nested plain object (recurses)           |
+| array   | array of the allowed values above        |
 
 ### `monthOptions` (`TimetableMonthOptionsSpec`)
 

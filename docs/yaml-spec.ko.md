@@ -149,14 +149,14 @@ monthOptions:
 
 `meta`는 일반 객체(`Object.prototype` 또는 `null` 프로토타입)여야 합니다. `__proto__`, `constructor`, `prototype` 키는 모든 깊이에서 `prototype-pollution` 코드로 거부됩니다.
 
-| 값      | 허용                                     |
-| -------- | --------------------------------------- |
-| 문자열   | `string`                                |
-| 숫자     | 유한한 `number` (NaN / `Infinity` 아님) |
-| 불리언   | `boolean`                               |
-| `null`  | `null`                                  |
-| 객체     | 중첩 일반 객체 (재귀)                   |
-| 배열     | 위 허용 값들의 배열                      |
+| 값     | 허용                                    |
+| ------ | --------------------------------------- |
+| 문자열 | `string`                                |
+| 숫자   | 유한한 `number` (NaN / `Infinity` 아님) |
+| 불리언 | `boolean`                               |
+| `null` | `null`                                  |
+| 객체   | 중첩 일반 객체 (재귀)                   |
+| 배열   | 위 허용 값들의 배열                     |
 
 ### `monthOptions` (`TimetableMonthOptionsSpec`)
 
